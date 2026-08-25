@@ -1,0 +1,149 @@
+# AIBuds SDK iOS Wiki
+
+- **Introduction**
+  - [Overview](Home)
+- **Getting Started**
+  - [Installation](Getting-Started-Installation)
+  - [Quick Start](Getting-Started-Quickstart)
+  - [Configuration](Getting-Started-Configuration)
+- **Core Concepts**
+  - [Overview](Core-Concepts-Overview)
+  - [SDK Glossary](Core-Concepts-Sdk-Glossary)
+  - [Architecture](Core-Concepts-Architecture)
+- **Core Features**
+  - **Basic Features**
+    - [Overview](Core-Basic-Features-Overview)
+    - [Factory Reset](Core-Basic-Features-Factory-Reset)
+    - [Power Off](Core-Basic-Features-Power-Off)
+    - [Unpair Device](Core-Basic-Features-Unpair-Device)
+  - **Device Info**
+    - [Overview](Core-Device-Info-Overview)
+    - [Get Device Details](Core-Device-Info-Details)
+    - [Sync Device Time](Core-Device-Info-Sync-Time)
+    - [Set Device Time](Core-Device-Info-Set-Time)
+    - [Set Device Language](Core-Device-Info-Set-Language)
+    - [Query Storage Information](Core-Device-Info-Query-Storage)
+    - [Query Media Count](Core-Device-Info-Query-Media-Count)
+  - **Find Device**
+    - [Overview](Core-Find-Device-Overview)
+    - [Find Device](Core-Find-Device-Find)
+    - [Stop Find Device](Core-Find-Device-Stop-Find)
+    - [Report iPhone Found](Core-Find-Device-Report-Iphone-Found)
+  - **Physical Operations**
+    - [Overview](Core-Physical-Operations-Overview)
+    - [Operations and Functions](Core-Physical-Operations-Operation-And-Function-Reference)
+    - [View Operation Mapping](Core-Physical-Operations-View-Operation-Mapping)
+    - [Assign Functions](Core-Physical-Operations-Assign-Functions)
+  - **Work Mode**
+    - [Overview](Core-Work-Mode-Overview)
+    - [Get Work Mode](Core-Work-Mode-Get-Mode)
+  - **Work Status**
+    - [Overview](Core-Work-Status-Overview)
+    - [Work States](Core-Work-Status-Work-States)
+    - [Get Work Status](Core-Work-Status-Get-Status)
+  - **Wear Detection**
+    - [Overview](Core-Wear-Detection-Overview)
+    - [View Wear Detection Capability](Core-Wear-Detection-Get-Support)
+    - [View Wear Detection State](Core-Wear-Detection-Get-Switch-Status)
+    - [Set Wear Detection](Core-Wear-Detection-Set-Enabled)
+  - **Volume Control**
+    - [Overview](Core-Volume-Control-Overview)
+    - [View Volume Capability and Levels](Core-Volume-Control-Get-Support)
+    - [Set Volume](Core-Volume-Control-Set-Volume)
+  - **Music Control**
+    - [Overview](Core-Music-Control-Overview)
+    - [Control Music Playback](Core-Music-Control-Control)
+  - **TWS**
+    - [Overview](Core-Tws-Overview)
+    - [Identify a TWS Device](Core-Tws-Get-Support)
+    - [View TWS Connection State](Core-Tws-Get-Connection-Status)
+  - **Equalizer**
+    - [Overview](Core-Equalizer-Overview)
+    - [Set Equalizer](Core-Equalizer-Equalizer)
+  - **ANC**
+    - [Overview](Core-Anc-Overview)
+    - [Active Noise Cancellation](Core-Anc-Active-Noise-Cancellation)
+  - **Audio**
+    - [Overview](Core-Audio-Overview)
+    - [Standard Recording](Core-Audio-Normal-Recording)
+    - [AI Audio Recording](Core-Audio-Ai-Recording)
+    - [Maximum Recording Duration](Core-Audio-Max-Recording-Duration)
+  - **Camera**
+    - [Overview](Core-Camera-Overview)
+    - [View Camera Firmware Version](Core-Camera-Get-Firmware-Version)
+    - [Maximum Video Recording Duration](Core-Camera-Max-Recording-Duration)
+    - [Take Photos](Core-Camera-Take-Photo)
+    - [Record Video](Core-Camera-Record-Video)
+  - **Remote Camera**
+    - [Overview](Core-Remote-Camera-Overview)
+    - [Handle Remote Shutter](Core-Remote-Camera-Remote-Shutter)
+  - **File Import**
+    - [Overview](Core-File-Import-Overview)
+    - [Import Media Files](Core-File-Import-Import)
+  - **Teleprompter**
+    - [Overview](Core-Teleprompter-Overview)
+    - [Teleprompter Content and Settings](Core-Teleprompter-Teleprompter)
+  - **Segment Navigation**
+    - [Overview](Core-Segment-Navigation-Overview)
+    - [Send Navigation Information](Core-Segment-Navigation-Navigation)
+    - [Navigation Maneuvers](Core-Segment-Navigation-Navigation-Maneuvers)
+    - [Navigation Alerts](Core-Segment-Navigation-Navigation-Alerts)
+  - **Live Streaming**
+    - [Overview](Core-Live-Streaming-Overview)
+    - [RTSP Live Streaming](Core-Live-Streaming-Rtsp)
+    - [JPEG Image Live Streaming](Core-Live-Streaming-Jpeg)
+    - [Stop Live Streaming](Core-Live-Streaming-Stop)
+  - **Device Applications**
+    - [Overview](Core-Device-Apps-Overview)
+    - [Manage Device Applications](Core-Device-Apps-Applications)
+  - **OTA**
+    - [Overview](Core-Ota-Overview)
+    - [Device Firmware Update](Core-Ota-Firmware-Update)
+  - **Camera OTA**
+    - [Overview](Core-Camera-Ota-Overview)
+    - [Camera Firmware Update](Core-Camera-Ota-Firmware-Update)
+- **Service Auth**
+  - [Overview](Core-Auth-Overview)
+  - [View Authorized Services](Core-Auth-Get-Authenticated-Services)
+  - [Retry Service Authorization](Core-Auth-Retry-Auth)
+  - [Report Self-AI Authorization](Core-Auth-Notify-Ai-Auth-Result)
+- **AI Services**
+  - [Overview](Ai-Overview)
+  - **Events & Intents**
+    - [AI Session Events](Ai-Session-Events)
+    - [AI Intents](Ai-Ai-Intents)
+  - [Select AI Provider](Ai-Select-Provider)
+  - [AI Audio Recording](Ai-Ai-Audio-Recording)
+  - [Streaming ASR](Ai-Streaming-Asr)
+  - [Text to Speech](Ai-Text-To-Speech)
+  - [AI Summary](Ai-Ai-Summary)
+  - [AI Text Translation](Ai-Ai-Text-Translation)
+  - [Simultaneous Interpretation](Ai-Simultaneous-Interpretation)
+  - [Conversation Translation](Ai-Conversation-Translation)
+  - [AI Chat](Ai-Ai-Chat)
+  - [Image Generation](Ai-Image-Generation)
+  - [AI Asking](Ai-Ai-Asking)
+- **Voice Assistant**
+  - [Overview](Voice-Assistant-Overview)
+  - [Get On-Device Support](Voice-Assistant-Get-Offline-Support)
+  - [Get and Set On-Device Mode](Voice-Assistant-Get-Offline-Mode)
+- **Logging**
+  - [Overview](Logging-Overview)
+  - [Output Methods](Logging-Output-Methods)
+  - [Export Logs](Logging-Export)
+  - [Delete Expired Logs](Logging-Delete-Expired)
+- **Advanced Topics**
+  - [Video Stabilization](Advanced-Topics-Video-Stabilization)
+  - [On-Device Voice Assistant Authentication](Advanced-Topics-On-Device-Voice-Assistant-Authentication)
+  - [Bring Your Own AI Service](Advanced-Topics-Bring-Your-Own-Ai)
+  - [Live Streaming for Flutter](Advanced-Topics-Live-Streaming-Flutter)
+  - [AI Dashboard](Advanced-Topics-Ai-Dashboard)
+  - [Crash Reporter](Advanced-Topics-Crash-Reporter)
+  - [All-in-One Integration](Advanced-Topics-All-In-One)
+  - [Best Practices](Advanced-Topics-Best-Practices)
+- **Releases**
+  - [Releases](Releases-Releases)
+  - [Changelog](Releases-Changelog)
+- **Troubleshooting**
+  - [Common Issues](Troubleshooting-Common-Issues)
+  - [Issue Report Template](Troubleshooting-Issue-Report-Template)
