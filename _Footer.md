@@ -1,1 +1,1 @@
-Generated from [AIBuds SDK documentation](https://github.com/pcjbird/docs-aibuds). · [Full documentation](https://docs-aibuds.github.io) · [API Reference](https://docs-aibuds.github.io/api-reference/aibuds-sdk)
+AIBuds SDK documentation · [Full documentation](https://docs-aibuds.github.io) · [API Reference](https://docs-aibuds.github.io/api-reference/aibuds-sdk)

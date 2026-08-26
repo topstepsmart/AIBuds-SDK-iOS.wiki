@@ -1,6 +1,6 @@
 <!-- This file is a template. The generated Home.md appends the converted docs/intro.mdx content. -->
 
-> This Wiki is generated from the [AIBuds SDK documentation source](https://github.com/pcjbird/docs-aibuds). Do not edit generated pages by hand; update `docs/` and regenerate the Wiki instead.
+> This Wiki is generated from the AIBuds SDK documentation. Do not edit generated pages by hand; update the documentation source and regenerate the Wiki instead.
 
 [Full documentation](https://docs-aibuds.github.io) · [API Reference](https://docs-aibuds.github.io/api-reference/aibuds-sdk)
 
