@@ -67,7 +67,7 @@ conform to a common marker, `DeviceAPI` (`AIBudsDeviceAPI`):
 
 | Protocol                                   | Capability                                             |
 | ------------------------------------------ | ------------------------------------------------------ |
-| `DeviceInfoAPI`                            | Battery, language, storage, media count, sync/set time |
+| `DeviceInfoAPI`                            | Battery, capabilities, hardware configuration, language, storage, media count, sync/set time |
 | `DeviceCommonAPI`                          | Factory reset, power off                               |
 | `DeviceFindAPI`                            | Find device / stop find                                |
 | `DeviceWorkModeAPI` / `DeviceWorkStateAPI` | Work mode / work state                                 |

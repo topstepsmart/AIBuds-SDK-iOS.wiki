@@ -2,7 +2,7 @@
 
 Read the information currently available on an AIBuds device. Device details are exposed as properties on the device object; there is no single `getDeviceDetails` request or `DeviceDetails` result model.
 
-Use [`DeviceConvertible`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/29d734cf1ae5267e) for identity, firmware, connection, and advertisement information. If the device also conforms to [`DeviceInfoAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/218853ecddeaae7b), you can read its battery status, language setting, call status, storage information, and media counts.
+Use [`DeviceConvertible`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/29d734cf1ae5267e) for identity, firmware, connection, and advertisement information. If the device also conforms to [`DeviceInfoAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/218853ecddeaae7b), you can read its battery status, reported capabilities, hardware configuration, language setting, call status, storage information, and media counts.
 
 ## Prerequisites
 
@@ -86,6 +86,8 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 | Property | Type | Description |
 | --- | --- | --- |
 | `batteryStatusInfo` | `BatteryStatusModel?` | Real-time information for the device's battery components. |
+| `deviceCapabilities` | `DeviceCapabilities?` | Normalized feature flags reported by the device, or `nil` until valid capability information is received. |
+| `hardwareConfiguration` | `DeviceHardwareConfiguration` | Physical input hardware and on-device guidance requirements reported for the device. |
 | `languageSetting` | `DeviceLanguage` | The current device language. |
 | `supportedLanguages` | `[NSNumber]` | Raw `DeviceLanguage` values supported by the device. |
 | `callStatus` | `CallStatus` | The current call status. |
@@ -105,7 +107,18 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 | `.leftEarbud` / `.rightEarbud` | Left or right earbud |
 | `.chargingCase` | Charging case |
 | `.mainSpeaker` / `.sideSpeaker` | Main or side speaker |
+| `.headphones` | Over-ear headphones |
 | `.unknown` | Component is unavailable or unrecognized |
+
+Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial audio, multipoint, ANC, the on-device voice assistant, bass engine, live streaming, Ximalaya, or the factory-test chirp. Do not infer these features from `product` alone. A `nil` value means that the SDK has not received valid capability information; it does not mean that every feature is unsupported.
+
+`hardwareConfiguration` describes how the product can be operated:
+
+| Property | Meaning |
+| --- | --- |
+| `hasTouchInput` | The device has a touch input surface. |
+| `hasPhysicalButtonInput` | The device has physical button input. |
+| `requiresOnDeviceVoiceAssistantGuidance` | The host app should provide guidance for using the on-device voice assistant. |
 
 `callStatus` uses [`CallStatus`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/4211347ae3e71a61):
 
@@ -173,6 +186,8 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
 
     details.append(contentsOf: [
         ("Battery Status", info.batteryStatusInfo?.description ?? unavailable),
+        ("Device Capabilities", info.deviceCapabilities?.description ?? unavailable),
+        ("Hardware Configuration", info.hardwareConfiguration.description),
         ("Language", String(describing: info.languageSetting)),
         ("Supported Languages", supportedLanguages.isEmpty ? unavailable : supportedLanguages),
         ("Call Status", String(describing: info.callStatus)),
@@ -225,6 +240,8 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
     id<AIBudsDeviceInfoAPI> info = (id<AIBudsDeviceInfoAPI>)device;
     if ([info conformsToProtocol:@protocol(AIBudsDeviceInfoAPI)]) {
         addDetail(@"Battery Status", info.batteryStatusInfo);
+        addDetail(@"Device Capabilities", info.deviceCapabilities);
+        addDetail(@"Hardware Configuration", info.hardwareConfiguration);
         addDetail(@"Language", @(info.languageSetting));
         addDetail(@"Supported Languages", info.supportedLanguages);
         addDetail(@"Call Status", @(info.callStatus));
@@ -285,7 +302,7 @@ Property access itself does not return an asynchronous error. Explicit refresh o
 
 1. Checking `device.isConnectedAndReady` when live values are required.
 2. Confirming protocol conformance before reading `DeviceInfoAPI` properties.
-3. Handling optional properties without assuming every device model reports every value.
+3. Handling optional properties without assuming every device model reports every value; treat a `nil` `deviceCapabilities` value as unknown rather than unsupported.
 4. Treating advertisement fields as the latest received advertisement snapshot.
 5. Handling `success` and `error` for explicit refresh operations such as storage or media-count queries.
 
@@ -293,17 +310,19 @@ Property access itself does not return an asynchronous error. Explicit refresh o
 
 1. **Check Protocol Conformance**: Confirm `DeviceInfoAPI` support before reading its extended properties.
 
-2. **Treat Values as a Snapshot**: Do not assume every property was refreshed at the same time.
+2. **Gate Features by Capabilities**: Prefer the normalized flags in `deviceCapabilities` over product-name or manufacturer-ID checks.
 
-3. **Handle Optional Values**: Display an unavailable state instead of inventing fallback device data.
+3. **Treat Values as a Snapshot**: Do not assume every property was refreshed at the same time.
 
-4. **Refresh Only When Needed**: Use the storage and media-count query methods when the screen requires current values.
+4. **Handle Optional Values**: Display an unavailable state instead of inventing fallback device data.
 
-5. **Localize Display Values**: Convert products, languages, call status, and other enums into user-facing localized text.
+5. **Refresh Only When Needed**: Use the storage and media-count query methods when the screen requires current values.
+
+6. **Localize Display Values**: Convert products, languages, call status, and other enums into user-facing localized text.
 
 ## Notes
 
-- Device capabilities and available fields vary by product and firmware.
+- Device capabilities and available fields vary by product and firmware. `DeviceProduct.headphones` identifies over-ear headphones, while `BatteryComponent.headphones` identifies their battery entry.
 - `supportedLanguages` contains `NSNumber` values that map to `DeviceLanguage.rawValue`.
 - `StorageInfoModel` reports `usedSpaceInMB` and `freeSpaceInMB`.
 - `MediaCountInfoModel` reports `photoCount`, `videoCount`, and `audioCount`.
