@@ -43,9 +43,8 @@ guard let device = device as? DeviceVolumeControlAPI else {
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceVolumeControlAPI> device =
-    (id<AIBudsDeviceVolumeControlAPI>)self.device;
+```objectivec
+id<AIBudsDeviceVolumeControlAPI> device = (id<AIBudsDeviceVolumeControlAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceVolumeControlAPI)]) {
     NSLog(@"Device does not support AIBudsDeviceVolumeControlAPI");
     return;

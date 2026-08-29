@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -101,65 +101,73 @@ protocol DeviceMusicControlAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device music control API.
 @protocol AIBudsDeviceMusicControlAPI <AIBudsDeviceAPI>
-    /// Starts or resumes music playback.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)playMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Starts or resumes music playback.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)playMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Pauses the currently playing music.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)pauseMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Pauses the currently playing music.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)pauseMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Skips to the next track in the playback queue.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)playNextMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Skips to the next track in the playback queue.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)playNextMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Returns to the previous track in the playback queue.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)playPreviousMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Returns to the previous track in the playback queue.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)playPreviousMusicWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Increases the playback volume by one step.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)musicVolumeUpWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Increases the playback volume by one step.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)musicVolumeUpWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Decreases the playback volume by one step.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)musicVolumeDownWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Decreases the playback volume by one step.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)musicVolumeDownWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Mutes the playback volume.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)muteWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Mutes the playback volume.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)muteWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Unmutes the playback volume.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)unmuteWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Unmutes the playback volume.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)unmuteWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Sets the playback volume to a specific level.
-    /// - Parameters:
-    ///   - volume: The desired volume level (0–100).
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setMusicVolume:(NSInteger)volume
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the playback volume to a specific level.
+/// - Parameters:
+///   - volume: The desired volume level (0–100).
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setMusicVolume:(NSInteger)volume completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -220,14 +228,13 @@ device.playMusic { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceMusicControlAPI> device =
-    (id<AIBudsDeviceMusicControlAPI>)self.device;
+id<AIBudsDeviceMusicControlAPI> device = (id<AIBudsDeviceMusicControlAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceMusicControlAPI)]) {
-    [device playMusicWithCompletion:^(BOOL success, NSError * _Nullable error) {
+    [device playMusicWithCompletion:^(BOOL success, NSError *_Nullable error) {
         if (!success) {
             NSLog(@"Play failed: %@", error.localizedDescription);
             return;
@@ -251,13 +258,13 @@ device.setMusicVolume(60) { success, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 [device setMusicVolume:60
-    completion:^(BOOL success, NSError * _Nullable error) {
-        if (!success) {
-            NSLog(@"%@", error.localizedDescription);
-        }
-    }];
+            completion:^(BOOL success, NSError *_Nullable error) {
+                if (!success) {
+                    NSLog(@"%@", error.localizedDescription);
+                }
+            }];
 ```
 
 ## Error Handling

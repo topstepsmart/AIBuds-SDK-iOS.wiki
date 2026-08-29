@@ -25,9 +25,9 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -63,26 +63,28 @@ protocol DeviceAudioRecordingAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports audio recording.
 @protocol AIBudsDeviceAudioRecordingAPI <AIBudsDeviceAPI>
-    /// Starts an AI audio recording for the specified scene.
-    /// - Parameters:
-    ///   - scene: The recording scenario context.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)startAIAudioRecordingWithScene:(enum AIBudsRecordingScene)scene
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Starts an AI audio recording for the specified scene.
+/// - Parameters:
+///   - scene: The recording scenario context.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)startAIAudioRecordingWithScene:(enum AIBudsRecordingScene)scene
+                            completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Stops the AI audio recording for the specified scene.
-    /// - Parameters:
-    ///   - scene: The recording scenario context.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)stopAIAudioRecordingWithScene:(enum AIBudsRecordingScene)scene
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Stops the AI audio recording for the specified scene.
+/// - Parameters:
+///   - scene: The recording scenario context.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)stopAIAudioRecordingWithScene:(enum AIBudsRecordingScene)scene
+                           completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -133,32 +135,35 @@ device.stopAIAudioRecording(scene) { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceAudioRecordingAPI> device =
-    (id<AIBudsDeviceAudioRecordingAPI>)self.device;
+id<AIBudsDeviceAudioRecordingAPI> device = (id<AIBudsDeviceAudioRecordingAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
     NSLog(@"Device does not support audio recording");
     return;
 }
 
 AIBudsRecordingScene scene = AIBudsRecordingSceneOnSite;
-[device startAIAudioRecordingWithScene:scene completion:^(BOOL success, NSError * _Nullable error) {
-    if (!success) {
-        NSLog(@"AI recording failed to start: %@", error.localizedDescription);
-        return;
-    }
-    NSLog(@"AI recording started");
-}];
+[device startAIAudioRecordingWithScene:scene
+                            completion:^(BOOL success, NSError *_Nullable error) {
+                                if (!success) {
+                                    NSLog(@"AI recording failed to start: %@",
+                                          error.localizedDescription);
+                                    return;
+                                }
+                                NSLog(@"AI recording started");
+                            }];
 
 // Stop using the same scene.
-[device stopAIAudioRecordingWithScene:scene completion:^(BOOL success, NSError * _Nullable error) {
-    if (!success) {
-        NSLog(@"AI recording failed to stop: %@", error.localizedDescription);
-    }
-}];
+[device stopAIAudioRecordingWithScene:scene
+                           completion:^(BOOL success, NSError *_Nullable error) {
+                               if (!success) {
+                                   NSLog(@"AI recording failed to stop: %@",
+                                         error.localizedDescription);
+                               }
+                           }];
 ```
 
 ## Error Handling

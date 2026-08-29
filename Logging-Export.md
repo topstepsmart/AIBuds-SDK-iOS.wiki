@@ -22,40 +22,36 @@ Export retained file or XLFacility logs and share the generated file URLs from y
 /// Exports all retained logs to one file.
 /// - Parameter completion: Called with the exported path, optional beginning
 ///   and ending timestamps, and an error.
-func exportLogs(
-    _ completion: ((
-        _ filePath: String?,
-        _ logStartFrom: Date?,
-        _ logEndAt: Date?,
-        _ error: NSError?
-    ) -> Void)?
-)
+func exportLogs(_ completion: ((
+                    _ filePath: String?,
+                    _ logStartFrom: Date?,
+                    _ logEndAt: Date?,
+                    _ error: NSError?
+                ) -> Void)?)
 
 /// Exports retained logs to size-limited files.
 /// - Parameters:
 ///   - maxFileSize: Maximum size of each exported file, in bytes.
 ///   - completion: Called with exported paths, optional beginning and ending
 ///     timestamps, and an error.
-func exportLogs(
-    _ maxFileSize: UInt64,
-    completion: ((
-        _ filePaths: [String]?,
-        _ logStartFrom: Date?,
-        _ logEndAt: Date?,
-        _ error: NSError?
-    ) -> Void)?
-)
+func exportLogs(_ maxFileSize: UInt64,
+                   completion: ((
+                       _ filePaths: [String]?,
+                       _ logStartFrom: Date?,
+                       _ logEndAt: Date?,
+                       _ error: NSError?
+                   ) -> Void)?)
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Exports all retained logs to one file.
-- (void)exportLogsWithCompletion:(void (^ _Nullable)(NSString * _Nullable filePath, NSDate * _Nullable logStartFrom, NSDate * _Nullable logEndAt, NSError * _Nullable error))completion;
+- (void)exportLogsWithCompletion:(void (^ _Nullable)(NSString * _Nullable, NSDate * _Nullable, NSDate * _Nullable, NSError * _Nullable))completion;
 
 /// Exports retained logs to size-limited files.
 - (void)exportLogsWithMaxFileSize:(uint64_t)maxFileSize
-        completion:(void (^ _Nullable)(NSArray<NSString *> * _Nullable filePaths, NSDate * _Nullable logStartFrom, NSDate * _Nullable logEndAt, NSError * _Nullable error))completion;
+                       completion:(void (^ _Nullable)(NSArray<NSString *> * _Nullable, NSDate * _Nullable, NSDate * _Nullable, NSError * _Nullable))completion;
 ```
 
 Both operations are defined by [`LogService`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/f85dd96f17c3b1b4) and invoked on [`logService`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/7e7f367cc107879f).
@@ -87,9 +83,10 @@ AIBudsLogSDK.logService.exportLogs { filePath, startDate, endDate, error in
 
 ### Objective-C
 
-```objc
-[AIBudsLogSDK.logService exportLogsWithCompletion:
-    ^(NSString *filePath, NSDate *startDate, NSDate *endDate, NSError *error) {
+```objectivec
+[AIBudsLogSDK.logService
+    exportLogsWithCompletion:^(
+        NSString *filePath, NSDate *startDate, NSDate *endDate, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if (error != nil) {
                 NSLog(@"Export failed: %@", error.localizedDescription);
@@ -101,7 +98,7 @@ AIBudsLogSDK.logService.exportLogs { filePath, startDate, endDate, error in
             }
 
             NSURL *fileURL = [NSURL fileURLWithPath:filePath];
-            [self presentShareSheetWithItems:@[fileURL]];
+            [self presentShareSheetWithItems:@[ fileURL ]];
         });
     }];
 ```
@@ -121,23 +118,25 @@ AIBudsLogSDK.logService.exportLogs(fiveMegabytes) { paths, _, _, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 uint64_t fiveMegabytes = 5 * 1000000;
 [AIBudsLogSDK.logService exportLogsWithMaxFileSize:fiveMegabytes
-    completion:^(NSArray<NSString *> *paths,
-                 NSDate *startDate,
-                 NSDate *endDate,
-                 NSError *error) {
-        if (error != nil || paths.count == 0) { return; }
+                                        completion:^(NSArray<NSString *> *paths,
+                                                     NSDate *startDate,
+                                                     NSDate *endDate,
+                                                     NSError *error) {
+                                            if (error != nil || paths.count == 0) {
+                                                return;
+                                            }
 
-        NSMutableArray<NSURL *> *URLs = [NSMutableArray array];
-        for (NSString *path in paths) {
-            [URLs addObject:[NSURL fileURLWithPath:path]];
-        }
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self presentShareSheetWithItems:URLs];
-        });
-    }];
+                                            NSMutableArray<NSURL *> *URLs = [NSMutableArray array];
+                                            for (NSString *path in paths) {
+                                                [URLs addObject:[NSURL fileURLWithPath:path]];
+                                            }
+                                            dispatch_async(dispatch_get_main_queue(), ^{
+                                                [self presentShareSheetWithItems:URLs];
+                                            });
+                                        }];
 ```
 
 ## Notes

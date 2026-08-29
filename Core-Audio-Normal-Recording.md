@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -58,24 +58,28 @@ protocol DeviceAudioRecordingAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports audio recording.
 @protocol AIBudsDeviceAudioRecordingAPI <AIBudsDeviceAPI>
-    /// Requests the device to start an audio recording session.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestStartAudioRecordingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests the device to start an audio recording session.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestStartAudioRecordingWithCompletion:
+    (AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
-    /// Requests the device to stop the current audio recording session.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestStopAudioRecordingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests the device to stop the current audio recording session.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestStopAudioRecordingWithCompletion:
+    (AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -128,18 +132,18 @@ device.requestStopAudioRecording { success, statusCode, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceAudioRecordingAPI> device =
-    (id<AIBudsDeviceAudioRecordingAPI>)self.device;
+id<AIBudsDeviceAudioRecordingAPI> device = (id<AIBudsDeviceAudioRecordingAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
     NSLog(@"Device does not support audio recording");
     return;
 }
 
-[device requestStartAudioRecordingWithCompletion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
+[device requestStartAudioRecordingWithCompletion:^(
+            BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
     if (!success) {
         NSLog(@"Start failed: %@", error.localizedDescription);
         return;
@@ -148,7 +152,8 @@ if (![device conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
 }];
 
 // Call this from the UI action that stops the active recording.
-[device requestStopAudioRecordingWithCompletion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
+[device requestStopAudioRecordingWithCompletion:^(
+            BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
     if (!success) {
         NSLog(@"Stop failed: %@", error.localizedDescription);
         return;

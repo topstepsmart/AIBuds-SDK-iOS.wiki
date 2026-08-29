@@ -47,9 +47,8 @@ guard let device = device as? DeviceWearDetectionAPI else {
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceWearDetectionAPI> device =
-    (id<AIBudsDeviceWearDetectionAPI>)self.device;
+```objectivec
+id<AIBudsDeviceWearDetectionAPI> device = (id<AIBudsDeviceWearDetectionAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceWearDetectionAPI)]) {
     NSLog(@"Device does not support AIBudsDeviceWearDetectionAPI");
     return;

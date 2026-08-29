@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -54,20 +54,21 @@ protocol DeviceAudioRecordingAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports audio recording.
 @protocol AIBudsDeviceAudioRecordingAPI <AIBudsDeviceAPI>
-    /// Maximum audio recording duration (in minutes) allowed by the device.
-    @property (nonatomic, readonly, strong) NSNumber * _Nullable maxAudioRecordDuration;
+/// Maximum audio recording duration (in minutes) allowed by the device.
+@property(nonatomic, readonly, strong) NSNumber *_Nullable maxAudioRecordDuration;
 
-    /// Sets the maximum audio recording duration (in minutes) allowed by the device.
-    /// - Parameters:
-    ///   - duration: The desired maximum recording duration in minutes.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setMaxAudioRecordDuration:(NSInteger)duration
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the maximum audio recording duration (in minutes) allowed by the device.
+/// - Parameters:
+///   - duration: The desired maximum recording duration in minutes.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setMaxAudioRecordDuration:(NSInteger)duration
+                       completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -106,21 +107,22 @@ device.setMaxAudioRecordDuration(30) { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceAudioRecordingAPI> device =
-    (id<AIBudsDeviceAudioRecordingAPI>)self.device;
+id<AIBudsDeviceAudioRecordingAPI> device = (id<AIBudsDeviceAudioRecordingAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
     NSLog(@"Current maximum: %@ minutes", device.maxAudioRecordDuration);
 
     // 30 minutes follows the range used by the current SDK Demo.
-    [device setMaxAudioRecordDuration:30 completion:^(BOOL success, NSError * _Nullable error) {
-        if (!success) {
-            NSLog(@"Failed to update the duration: %@", error.localizedDescription);
-        }
-    }];
+    [device setMaxAudioRecordDuration:30
+                           completion:^(BOOL success, NSError *_Nullable error) {
+                               if (!success) {
+                                   NSLog(@"Failed to update the duration: %@",
+                                         error.localizedDescription);
+                               }
+                           }];
 }
 ```
 

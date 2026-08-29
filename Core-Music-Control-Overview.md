@@ -43,9 +43,8 @@ guard let device = device as? DeviceMusicControlAPI else {
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceMusicControlAPI> device =
-    (id<AIBudsDeviceMusicControlAPI>)self.device;
+```objectivec
+id<AIBudsDeviceMusicControlAPI> device = (id<AIBudsDeviceMusicControlAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceMusicControlAPI)]) {
     NSLog(@"Device does not support AIBudsDeviceMusicControlAPI");
     return;

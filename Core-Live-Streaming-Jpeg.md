@@ -25,9 +25,9 @@ import UIKit
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 #import <UIKit/UIKit.h>
 ```
 
@@ -42,9 +42,9 @@ var supportsJPEGImageLiveStreaming: Bool { get }
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Whether JPEG image live streaming is supported.
-@property (nonatomic, readonly) BOOL supportsJPEGImageLiveStreaming;
+@property(nonatomic, readonly) BOOL supportsJPEGImageLiveStreaming;
 ```
 
 ### Instance Method
@@ -58,7 +58,8 @@ var supportsJPEGImageLiveStreaming: Bool { get }
 ///   - jpegDataReceivedHandler: JPEG data received handler
 ///   - sessionFinishHandler: Session finish handler
 func startJPEGImageLiveStreaming(
-    withSessionStartCompletionHandler sessionStartCompletionHandler: AIBudsLiveStreamingSessionStartCompletionHandler?,
+    withSessionStartCompletionHandler sessionStartCompletionHandler:
+        AIBudsLiveStreamingSessionStartCompletionHandler?,
     jpegDataReceivedHandler: AIBudsLiveStreamingJpegDataReceivedHandler?,
     sessionFinishHandler: AIBudsLiveStreamingSessionFinishHandler?
 )
@@ -66,15 +67,21 @@ func startJPEGImageLiveStreaming(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Start JPEG image live streaming
 /// - Parameters:
 ///   - sessionStartCompletionHandler: Session start completion handler
 ///   - jpegDataReceivedHandler: JPEG data received handler
 ///   - sessionFinishHandler: Session finish handler
-- (void)startJPEGImageLiveStreamingWithSessionStartCompletionHandler:(AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)sessionStartCompletionHandler
-        jpegDataReceivedHandler:(AIBudsLiveStreamingJpegDataReceivedHandler _Nullable)jpegDataReceivedHandler
-        sessionFinishHandler:(AIBudsLiveStreamingSessionFinishHandler _Nullable)sessionFinishHandler;
+- (void)
+    startJPEGImageLiveStreamingWithSessionStartCompletionHandler:
+        (AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)sessionStartCompletionHandler
+                                         jpegDataReceivedHandler:
+                                             (AIBudsLiveStreamingJpegDataReceivedHandler _Nullable)
+                                                 jpegDataReceivedHandler
+                                            sessionFinishHandler:
+                                                (AIBudsLiveStreamingSessionFinishHandler _Nullable)
+                                                    sessionFinishHandler;
 ```
 
 See [`startJPEGImageLiveStreaming`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/1a5211c9101574cd).
@@ -97,7 +104,8 @@ The method does not return a value directly. Media and lifecycle results are del
 
 ```swift
 guard let streamingDevice = device as? LiveStreamingAPI,
-      streamingDevice.supportsJPEGImageLiveStreaming else { return }
+    streamingDevice.supportsJPEGImageLiveStreaming
+else { return }
 
 streamingDevice.startJPEGImageLiveStreaming(
     withSessionStartCompletionHandler: { success, error in
@@ -124,7 +132,7 @@ streamingDevice.startJPEGImageLiveStreaming(
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsLiveStreamingAPI> streamingDevice = (id<AIBudsLiveStreamingAPI>)self.device;
 if (![streamingDevice conformsToProtocol:@protocol(AIBudsLiveStreamingAPI)] ||
     !streamingDevice.supportsJPEGImageLiveStreaming) {
@@ -132,23 +140,28 @@ if (![streamingDevice conformsToProtocol:@protocol(AIBudsLiveStreamingAPI)] ||
 }
 
 __weak typeof(self) weakSelf = self;
-[streamingDevice startJPEGImageLiveStreamingWithSessionStartCompletionHandler:^(BOOL success, NSError *error) {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [weakSelf setStreamingActive:success];
-        if (error) [weakSelf showError:error];
-    });
-} jpegDataReceivedHandler:^(NSData *jpegData) {
-    UIImage *image = [UIImage imageWithData:jpegData];
-    if (!image) return;
-    dispatch_async(dispatch_get_main_queue(), ^{
-        weakSelf.imageView.image = image;
-    });
-} sessionFinishHandler:^(BOOL userStopped, NSError *error) {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [weakSelf setStreamingActive:NO];
-        [weakSelf handleFinishUserStopped:userStopped error:error];
-    });
-}];
+[streamingDevice
+    startJPEGImageLiveStreamingWithSessionStartCompletionHandler:^(BOOL success, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakSelf setStreamingActive:success];
+            if (error)
+                [weakSelf showError:error];
+        });
+    }
+    jpegDataReceivedHandler:^(NSData *jpegData) {
+        UIImage *image = [UIImage imageWithData:jpegData];
+        if (!image)
+            return;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            weakSelf.imageView.image = image;
+        });
+    }
+    sessionFinishHandler:^(BOOL userStopped, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakSelf setStreamingActive:NO];
+            [weakSelf handleFinishUserStopped:userStopped error:error];
+        });
+    }];
 ```
 
 ## Error Handling

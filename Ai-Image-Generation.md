@@ -38,12 +38,7 @@ static var aigcStyles: [AIGCStyleModel]? { get }
 static var aigcMaxGenerateCount: Int { get }
 
 /// Fetches styles supported by the selected provider.
-static func fetchAigcStyles(
-    completion: ((
-        _ styles: [AIGCStyleModel]?,
-        _ error: NSError?
-    ) -> Void)? = nil
-)
+public static func fetchAigcStyles(completion: ((_ styles: [AIGCStyleModel]?, _ error: NSError?) -> Void)? = nil)
 
 /// Generates images from a text prompt and configuration.
 /// - Parameters:
@@ -52,43 +47,34 @@ static func fetchAigcStyles(
 ///   - onTaskCreated: Called with the provider task identifier.
 ///   - completion: Returns the task identifier, success flag, generated images,
 ///     and failure information.
-static func generateAIPhoto(
-    prompt: String,
-    config: AIGCTaskConfig = .default,
-    onTaskCreated: ((
-        _ taskId: String
-    ) -> Void)? = nil,
-    completion: ((
-        _ taskId: String?,
-        _ success: Bool,
-        _ images: [UIImage]?,
-        _ error: NSError?
-    ) -> Void)? = nil
-)
+public static func generateAIPhoto(prompt: String,
+                                   config: AIGCTaskConfig = .default,
+                            onTaskCreated: ((_ taskId: String) -> Void)? = nil,
+                               completion: ((
+                                   _ taskId: String?,
+                                   _ success: Bool,
+                                   _ images: [UIImage]?,
+                                   _ error: NSError?
+                               ) -> Void)? = nil)
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Styles cached by the selected image-generation provider.
-@property (nonatomic, class, readonly, copy)
-    NSArray<AIBudsAIGCStyleModel *> * _Nullable aigcStyles;
+@property(nonatomic, class, readonly, copy) NSArray<AIBudsAIGCStyleModel *> *_Nullable aigcStyles;
 
 /// Maximum image count accepted by one provider task.
-@property (nonatomic, class, readonly) NSInteger aigcMaxGenerateCount;
+@property(nonatomic, class, readonly) NSInteger aigcMaxGenerateCount;
 
 /// Fetches styles supported by the selected provider.
-+ (void)fetchAigcStylesWithCompletion:
-    (void (^ _Nullable)(NSArray<AIBudsAIGCStyleModel *> * _Nullable,
-                        NSError * _Nullable))completion;
++ (void)fetchAigcStylesWithCompletion:(void (^ _Nullable)(NSArray<AIBudsAIGCStyleModel *> * _Nullable, NSError * _Nullable))completion;
 
 /// Generates images from a text prompt and configuration.
 + (void)generateAIPhotoWithPrompt:(NSString * _Nonnull)prompt
-        config:(AIBudsAIGCTaskConfig * _Nonnull)config
-        taskCreated:(void (^ _Nullable)(NSString * _Nonnull))onTaskCreated
-        completion:(void (^ _Nullable)(NSString * _Nullable, BOOL,
-                                    NSArray<UIImage *> * _Nullable,
-                                    NSError * _Nullable))completion;
+                           config:(AIBudsAIGCTaskConfig * _Nonnull)config
+                      taskCreated:(void (^ _Nullable)(NSString * _Nonnull))onTaskCreated
+                       completion:(void (^ _Nullable)(NSString * _Nullable, BOOL, NSArray<UIImage *> * _Nullable, NSError * _Nullable))completion;
 ```
 
 See [`generateAIPhoto`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/042fce5ab6efdaf6), [`fetchAigcStyles`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/f257d5b3aff8e69e), and [`AIGCTaskConfig`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/4a22387c8d0851b9).
@@ -151,11 +137,10 @@ AIBudsAISDK.fetchAigcStyles { styles, error in
 
 ### Objective-C
 
-```objc
-NSString *prompt =
-    @"A lightweight wearable assistant on a clean studio background";
+```objectivec
+NSString *prompt = @"A lightweight wearable assistant on a clean studio background";
 
-void (^generate)(NSString * _Nullable) = ^(NSString *styleCode) {
+void (^generate)(NSString *_Nullable) = ^(NSString *styleCode) {
     NSInteger maximum = AIBudsAISDK.aigcMaxGenerateCount;
     AIBudsAIGCTaskConfig *config = [[AIBudsAIGCTaskConfig alloc] init];
     config.style = styleCode;
@@ -169,8 +154,8 @@ void (^generate)(NSString * _Nullable) = ^(NSString *styleCode) {
                 [self showTaskID:taskID];
             });
         }
-        completion:^(NSString *taskID, BOOL success,
-                     NSArray<UIImage *> *images, NSError *generationError) {
+        completion:^(
+            NSString *taskID, BOOL success, NSArray<UIImage *> *images, NSError *generationError) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (!success || images.count == 0) {
                     [self showError:generationError];
@@ -181,12 +166,12 @@ void (^generate)(NSString * _Nullable) = ^(NSString *styleCode) {
         }];
 };
 
-[AIBudsAISDK fetchAigcStylesWithCompletion:
-    ^(NSArray<AIBudsAIGCStyleModel *> *styles, NSError *error) {
-    // Style discovery is optional. A nil style uses the provider default.
-    NSString *styleCode = error == nil ? styles.firstObject.styleCode : nil;
-    generate(styleCode);
-}];
+[AIBudsAISDK
+    fetchAigcStylesWithCompletion:^(NSArray<AIBudsAIGCStyleModel *> *styles, NSError *error) {
+        // Style discovery is optional. A nil style uses the provider default.
+        NSString *styleCode = error == nil ? styles.firstObject.styleCode : nil;
+        generate(styleCode);
+    }];
 ```
 
 ## Error Handling

@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -45,14 +45,14 @@ protocol DeviceWearDetectionAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device wear detection API.
 @protocol AIBudsDeviceWearDetectionAPI <AIBudsDeviceAPI>
-    /// Indicates whether wear detection is currently enabled
-    @property (nonatomic, readonly) BOOL isWearDetectionEnabled;
+/// Indicates whether wear detection is currently enabled
+@property(nonatomic, readonly) BOOL isWearDetectionEnabled;
 
-    /// The current wear status of the device.
-    @property (nonatomic, readonly) enum AIBudsWearStatus wearStatus;
+/// The current wear status of the device.
+@property(nonatomic, readonly) enum AIBudsWearStatus wearStatus;
 @end
 ```
 
@@ -105,15 +105,13 @@ case .bothWearing:
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceWearDetectionAPI> device =
-    (id<AIBudsDeviceWearDetectionAPI>)self.device;
+id<AIBudsDeviceWearDetectionAPI> device = (id<AIBudsDeviceWearDetectionAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceWearDetectionAPI)]) {
-    NSLog(@"Wear detection enabled: %@",
-          device.isWearDetectionEnabled ? @"YES" : @"NO");
+    NSLog(@"Wear detection enabled: %@", device.isWearDetectionEnabled ? @"YES" : @"NO");
     NSLog(@"Wear status raw value: %ld", (long)device.wearStatus);
 }
 ```

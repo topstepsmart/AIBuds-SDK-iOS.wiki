@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -54,20 +54,20 @@ protocol DevicePhysicalOperationsAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device physical operations API.
 @protocol AIBudsDevicePhysicalOperationsAPI <AIBudsDeviceAPI>
-    /// Assign a device function to a specific operation.
-    ///
-    /// - Parameters:
-    ///   - function: The ``DeviceFunction`` to be assigned.
-    ///   - operation: The ``DeviceOperation`` that will trigger the function.
-    ///   - completion: An optional callback invoked when the assignment completes.
-    ///     - success: `true` if the assignment succeeded; `false` otherwise.
-    ///     - error: An error object explaining the failure, or `nil` on success.
-    - (void)assignFunction:(enum AIBudsDeviceFunction)function
-        forPhysicalOperation:(enum AIBudsDeviceOperation)operation
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Assign a device function to a specific operation.
+///
+/// - Parameters:
+///   - function: The ``DeviceFunction`` to be assigned.
+///   - operation: The ``DeviceOperation`` that will trigger the function.
+///   - completion: An optional callback invoked when the assignment completes.
+///     - success: `true` if the assignment succeeded; `false` otherwise.
+///     - error: An error object explaining the failure, or `nil` on success.
+- (void)assignFunction:(enum AIBudsDeviceFunction)function
+    forPhysicalOperation:(enum AIBudsDeviceOperation)operation
+              completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -95,7 +95,7 @@ func assignFunction(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Assign a device function to a specific operation.
 ///
 /// - Parameters:
@@ -105,8 +105,8 @@ func assignFunction(
 ///     - success: `true` if the assignment succeeded; `false` otherwise.
 ///     - error: An error object explaining the failure, or `nil` on success.
 - (void)assignFunction:(enum AIBudsDeviceFunction)function
-        forPhysicalOperation:(enum AIBudsDeviceOperation)operation
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+    forPhysicalOperation:(enum AIBudsDeviceOperation)operation
+              completion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 ### Parameters
@@ -154,23 +154,22 @@ device.assignFunction(
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDevicePhysicalOperationsAPI> device =
-    (id<AIBudsDevicePhysicalOperationsAPI>)self.device;
+id<AIBudsDevicePhysicalOperationsAPI> device = (id<AIBudsDevicePhysicalOperationsAPI>)self.device;
 
 if ([device conformsToProtocol:@protocol(AIBudsDevicePhysicalOperationsAPI)]) {
     [device assignFunction:AIBudsDeviceFunctionPlayPause
         forPhysicalOperation:AIBudsDeviceOperationRightDoubleClick
-        completion:^(BOOL success, NSError * _Nullable error) {
-            if (!success) {
-                NSLog(@"Assignment failed: %@", error.localizedDescription);
-                return;
-            }
-            NSLog(@"Function assigned");
-        }];
+                  completion:^(BOOL success, NSError *_Nullable error) {
+                      if (!success) {
+                          NSLog(@"Assignment failed: %@", error.localizedDescription);
+                          return;
+                      }
+                      NSLog(@"Function assigned");
+                  }];
 }
 ```
 

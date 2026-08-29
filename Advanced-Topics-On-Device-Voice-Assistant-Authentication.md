@@ -37,18 +37,16 @@ func device(
     // Update product state on the main queue.
 }
 ```
-
   
   ### Objective-C
 
 ```objectivec
 - (void)device:(id<AIBudsDeviceConvertible>)device
     didReceiveOnDeviceVoiceAssistantAuthResult:(BOOL)isSuccess
-    error:(NSError * _Nullable)error {
+                                         error:(NSError *_Nullable)error {
     // Update product state on the main queue.
 }
 ```
-
   
 
 The callback is the host app's terminal signal. Sending bridge data successfully is only transport progress, not authentication success.

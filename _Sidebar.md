@@ -14,6 +14,7 @@
   - **Basic Features**
     - [Overview](Core-Basic-Features-Overview)
     - [Factory Reset](Core-Basic-Features-Factory-Reset)
+    - [Format Media Storage](Core-Basic-Features-Format-Storage)
     - [Power Off](Core-Basic-Features-Power-Off)
     - [Unpair Device](Core-Basic-Features-Unpair-Device)
   - **Device Info**

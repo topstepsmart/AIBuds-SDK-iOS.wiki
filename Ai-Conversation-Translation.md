@@ -89,10 +89,10 @@ func startConversationTurn(source: String, target: String) {
 
 ### Objective-C
 
-```objc
-- (void)startConversationTurnFrom:(NSString *)source
-                               to:(NSString *)target {
-    if (self.currentSession != nil || [source isEqualToString:target]) return;
+```objectivec
+- (void)startConversationTurnFrom:(NSString *)source to:(NSString *)target {
+    if (self.currentSession != nil || [source isEqualToString:target])
+        return;
 
     AIBudsSimultaneousInterpretationConfig *config =
         [AIBudsSimultaneousInterpretationConfig defaultConfig];
@@ -115,20 +115,22 @@ func startConversationTurn(source: String, target: String) {
         onStopByInterruption:^(NSError *error) {
             self.currentSession = nil;
             [self setTurnActive:NO];
-            if (error != nil) [self showError:error];
+            if (error != nil)
+                [self showError:error];
         }
         onException:^(NSError *error) {
             [self showRecoverableError:error];
         }
-        streamResultHandler:^(BOOL isFinal,
-                              AIBudsSimultaneousInterpretationDataModel *response,
-                              NSError *error) {
+        streamResultHandler:^(
+            BOOL isFinal, AIBudsSimultaneousInterpretationDataModel *response, NSError *error) {
             if (error != nil) {
                 [self showError:error];
                 return;
             }
-            if (response.isSourceTextDefinite) [self renderSource:response];
-            if (response.isTargetTextDefinite) [self renderTarget:response];
+            if (response.isSourceTextDefinite)
+                [self renderSource:response];
+            if (response.isTargetTextDefinite)
+                [self renderTarget:response];
         }
         onEvent:^(AIBudsSimultaneousInterpretationEventModel *event) {
             [self handleEvent:event];
@@ -152,7 +154,8 @@ func stopConversationTurn() {
     guard let session = currentSession else { return }
 
     if !session.isRecordingInternally,
-       let recordingDevice = device as? DeviceAudioRecordingAPI {
+        let recordingDevice = device as? DeviceAudioRecordingAPI
+    {
         recordingDevice.stopAIAudioRecording(.onSite) { _, _ in
             AIBudsAISDK.stopSimultaneousInterpretation()
         }
@@ -164,19 +167,20 @@ func stopConversationTurn() {
 
 ### Objective-C
 
-```objc
+```objectivec
 - (void)stopConversationTurn {
-    if (self.currentSession == nil) return;
+    if (self.currentSession == nil)
+        return;
 
     if (!self.currentSession.isRecordingInternally) {
         id<AIBudsDeviceAudioRecordingAPI> recordingDevice =
             (id<AIBudsDeviceAudioRecordingAPI>)self.device;
-        if ([recordingDevice conformsToProtocol:
-                @protocol(AIBudsDeviceAudioRecordingAPI)]) {
-            [recordingDevice stopAIAudioRecordingWithScene:AIBudsRecordingSceneOnSite
-                completion:^(__unused BOOL success, __unused NSError *error) {
-                    [AIBudsAISDK stopSimultaneousInterpretation];
-                }];
+        if ([recordingDevice conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
+            [recordingDevice
+                stopAIAudioRecordingWithScene:AIBudsRecordingSceneOnSite
+                                   completion:^(__unused BOOL success, __unused NSError *error) {
+                                       [AIBudsAISDK stopSimultaneousInterpretation];
+                                   }];
             return;
         }
     }

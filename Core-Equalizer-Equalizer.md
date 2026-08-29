@@ -25,9 +25,9 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -60,23 +60,23 @@ protocol DeviceEqualizerAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports equalizer.
 @protocol AIBudsDeviceEqualizerAPI <AIBudsDeviceAPI>
-    /// All available preset and custom equalizer settings reported by the device.
-    @property (nonatomic, readonly, copy) NSArray<AIBudsEQSettingModel *> * _Nonnull allEQSettings;
+/// All available preset and custom equalizer settings reported by the device.
+@property(nonatomic, readonly, copy) NSArray<AIBudsEQSettingModel *> *_Nonnull allEQSettings;
 
-    /// The currently active equalizer setting.
-    @property (nonatomic, readonly, strong) AIBudsEQSettingModel * _Nullable eqSetting;
+/// The currently active equalizer setting.
+@property(nonatomic, readonly, strong) AIBudsEQSettingModel *_Nullable eqSetting;
 
-    /// Applies the specified equalizer setting to the device.
-    /// - Parameters:
-    ///   - equalizerSetting: The equalizer configuration to be applied.
-    ///   - completion: A closure that is invoked when the operation completes.
-    ///     - success: `true` if the setting was successfully applied; otherwise `false`.
-    ///     - error: An `NSError` object if an error occurs during the operation; otherwise `nil`.
-    - (void)setEqualizer:(AIBudsEQSettingModel * _Nonnull)equalizerSetting
-        withCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Applies the specified equalizer setting to the device.
+/// - Parameters:
+///   - equalizerSetting: The equalizer configuration to be applied.
+///   - completion: A closure that is invoked when the operation completes.
+///     - success: `true` if the setting was successfully applied; otherwise `false`.
+///     - error: An `NSError` object if an error occurs during the operation; otherwise `nil`.
+- (void)setEqualizer:(AIBudsEQSettingModel *_Nonnull)equalizerSetting
+      withCompletion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -101,15 +101,15 @@ func setEqualizer(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Applies the specified equalizer setting to the device.
 /// - Parameters:
 ///   - equalizerSetting: The equalizer configuration to be applied.
 ///   - completion: A closure that is invoked when the operation completes.
 ///     - success: `true` if the setting was successfully applied; otherwise `false`.
 ///     - error: An `NSError` object if an error occurs during the operation; otherwise `nil`.
-- (void)setEqualizer:(AIBudsEQSettingModel * _Nonnull)equalizerSetting
-        withCompletion:(AIBudsCompletionHandler _Nullable)completion;
+- (void)setEqualizer:(AIBudsEQSettingModel *_Nonnull)equalizerSetting
+      withCompletion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 ### Parameters
@@ -159,12 +159,11 @@ device.setEqualizer(selectedSetting) { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceEqualizerAPI> device =
-    (id<AIBudsDeviceEqualizerAPI>)self.device;
+id<AIBudsDeviceEqualizerAPI> device = (id<AIBudsDeviceEqualizerAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceEqualizerAPI)]) {
     NSLog(@"Device does not support equalizer");
     return;
@@ -176,13 +175,14 @@ if (selectedSetting == nil) {
     return;
 }
 
-[device setEqualizer:selectedSetting withCompletion:^(BOOL success, NSError * _Nullable error) {
-    if (!success) {
-        NSLog(@"Failed to apply equalizer: %@", error.localizedDescription);
-        return;
-    }
-    NSLog(@"Equalizer applied: %@", selectedSetting.name ?: @"Unnamed setting");
-}];
+[device setEqualizer:selectedSetting
+      withCompletion:^(BOOL success, NSError *_Nullable error) {
+          if (!success) {
+              NSLog(@"Failed to apply equalizer: %@", error.localizedDescription);
+              return;
+          }
+          NSLog(@"Equalizer applied: %@", selectedSetting.name ?: @"Unnamed setting");
+      }];
 ```
 
 ### Custom Settings
@@ -194,7 +194,8 @@ Use a custom slot reported by the connected device. Its `gains.count` supplies t
 ```swift
 // A returned custom setting identifies a slot and its supported band count.
 guard let reportedSetting = device.allEQSettings.first(where: \.isCustom),
-      let slot = reportedSetting.customIndex?.intValue else {
+    let slot = reportedSetting.customIndex?.intValue
+else {
     return
 }
 
@@ -209,7 +210,7 @@ device.setEqualizer(customSetting, completion: nil)
 
 ### Objective-C
 
-```objc
+```objectivec
 // A returned custom setting identifies a slot and its supported band count.
 AIBudsEQSettingModel *reportedSetting = nil;
 for (AIBudsEQSettingModel *setting in device.allEQSettings) {
@@ -218,7 +219,9 @@ for (AIBudsEQSettingModel *setting in device.allEQSettings) {
         break;
     }
 }
-if (reportedSetting.customIndex == nil) { return; }
+if (reportedSetting.customIndex == nil) {
+    return;
+}
 
 // Supply one gain per reported band. Every value must be within -12...12 dB.
 NSMutableArray<NSNumber *> *gains = [NSMutableArray array];
@@ -228,8 +231,10 @@ for (NSUInteger index = 0; index < reportedSetting.gains.count; index++) {
 
 AIBudsEQSettingModel *customSetting =
     [AIBudsEQSettingModel customSettingWithIndex:reportedSetting.customIndex.integerValue
-                                          gains:gains];
-if (customSetting == nil) { return; }
+                                           gains:gains];
+if (customSetting == nil) {
+    return;
+}
 
 [device setEqualizer:customSetting withCompletion:nil];
 ```

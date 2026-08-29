@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -59,9 +59,11 @@ protocol TeleprompterAPI: DeviceAPI {
     ///   - completionHandler: Called when the operation completes with success and an optional error.
     func sendOverlayPrompt(
         _ prompt: String,
-        progressHandler: ((
-            _ progress: CGFloat
-        ) -> Void)?,
+        progressHandler: (
+            (
+                _ progress: CGFloat
+            ) -> Void
+        )?,
         completionHandler: AIBudsCompletionHandler?
     )
 
@@ -91,30 +93,31 @@ protocol TeleprompterAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Teleprompter API
 @protocol AIBudsTeleprompterAPI <AIBudsDeviceAPI>
-@property (nonatomic, readonly, strong) NSNumber * _Nullable overlayPromptScrollSpeed;
-@property (nonatomic, readonly, strong) NSNumber * _Nullable overlayPromptTotalSlots;
-@property (nonatomic, readonly, strong) NSNumber * _Nullable overlayPromptSlotIndex;
-@property (nonatomic, readonly, strong) NSNumber * _Nullable usedBytesOfCurrentOverlayPromptSlot;
-@property (nonatomic, readonly, strong) NSNumber * _Nullable capacityBytesOfCurrentOverlayPromptSlot;
+@property(nonatomic, readonly, strong) NSNumber *_Nullable overlayPromptScrollSpeed;
+@property(nonatomic, readonly, strong) NSNumber *_Nullable overlayPromptTotalSlots;
+@property(nonatomic, readonly, strong) NSNumber *_Nullable overlayPromptSlotIndex;
+@property(nonatomic, readonly, strong) NSNumber *_Nullable usedBytesOfCurrentOverlayPromptSlot;
+@property(nonatomic, readonly, strong) NSNumber *_Nullable capacityBytesOfCurrentOverlayPromptSlot;
 
 /// Sends an overlay prompt to the device and reports transfer progress.
-- (void)sendOverlayPrompt:(NSString * _Nonnull)prompt
-        progressHandler:(void (^ _Nullable)(CGFloat))progressHandler
+- (void)sendOverlayPrompt:(NSString *_Nonnull)prompt
+          progressHandler:(void (^_Nullable)(CGFloat))progressHandler
         completionHandler:(AIBudsCompletionHandler _Nullable)completionHandler;
 
 /// Clears the current overlay prompt slot content.
-- (void)clearCurrentOverlayPromptSlotContentWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+- (void)clearCurrentOverlayPromptSlotContentWithCompletion:
+    (AIBudsCompletionHandler _Nullable)completion;
 
 /// Switches to a zero-based index from 0 through totalSlots - 1.
 - (void)toggleOverlayPromptSlotIndexTo:(NSInteger)index
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+                            completion:(AIBudsCompletionHandler _Nullable)completion;
 
 /// Sets the shared speed from 10 (0.1×) through 1000 (10×).
 - (void)setOverlayPromptScrollSpeed:(NSInteger)speed
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+                         completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -145,29 +148,36 @@ guard prompt.lengthOfBytes(using: .utf8) <= capacity else {
     return
 }
 
-device.sendOverlayPrompt(prompt, progressHandler: { progress in
-    print("Transfer: \(Int(progress * 100))%")
-}) { success, error in
+device.sendOverlayPrompt(
+    prompt,
+    progressHandler: { progress in
+        print("Transfer: \(Int(progress * 100))%")
+    }
+) { success, error in
     if !success { print(error?.localizedDescription ?? "Transfer failed") }
 }
 
-device.setOverlayPromptScrollSpeed(150, completion: nil) // 1.5×
+device.setOverlayPromptScrollSpeed(150, completion: nil)  // 1.5×
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsTeleprompterAPI> device = (id<AIBudsTeleprompterAPI>)self.device;
-if (![device conformsToProtocol:@protocol(AIBudsTeleprompterAPI)]) return;
+if (![device conformsToProtocol:@protocol(AIBudsTeleprompterAPI)])
+    return;
 
 NSString *prompt = @"Welcome to AIBuds";
 NSInteger capacity = device.capacityBytesOfCurrentOverlayPromptSlot.integerValue;
 if ([prompt lengthOfBytesUsingEncoding:NSUTF8StringEncoding] <= capacity) {
-    [device sendOverlayPrompt:prompt progressHandler:^(CGFloat progress) {
-        NSLog(@"Transfer: %.0f%%", progress * 100);
-    } completionHandler:^(BOOL success, NSError * _Nullable error) {
-        if (!success) NSLog(@"Transfer failed: %@", error.localizedDescription);
-    }];
+    [device sendOverlayPrompt:prompt
+        progressHandler:^(CGFloat progress) {
+            NSLog(@"Transfer: %.0f%%", progress * 100);
+        }
+        completionHandler:^(BOOL success, NSError *_Nullable error) {
+            if (!success)
+                NSLog(@"Transfer failed: %@", error.localizedDescription);
+        }];
 }
 
 [device setOverlayPromptScrollSpeed:150 completion:nil]; // 1.5×

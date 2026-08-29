@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -44,11 +44,11 @@ protocol DeviceTWSAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device True Wireless Stereo (TWS) related API.
 @protocol AIBudsDeviceTWSAPI <AIBudsDeviceAPI>
-    /// Indicates whether the TWS device is currently connected.
-    @property (nonatomic, readonly) BOOL isTwsConnected;
+/// Indicates whether the TWS device is currently connected.
+@property(nonatomic, readonly) BOOL isTwsConnected;
 @end
 ```
 
@@ -80,7 +80,7 @@ print(device.isTwsConnected ? "TWS connected" : "TWS disconnected")
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceTWSAPI> device = (id<AIBudsDeviceTWSAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceTWSAPI)] && device.isTws) {
     NSLog(@"%@", device.isTwsConnected ? @"TWS connected" : @"TWS disconnected");

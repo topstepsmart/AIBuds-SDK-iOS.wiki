@@ -43,7 +43,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
@@ -64,40 +64,26 @@ import AIBudsAIFoundation
 ///   - streamResultHandler: Called with incremental interpretation results.
 ///   - onEvent: Called for session-level events.
 ///   - onFinish: Called with the optional final report.
-static func startSimultaneousInterpretation(
-    _ config: SimultaneousInterpretationConfig = .default,
-    onStartSuccess: ((
-        SimultaneousInterpretationSessionConvertible
-    ) -> Void)? = nil,
-    onStartFailure: ((
-        NSError
-    ) -> Void)? = nil,
-    onStopByInterruption: ((
-        NSError?
-    ) -> Void)? = nil,
-    onException: ((
-        NSError
-    ) -> Void)? = nil,
-    streamResultHandler: ((
-        _ isFinal: Bool,
-        _ response: SimultaneousInterpretationDataModel?,
-        _ error: Error?
-    ) -> Void)? = nil,
-    onEvent: ((
-        SimultaneousInterpretationEventModel
-    ) -> Void)? = nil,
-    onFinish: ((
-        SimultaneousInterpretationReportModel?
-    ) -> Void)? = nil
-)
+public static func startSimultaneousInterpretation(_ config: SimultaneousInterpretationConfig = .default,
+                                             onStartSuccess: ((_ session: SimultaneousInterpretationSessionConvertible) -> Void)? = nil,
+                                             onStartFailure: ((_ error: NSError) -> Void)? = nil,
+                                       onStopByInterruption: ((_ error: NSError?) -> Void)? = nil,
+                                                onException: ((_ error: NSError) -> Void)? = nil,
+                                        streamResultHandler: ((
+                                            _ isFinal: Bool,
+                                            _ response: SimultaneousInterpretationDataModel?,
+                                            _ error: Error?
+                                        ) -> Void)? = nil,
+                                                    onEvent: ((_ event: SimultaneousInterpretationEventModel) -> Void)? = nil,
+                                                   onFinish: ((_ report: SimultaneousInterpretationReportModel?) -> Void)? = nil)
 
 /// Stops the current simultaneous interpretation session.
-static func stopSimultaneousInterpretation()
+public static func stopSimultaneousInterpretation()
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Starts a simultaneous interpretation session.
 /// - Parameters:
 ///   - config: The session configuration.
@@ -108,16 +94,14 @@ static func stopSimultaneousInterpretation()
 ///   - streamResultHandler: Called with incremental interpretation results.
 ///   - onEvent: Called for session-level events.
 ///   - onFinish: Called with the optional final report.
-+ (void)startSimultaneousInterpretationWithConfig:
-    (AIBudsSimultaneousInterpretationConfig *)config
-        onStartSuccess:(void (^ _Nullable)(id<AIBudsSimultaneousInterpretationSessionConvertible> session))onStartSuccess
-        onStartFailure:(void (^ _Nullable)(NSError *error))onStartFailure
-    onStopByInterruption:
-    (void (^ _Nullable)(NSError * _Nullable error))onStopByInterruption
-        onException:(void (^ _Nullable)(NSError *error))onException
-        streamResultHandler:(void (^ _Nullable)(BOOL isFinal, AIBudsSimultaneousInterpretationDataModel * _Nullable response, NSError * _Nullable error))streamResultHandler
-        onEvent:(void (^ _Nullable)(AIBudsSimultaneousInterpretationEventModel *event))onEvent
-        onFinish:(void (^ _Nullable)(AIBudsSimultaneousInterpretationReportModel * _Nullable report))onFinish;
++ (void)startSimultaneousInterpretationWithConfig:(AIBudsSimultaneousInterpretationConfig * _Nonnull)config
+                                   onStartSuccess:(void (^ _Nullable)(id <AIBudsSimultaneousInterpretationSessionConvertible> _Nonnull))onStartSuccess
+                                   onStartFailure:(void (^ _Nullable)(NSError * _Nonnull))onStartFailure
+                             onStopByInterruption:(void (^ _Nullable)(NSError * _Nullable))onStopByInterruption
+                                      onException:(void (^ _Nullable)(NSError * _Nonnull))onException
+                              streamResultHandler:(void (^ _Nullable)(BOOL, AIBudsSimultaneousInterpretationDataModel * _Nullable, NSError * _Nullable))streamResultHandler
+                                          onEvent:(void (^ _Nullable)(AIBudsSimultaneousInterpretationEventModel * _Nonnull))onEvent
+                                         onFinish:(void (^ _Nullable)(AIBudsSimultaneousInterpretationReportModel * _Nullable))onFinish;
 
 /// Stops the current simultaneous interpretation session.
 + (void)stopSimultaneousInterpretation;
@@ -193,7 +177,7 @@ AIBudsAISDK.startSimultaneousInterpretation(
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsSimultaneousInterpretationConfig *config =
     [AIBudsSimultaneousInterpretationConfig defaultConfig];
 config.sourceLanguage = @"zh-CN";
@@ -215,9 +199,8 @@ config.preferSpeakerOutput = NO;
     onException:^(NSError *error) {
         NSLog(@"Session exception: %@", error.localizedDescription);
     }
-    streamResultHandler:^(BOOL isFinal,
-                          AIBudsSimultaneousInterpretationDataModel *response,
-                          NSError *error) {
+    streamResultHandler:^(
+        BOOL isFinal, AIBudsSimultaneousInterpretationDataModel *response, NSError *error) {
         if (error != nil) {
             NSLog(@"%@", error.localizedDescription);
             return;

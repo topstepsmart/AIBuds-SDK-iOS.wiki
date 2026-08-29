@@ -50,27 +50,26 @@ func selfAIAuthenticationDidFinish(isAuthenticated: Bool) {
 
 ### Objective-C
 
-```objc
+```objectivec
 - (void)selfAIAuthenticationDidFinish:(BOOL)isAuthenticated {
     if (![self.device conformsToProtocol:@protocol(AIBudsDeviceServiceAuthAPI)]) {
         return;
     }
 
-    id<AIBudsDeviceServiceAuthAPI> serviceAuthAPI =
-        (id<AIBudsDeviceServiceAuthAPI>)self.device;
+    id<AIBudsDeviceServiceAuthAPI> serviceAuthAPI = (id<AIBudsDeviceServiceAuthAPI>)self.device;
 
     // Report only the result. Authentication is completed by the host app.
     [serviceAuthAPI reportSelfAiServiceAuthResult:isAuthenticated
-                                      completion:^(BOOL reportSucceeded,
-                                                   NSError *error) {
-        if (!reportSucceeded) {
-            NSLog(@"%@", error.localizedDescription);
-            return;
-        }
+                                       completion:^(BOOL reportSucceeded, NSError *error) {
+                                           if (!reportSucceeded) {
+                                               NSLog(@"%@", error.localizedDescription);
+                                               return;
+                                           }
 
-        // A true result allows the device to continue eligible AI flows.
-        // A false result keeps the device informed that the service is unavailable.
-    }];
+                                           // A true result allows the device to continue eligible
+                                           // AI flows. A false result keeps the device informed
+                                           // that the service is unavailable.
+                                       }];
 }
 ```
 

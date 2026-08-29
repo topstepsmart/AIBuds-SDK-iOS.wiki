@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -42,11 +42,11 @@ protocol DeviceWorkModeAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device work mode API.
 @protocol AIBudsDeviceWorkModeAPI <AIBudsDeviceAPI>
-    /// The current work mode of the device.
-    @property (nonatomic, readonly) enum AIBudsWorkMode workMode;
+/// The current work mode of the device.
+@property(nonatomic, readonly) enum AIBudsWorkMode workMode;
 @end
 ```
 
@@ -84,9 +84,9 @@ case .game:
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 id<AIBudsDeviceWorkModeAPI> device = (id<AIBudsDeviceWorkModeAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceWorkModeAPI)]) {
@@ -95,15 +95,15 @@ if (![device conformsToProtocol:@protocol(AIBudsDeviceWorkModeAPI)]) {
 }
 
 switch (device.workMode) {
-    case AIBudsWorkModeNormal:
-        NSLog(@"Normal mode");
-        break;
-    case AIBudsWorkModeGame:
-        NSLog(@"Game mode");
-        break;
-    default:
-        NSLog(@"Unknown work mode");
-        break;
+case AIBudsWorkModeNormal:
+    NSLog(@"Normal mode");
+    break;
+case AIBudsWorkModeGame:
+    NSLog(@"Game mode");
+    break;
+default:
+    NSLog(@"Unknown work mode");
+    break;
 }
 ```
 

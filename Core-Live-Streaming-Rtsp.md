@@ -41,9 +41,9 @@ import AIBudsLiveStream
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 #import <AIBudsFoundation/AIBudsFoundation-Swift.h>
 #import <AIBudsLiveStream/AIBudsLiveStream-Swift.h>
 ```
@@ -59,9 +59,9 @@ var supportsRTSPLiveStreaming: Bool { get }
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Whether RTSP live streaming is supported.
-@property (nonatomic, readonly) BOOL supportsRTSPLiveStreaming;
+@property(nonatomic, readonly) BOOL supportsRTSPLiveStreaming;
 ```
 
 ### Instance Method
@@ -90,7 +90,8 @@ func startRTSPLiveStreaming(
     enterLiveStreamingModeCompletedHandler: AIBudsEnterLiveStreamingModeCompletionHandler?,
     waitingForHotspotOpenHandler: AIBudsLiveStreamingStartingToWaitForHotspotOpenHandler?,
     connectDeviceHotspotStartingHandler: AIBudsLiveStreamingConnectDeviceHotspotStartingHandler?,
-    deviceHotspotConnectCompletionHandler: AIBudsLiveStreamingDeviceHotspotConnectCompletionHandler?,
+    deviceHotspotConnectCompletionHandler:
+        AIBudsLiveStreamingDeviceHotspotConnectCompletionHandler?,
     rtspAddressReceivedHandler: AIBudsLiveStreamingRtspAddressReceivedHandler?,
     sessionStartCompletionHandler: AIBudsLiveStreamingSessionStartCompletionHandler?,
     sessionFinishHandler: AIBudsLiveStreamingSessionFinishHandler?
@@ -99,7 +100,7 @@ func startRTSPLiveStreaming(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Start RTSP live streaming
 /// - Parameters:
 ///   - params: RTSP stream parameters
@@ -114,16 +115,32 @@ func startRTSPLiveStreaming(
 ///   - sessionStartCompletionHandler: Session start completion handler
 ///   - sessionFinishHandler: Session finish handler
 - (void)startRTSPLiveStreamingWithParams:(AIBudsRTSPStreamParams *)params
-        configureHotspotStartingHandler:(AIBudsLiveStreamingConfigureHotspotStartingHandler _Nullable)configureHotspotStartingHandler
-        hotspotConfigureCompletionHandler:(AIBudsLiveStreamingHotspotConfigureCompletionHandler _Nullable)hotspotConfigureCompletionHandler
-        enterLiveStreamingModeStartingHandler:(AIBudsEnterLiveStreamingModeStartingHandler _Nullable)enterLiveStreamingModeStartingHandler
-        enterLiveStreamingModeCompletedHandler:(AIBudsEnterLiveStreamingModeCompletionHandler _Nullable)enterLiveStreamingModeCompletedHandler
-        waitingForHotspotOpenHandler:(AIBudsLiveStreamingStartingToWaitForHotspotOpenHandler _Nullable)waitingForHotspotOpenHandler
-        connectDeviceHotspotStartingHandler:(AIBudsLiveStreamingConnectDeviceHotspotStartingHandler _Nullable)connectDeviceHotspotStartingHandler
-        deviceHotspotConnectCompletionHandler:(AIBudsLiveStreamingDeviceHotspotConnectCompletionHandler _Nullable)deviceHotspotConnectCompletionHandler
-        rtspAddressReceivedHandler:(AIBudsLiveStreamingRtspAddressReceivedHandler _Nullable)rtspAddressReceivedHandler
-        sessionStartCompletionHandler:(AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)sessionStartCompletionHandler
-        sessionFinishHandler:(AIBudsLiveStreamingSessionFinishHandler _Nullable)sessionFinishHandler;
+           configureHotspotStartingHandler:
+               (AIBudsLiveStreamingConfigureHotspotStartingHandler _Nullable)
+                   configureHotspotStartingHandler
+         hotspotConfigureCompletionHandler:
+             (AIBudsLiveStreamingHotspotConfigureCompletionHandler _Nullable)
+                 hotspotConfigureCompletionHandler
+     enterLiveStreamingModeStartingHandler:(AIBudsEnterLiveStreamingModeStartingHandler _Nullable)
+                                               enterLiveStreamingModeStartingHandler
+    enterLiveStreamingModeCompletedHandler:(AIBudsEnterLiveStreamingModeCompletionHandler _Nullable)
+                                               enterLiveStreamingModeCompletedHandler
+              waitingForHotspotOpenHandler:
+                  (AIBudsLiveStreamingStartingToWaitForHotspotOpenHandler _Nullable)
+                      waitingForHotspotOpenHandler
+       connectDeviceHotspotStartingHandler:
+           (AIBudsLiveStreamingConnectDeviceHotspotStartingHandler _Nullable)
+               connectDeviceHotspotStartingHandler
+     deviceHotspotConnectCompletionHandler:
+         (AIBudsLiveStreamingDeviceHotspotConnectCompletionHandler _Nullable)
+             deviceHotspotConnectCompletionHandler
+                rtspAddressReceivedHandler:(AIBudsLiveStreamingRtspAddressReceivedHandler _Nullable)
+                                               rtspAddressReceivedHandler
+             sessionStartCompletionHandler:
+                 (AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)
+                     sessionStartCompletionHandler
+                      sessionFinishHandler:
+                          (AIBudsLiveStreamingSessionFinishHandler _Nullable)sessionFinishHandler;
 ```
 
 See [`startRTSPLiveStreaming`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/79d1b63471c2b8a2) and [`RTSPStreamParams`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/bb066f21a1aff97a).
@@ -149,22 +166,31 @@ let player = LiveStreamingPlayer()
 player.addVideoView(to: videoContainerView)
 
 guard let streamingDevice = device as? LiveStreamingAPI,
-      streamingDevice.supportsRTSPLiveStreaming else { return }
+    streamingDevice.supportsRTSPLiveStreaming
+else { return }
 
 streamingDevice.startRTSPLiveStreaming(
     withParams: .default,
     configureHotspotStartingHandler: { showStage("Configuring hotspot") },
     hotspotConfigureCompletionHandler: { success, error in
-        showStage(success ? "Hotspot configured" : error?.localizedDescription ?? "Hotspot configuration failed")
+        showStage(
+            success
+                ? "Hotspot configured"
+                : error?.localizedDescription ?? "Hotspot configuration failed")
     },
     enterLiveStreamingModeStartingHandler: { showStage("Entering live-stream mode") },
     enterLiveStreamingModeCompletedHandler: { success, error in
-        showStage(success ? "Live-stream mode entered" : error?.localizedDescription ?? "Mode entry failed")
+        showStage(
+            success
+                ? "Live-stream mode entered" : error?.localizedDescription ?? "Mode entry failed")
     },
     waitingForHotspotOpenHandler: { showStage("Waiting for device hotspot") },
     connectDeviceHotspotStartingHandler: { ssid in showStage("Connecting to \(ssid)") },
     deviceHotspotConnectCompletionHandler: { success, error in
-        showStage(success ? "Device hotspot connected" : error?.localizedDescription ?? "Hotspot connection failed")
+        showStage(
+            success
+                ? "Device hotspot connected"
+                : error?.localizedDescription ?? "Hotspot connection failed")
     },
     rtspAddressReceivedHandler: { address in
         guard let url = URL(string: address), url.scheme?.lowercased() == "rtsp" else { return }
@@ -186,7 +212,7 @@ streamingDevice.startRTSPLiveStreaming(
 
 ### Objective-C
 
-```objc
+```objectivec
 self.mediaPlayer = [[AIBudsLiveStreamingPlayer alloc] init];
 [self.mediaPlayer addVideoViewToView:self.videoContainerView];
 
@@ -198,15 +224,21 @@ if (![streamingDevice conformsToProtocol:@protocol(AIBudsLiveStreamingAPI)] ||
 
 __weak typeof(self) weakSelf = self;
 [streamingDevice startRTSPLiveStreamingWithParams:[AIBudsRTSPStreamParams defaultParams]
-    configureHotspotStartingHandler:^{ [weakSelf showStage:@"Configuring hotspot"]; }
+    configureHotspotStartingHandler:^{
+        [weakSelf showStage:@"Configuring hotspot"];
+    }
     hotspotConfigureCompletionHandler:^(BOOL success, NSError *error) {
         [weakSelf handleStageResult:success error:error];
     }
-    enterLiveStreamingModeStartingHandler:^{ [weakSelf showStage:@"Entering live-stream mode"]; }
+    enterLiveStreamingModeStartingHandler:^{
+        [weakSelf showStage:@"Entering live-stream mode"];
+    }
     enterLiveStreamingModeCompletedHandler:^(BOOL success, NSError *error) {
         [weakSelf handleStageResult:success error:error];
     }
-    waitingForHotspotOpenHandler:^{ [weakSelf showStage:@"Waiting for device hotspot"]; }
+    waitingForHotspotOpenHandler:^{
+        [weakSelf showStage:@"Waiting for device hotspot"];
+    }
     connectDeviceHotspotStartingHandler:^(NSString *ssid) {
         [weakSelf showStage:[NSString stringWithFormat:@"Connecting to %@", ssid]];
     }
@@ -215,15 +247,18 @@ __weak typeof(self) weakSelf = self;
     }
     rtspAddressReceivedHandler:^(NSString *address) {
         NSURL *url = [NSURL URLWithString:address];
-        if (![url.scheme.lowercaseString isEqualToString:@"rtsp"]) return;
-        AIBudsVideoSource *source = [[AIBudsVideoSource alloc]
-            initWithUrl:url videoType:AIBudsLiveStreamingVideoTypeNormal];
+        if (![url.scheme.lowercaseString isEqualToString:@"rtsp"])
+            return;
+        AIBudsVideoSource *source =
+            [[AIBudsVideoSource alloc] initWithUrl:url
+                                         videoType:AIBudsLiveStreamingVideoTypeNormal];
         source.isLiveStream = YES;
         [weakSelf.mediaPlayer playWithSource:source];
     }
     sessionStartCompletionHandler:^(BOOL success, NSError *error) {
         [weakSelf setStreamingActive:success];
-        if (error) [weakSelf showError:error];
+        if (error)
+            [weakSelf showError:error];
     }
     sessionFinishHandler:^(BOOL userStopped, NSError *error) {
         [weakSelf.mediaPlayer stop];

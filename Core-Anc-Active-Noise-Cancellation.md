@@ -25,9 +25,9 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -99,56 +99,59 @@ protocol DeviceANCAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports Active Noise Cancellation (ANC).
 @protocol AIBudsDeviceANCAPI <AIBudsDeviceAPI>
-    /// The current Active Noise Cancellation (ANC) mode of the device.
-    @property (nonatomic, readonly) enum AIBudsANCMode ancMode;
+/// The current Active Noise Cancellation (ANC) mode of the device.
+@property(nonatomic, readonly) enum AIBudsANCMode ancMode;
 
-    /// The current ANC gain value of the device.
-    @property (nonatomic, readonly, strong) NSNumber * _Nullable ancGain;
+/// The current ANC gain value of the device.
+@property(nonatomic, readonly, strong) NSNumber *_Nullable ancGain;
 
-    /// The current transparency gain value of the device.
-    @property (nonatomic, readonly, strong) NSNumber * _Nullable transparencyGain;
+/// The current transparency gain value of the device.
+@property(nonatomic, readonly, strong) NSNumber *_Nullable transparencyGain;
 
-    /// Indicates whether the ANC fade feature is currently enabled.
-    @property (nonatomic, readonly) BOOL isAncFadeOn;
+/// Indicates whether the ANC fade feature is currently enabled.
+@property(nonatomic, readonly) BOOL isAncFadeOn;
 
-    /// Sets the Active Noise Cancellation (ANC) mode for the device.
-    /// - Parameters:
-    ///   - mode: The desired ANC mode to apply.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: Indicates whether the operation completed successfully.
-    ///     - error: An optional error object that provides details if the operation failed; `nil` if the operation succeeded.
-    - (void)setAncMode:(enum AIBudsANCMode)mode
+/// Sets the Active Noise Cancellation (ANC) mode for the device.
+/// - Parameters:
+///   - mode: The desired ANC mode to apply.
+///   - completion: A closure that is called when the operation completes.
+///     - success: Indicates whether the operation completed successfully.
+///     - error: An optional error object that provides details if the operation failed; `nil` if
+///     the operation succeeded.
+- (void)setAncMode:(enum AIBudsANCMode)mode
         completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Sets the ANC gain value for the device.
-    /// - Parameters:
-    ///   - ancGain: The desired ANC gain value to apply.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: Indicates whether the operation completed successfully.
-    ///     - error: An optional error object that provides details if the operation failed; `nil` if the operation succeeded.
-    - (void)setAncGain:(NSInteger)ancGain
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the ANC gain value for the device.
+/// - Parameters:
+///   - ancGain: The desired ANC gain value to apply.
+///   - completion: A closure that is called when the operation completes.
+///     - success: Indicates whether the operation completed successfully.
+///     - error: An optional error object that provides details if the operation failed; `nil` if
+///     the operation succeeded.
+- (void)setAncGain:(NSInteger)ancGain completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Sets the transparency gain value for the device.
-    /// - Parameters:
-    ///   - transparencyGain: The desired transparency gain value to apply.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: Indicates whether the operation completed successfully.
-    ///     - error: An optional error object that provides details if the operation failed; `nil` if the operation succeeded.
-    - (void)setTransparencyGain:(NSInteger)transparencyGain
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the transparency gain value for the device.
+/// - Parameters:
+///   - transparencyGain: The desired transparency gain value to apply.
+///   - completion: A closure that is called when the operation completes.
+///     - success: Indicates whether the operation completed successfully.
+///     - error: An optional error object that provides details if the operation failed; `nil` if
+///     the operation succeeded.
+- (void)setTransparencyGain:(NSInteger)transparencyGain
+                 completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Enables or disables the ANC fade feature for the device.
-    /// - Parameters:
-    ///   - isOn: A Boolean value indicating whether to enable (`true`) or disable (`false`) the ANC fade feature.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: Indicates whether the operation completed successfully.
-    ///     - error: An optional error object that provides details if the operation failed; `nil` if the operation succeeded.
-    - (void)setAncFadeOn:(BOOL)isOn
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Enables or disables the ANC fade feature for the device.
+/// - Parameters:
+///   - isOn: A Boolean value indicating whether to enable (`true`) or disable (`false`) the ANC
+///   fade feature.
+///   - completion: A closure that is called when the operation completes.
+///     - success: Indicates whether the operation completed successfully.
+///     - error: An optional error object that provides details if the operation failed; `nil` if
+///     the operation succeeded.
+- (void)setAncFadeOn:(BOOL)isOn completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -192,7 +195,8 @@ The methods return no value directly. Their completion callback receives `succes
 import AIBuds
 
 guard let device = device as? DeviceANCAPI,
-      device.ancMode != .unknown else {
+    device.ancMode != .unknown
+else {
     print("Device does not support ANC")
     return
 }
@@ -205,9 +209,9 @@ print("ANC fade: \(device.isAncFadeOn)")
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 id<AIBudsDeviceANCAPI> device = (id<AIBudsDeviceANCAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceANCAPI)] ||
@@ -238,14 +242,15 @@ device.setAncMode(.anc) { success, error in
 
 ### Objective-C
 
-```objc
-[device setAncMode:AIBudsANCModeAnc completion:^(BOOL success, NSError * _Nullable error) {
-    if (!success) {
-        NSLog(@"Failed to change ANC mode: %@", error.localizedDescription);
-        return;
-    }
-    NSLog(@"ANC mode updated");
-}];
+```objectivec
+[device setAncMode:AIBudsANCModeAnc
+        completion:^(BOOL success, NSError *_Nullable error) {
+            if (!success) {
+                NSLog(@"Failed to change ANC mode: %@", error.localizedDescription);
+                return;
+            }
+            NSLog(@"ANC mode updated");
+        }];
 ```
 
 ### Change Gain and Fade
@@ -262,7 +267,7 @@ device.setAncFadeOn(true, completion: nil)
 
 ### Objective-C
 
-```objc
+```objectivec
 [device setAncGain:60 completion:nil];
 [device setTransparencyGain:40 completion:nil];
 [device setAncFadeOn:YES completion:nil];

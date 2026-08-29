@@ -34,9 +34,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -55,7 +55,7 @@ protocol DeviceInfoAPI: DeviceAPI
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Defines the persistent identity and capabilities of an AIBuds device.
 @protocol AIBudsDeviceConvertible <NSSecureCoding, NSObject>
 
@@ -170,7 +170,10 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
         ("Auto Reconnect", device.shouldAutoReconnectWhenAppLaunch ? "Yes" : "No"),
         ("Advertisement Data", device.advertisementDataString ?? unavailable),
         ("Manufacturer Data", device.manufacturerHexDataString ?? unavailable),
-        ("Advertisement Timestamp", formattedDate(device.timestampOfAdvertisementData, unavailable: unavailable)),
+        (
+            "Advertisement Timestamp",
+            formattedDate(device.timestampOfAdvertisementData, unavailable: unavailable)
+        ),
         ("Screen Name", device.screenName ?? unavailable),
         ("Custom Content", device.customContent ?? unavailable),
     ]
@@ -204,18 +207,19 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-- (NSArray<NSDictionary<NSString *, NSString *> *> *)deviceDetailsForDevice:(id<AIBudsDeviceConvertible>)device {
+- (NSArray<NSDictionary<NSString *, NSString *> *> *)deviceDetailsForDevice:
+    (id<AIBudsDeviceConvertible>)device {
     NSString *unavailable = @"N/A";
     NSMutableArray<NSDictionary<NSString *, NSString *> *> *details = [NSMutableArray array];
 
     void (^addDetail)(NSString *, id _Nullable) = ^(NSString *label, id _Nullable value) {
         [details addObject:@{
-            @"label": label,
-            @"value": value ? [value description] : unavailable,
+            @"label" : label,
+            @"value" : value ? [value description] : unavailable,
         }];
     };
 
@@ -280,10 +284,10 @@ info.requestQueryStorageInfo { success, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceInfoAPI> info = (id<AIBudsDeviceInfoAPI>)self.device;
 if ([info conformsToProtocol:@protocol(AIBudsDeviceInfoAPI)]) {
-    [info requestQueryStorageInfoWithCompletion:^(BOOL success, NSError * _Nullable error) {
+    [info requestQueryStorageInfoWithCompletion:^(BOOL success, NSError *_Nullable error) {
         if (!success) {
             NSLog(@"Storage query failed: %@", error.localizedDescription);
             return;

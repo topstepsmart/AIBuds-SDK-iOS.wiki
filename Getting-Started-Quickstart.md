@@ -22,27 +22,25 @@ import AIBudsLiveStream
 import AIBudsCrashReporter
 import AIBudsAllInOne
 ```
-
   
   ### Objective-C
 
 ```objectivec
-#import <AIBuds/AIBuds.h>
-#import <AIBuds/AIBuds-Swift.h>
 #import <ABMate/ABMate-Swift.h>
-#import <AIBudsLog/AIBudsLog-Swift.h>
-#import <AIBudsAIFoundation/AIBudsAIFoundation-Swift.h>
+#import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 #import <AIBudsAI/AIBudsAI-Swift.h>
-#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
+#import <AIBudsAIFoundation/AIBudsAIFoundation-Swift.h>
+#import <AIBudsAllInOne/AIBudsAllInOne-Swift.h>
+#import <AIBudsCrashReporter/AIBudsCrashReporter-Swift.h>
+#import <AIBudsCrashReporter/AIBudsCrashReporter.h>
+#import <AIBudsLiveStream/AIBudsLiveStream-Swift.h>
+#import <AIBudsLog/AIBudsLog-Swift.h>
 #import <AIBudsMagicHelper/AIBudsMagicHelper-Swift.h>
+#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
 #import <AIBudsVoiceAssistant/AIBudsVoiceAssistant-Swift.h>
 #import <AIBudsXLFacility/AIBudsXLFacility-Swift.h>
-#import <AIBudsLiveStream/AIBudsLiveStream-Swift.h>
-#import <AIBudsCrashReporter/AIBudsCrashReporter.h>
-#import <AIBudsCrashReporter/AIBudsCrashReporter-Swift.h>
-#import <AIBudsAllInOne/AIBudsAllInOne-Swift.h>
 ```
-
   
 
 ## Step 2: Initialize the SDK
@@ -54,7 +52,10 @@ First, you need to initialize the AIBuds SDK in your application. This is typica
 ```swift
 // AppDelegate.swift
 
-func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+) -> Bool {
     // Initialize AIBuds SDK with Full Installation
     initWithFullInstallation()
 
@@ -94,9 +95,10 @@ private func initWithCustomInstallation() {
     let sdkConfiguration = SDKConfiguration.default()
     // Set log level to verbose
     sdkConfiguration.logLevel = .verbose
-    let success = AIBudsSDK.initialize([ABMateSDK.shared()],
-                                 configuration: sdkConfiguration,
-                                 delegate: self)
+    let success = AIBudsSDK.initialize(
+        [ABMateSDK.shared()],
+        configuration: sdkConfiguration,
+        delegate: self)
     if !success {
         print("AIBudsSDK initialize failed.")
     }
@@ -110,8 +112,10 @@ private func initWithCustomInstallation() {
     AIBudsSDK.setOnDeviceVoiceAssistantPlugin(OnDeviceVoiceAssistantPlugin.shared())
 
     // Initialize AI SDK with all AI SDKs you would like to integrate into your app
-    let aiSuccess = AIBudsAISDK.initialize([StarBurstSDK.shared(),
-                                            MagicHelperSDK.shared()])
+    let aiSuccess = AIBudsAISDK.initialize([
+        StarBurstSDK.shared(),
+        MagicHelperSDK.shared(),
+    ])
     if !aiSuccess {
         print("AIBudsAISDK initialize failed.")
     }
@@ -130,14 +134,14 @@ private func initWithCustomInstallation() {
     AIDashboardSDK.start()
 }
 ```
-
   
   ### Objective-C
 
 ```objectivec
 // AppDelegate.m
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+- (BOOL)application:(UIApplication *)application
+    didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
     // Initialize AIBuds SDK with Full Installation
     [self initWithFullInstallation];
@@ -151,16 +155,18 @@ private func initWithCustomInstallation() {
 /// Initialize AIBuds SDK with Full Installation
 - (void)initWithFullInstallation {
     // Initialize AIBuds SDK
-    if(![AIBudsAllInOneSDK initWithDelegate:self]) {
+    if (![AIBudsAllInOneSDK initWithDelegate:self]) {
         NSLog(@"%@", @"Failed to initialize AIBuds AllInOne SDK.");
     }
 
     // Install crash reporter
-    [AIBudsAllInOneSDK installCrashReporterWithLastCrashReportCallback:^(NSString * _Nullable reportFilePath) {
-        NSLog(@"Last crash report path: %@", reportFilePath);
-    } reportListUpdateCallback:^{
-        NSLog(@"Crash report list updated");
-    }];
+    [AIBudsAllInOneSDK
+        installCrashReporterWithLastCrashReportCallback:^(NSString *_Nullable reportFilePath) {
+            NSLog(@"Last crash report path: %@", reportFilePath);
+        }
+        reportListUpdateCallback:^{
+            NSLog(@"Crash report list updated");
+        }];
     // Set user info for crash reporter
     [AIBudsCrashReporterSDK setUserInfo:@"Tom" forKey:@"User Name"];
     [AIBudsCrashReporterSDK setUserInfo:@"199" forKey:@"User ID"];
@@ -175,13 +181,13 @@ private func initWithCustomInstallation() {
     [AIBudsLogSDK setXLFacilityPlugin:[AIBudsXLFacilitySDK shared]];
 
     // Initialize AIBuds SDK with all Ble SDKs you would like to integrate into your app
-    AIBudsSDKConfiguration* sdkConfiguration = [AIBudsSDKConfiguration defaultConfiguration];
+    AIBudsSDKConfiguration *sdkConfiguration = [AIBudsSDKConfiguration defaultConfiguration];
     // Set log level to verbose
     sdkConfiguration.logLevel = AIBudsLogLevelVerbose;
-    BOOL success = [AIBudsSDK initWithBleSDKs:@[[ABMateSDK shared]]
-                                               configuration:sdkConfiguration
-                                                    delegate:self];
-    if(!success) {
+    BOOL success = [AIBudsSDK initWithBleSDKs:@[ [ABMateSDK shared] ]
+                                configuration:sdkConfiguration
+                                     delegate:self];
+    if (!success) {
         NSLog(@"%@", @"AIBudsSDK initialize failed.");
     }
 
@@ -194,18 +200,20 @@ private func initWithCustomInstallation() {
     [AIBudsSDK setOnDeviceVoiceAssistantPlugin:[AIBudsOnDeviceVoiceAssistantPlugin shared]];
 
     // Initialize AI SDK with all AI SDKs you would like to integrate into your app
-    success = [AIBudsAISDK initWithAISDKs:@[[AIBudsStarBurstSDK shared],
-                                            [AIBudsMagicHelperSDK shared]]];
-    if(!success) {
+    success = [AIBudsAISDK
+        initWithAISDKs:@[ [AIBudsStarBurstSDK shared], [AIBudsMagicHelperSDK shared] ]];
+    if (!success) {
         NSLog(@"%@", @"AIBudsAISDK initialize failed.");
     }
 
     // Install crash reporter
-    [AIBudsCrashReporterSDK installCrashReporterWithLastCrashReportCallback:^(NSString * _Nullable reportFilePath) {
-        NSLog(@"Last crash report path: %@", reportFilePath);
-    } reportListUpdateCallback:^{
-        NSLog(@"Crash report list updated");
-    }];
+    [AIBudsCrashReporterSDK
+        installCrashReporterWithLastCrashReportCallback:^(NSString *_Nullable reportFilePath) {
+            NSLog(@"Last crash report path: %@", reportFilePath);
+        }
+        reportListUpdateCallback:^{
+            NSLog(@"Crash report list updated");
+        }];
     // Set user info for crash reporter
     [AIBudsCrashReporterSDK setUserInfo:@"Tom" forKey:@"User Name"];
     [AIBudsCrashReporterSDK setUserInfo:@"199" forKey:@"User ID"];
@@ -214,7 +222,6 @@ private func initWithCustomInstallation() {
     [AIDashboardSDK start];
 }
 ```
-
   
   
 
@@ -236,19 +243,20 @@ AIBudsSDK.startScanning(
     }
 )
 ```
-
   
   ### Objective-C
 
 ```objectivec
 // Start scanning for devices
-[AIBudsSDK startScanningWithTimeout:nil deviceFoundHandler:^(id<AIBudsFoundDeviceConvertible>  _Nonnull device, BOOL isExistingDevice) {
-    NSLog(@"Found device: %@, RSSI: %@", device.name, device.rssi);
-} completion:^{
+[AIBudsSDK startScanningWithTimeout:nil
+                 deviceFoundHandler:^(id<AIBudsFoundDeviceConvertible> _Nonnull device,
+                                      BOOL isExistingDevice) {
+                     NSLog(@"Found device: %@, RSSI: %@", device.name, device.rssi);
+                 }
+                         completion:^{
 
-}];
+                         }];
 ```
-
   
 
 ## Step 4: Add a Device
@@ -275,7 +283,6 @@ func store(_ discoveredDevice: FoundDeviceConvertible) {
     }
 }
 ```
-
   
   ### Objective-C
 
@@ -284,7 +291,9 @@ func store(_ discoveredDevice: FoundDeviceConvertible) {
     // Convert the SDK scan result into a persistent device.
     id<AIBudsDeviceConvertible> device =
         [AIBudsSDK makeStorableDeviceFromDiscovered:discoveredDevice];
-    if (device == nil) { return; }
+    if (device == nil) {
+        return;
+    }
 
     // Optional app-owned display information.
     device.screenName = device.name;
@@ -297,7 +306,6 @@ func store(_ discoveredDevice: FoundDeviceConvertible) {
     }
 }
 ```
-
   
 
 ## Step 5: Connect to a Device
@@ -331,7 +339,6 @@ param.userId = "199"
 // Connect to the device
 device.connect(param)
 ```
-
   
   ### Objective-C
 
@@ -361,7 +368,6 @@ param.userId = @"199";
 // Connect to the device
 [device connectWithParams:param];
 ```
-
   
 
 ## Step 6: Send Commands
@@ -382,7 +388,6 @@ device.setDeviceTime(date) { success, statusCode, error in
     }
 }
 ```
-
   
   ### Objective-C
 
@@ -391,16 +396,17 @@ device.setDeviceTime(date) { success, statusCode, error in
 id<AIBudsDeviceInfoAPI> device = (id<AIBudsDeviceInfoAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceInfoAPI)]) {
     NSDate *date = [NSDate date];
-    [device setDeviceTime:date completion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (success) {
-            NSLog(@"Device time set successfully");
-        } else {
-            NSLog(@"Failed to set device time: %@", error.localizedDescription);
-        }
-    }];
+    [device
+        setDeviceTime:date
+           completion:^(BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+               if (success) {
+                   NSLog(@"Device time set successfully");
+               } else {
+                   NSLog(@"Failed to set device time: %@", error.localizedDescription);
+               }
+           }];
 }
 ```
-
   
 
 ## Step 7: Handle Device Delegate
@@ -442,7 +448,6 @@ extension YourViewController: DeviceDelegate {
     /// ... other delegate methods...
 }
 ```
-
   
   ### Objective-C
 
@@ -486,7 +491,6 @@ self.device.delegate = self;
 
 @end
 ```
-
   
 
 ## Step 8: Disconnect from a Device
@@ -499,7 +503,6 @@ When you're done with a device, you should disconnect from it:
 // Disconnect from a device
 device.disconnect()
 ```
-
   
   ### Objective-C
 
@@ -508,7 +511,6 @@ device.disconnect()
 id<AIBudsDeviceConvertible> device = self.device;
 [device disconnect];
 ```
-
   
   
 

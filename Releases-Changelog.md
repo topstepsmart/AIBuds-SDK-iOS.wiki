@@ -1,11 +1,19 @@
 # CHANGELOG
 
+## Release — Build 20260829001 (2026-08-29)
+
+## V1.0.1-beta.3
+
+- Improved media file importing and video stabilization to reduce excessive memory and CPU usage and prevent related app crashes.
+- Enhanced the file import demo with a before-and-after view for comparing video stabilization results.
+- Added a new API to format device media storage by deleting all media files.
+
 ## Release — Build 20260826002 (2026-08-26)
 
 ## V1.0.1-beta.2
 
 - Added support for over-ear headphones, allowing them to be recognized and their battery levels to be interpreted correctly.
-- Improved access to device capability information and added hardware configuration details.
+- Refined device capability definitions and added information about the device’s hardware configuration.
 - Improved SDK stability.
 
 ## Release — Build 20260826001 (2026-08-26)

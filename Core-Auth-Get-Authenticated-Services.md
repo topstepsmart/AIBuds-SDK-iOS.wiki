@@ -16,11 +16,11 @@ protocol DeviceServiceAuthAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device service authentication API.
 @protocol AIBudsDeviceServiceAuthAPI <AIBudsDeviceAPI>
 /// A collection of currently authorized services.
-@property (nonatomic, readonly) AIBudsAuthorizedServices authorizedServices;
+@property(nonatomic, readonly) AIBudsAuthorizedServices authorizedServices;
 @end
 ```
 
@@ -46,9 +46,8 @@ let voiceAssistantAuthorized = services.contains(.onDeviceVoiceAssistant)
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceServiceAuthAPI> device =
-    (id<AIBudsDeviceServiceAuthAPI>)self.device;
+```objectivec
+id<AIBudsDeviceServiceAuthAPI> device = (id<AIBudsDeviceServiceAuthAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceServiceAuthAPI)]) {
     AIBudsAuthorizedServices services = device.authorizedServices;
     BOOL starBurstAuthorized = (services & AIBudsAuthorizedServicesStarBurst) != 0;

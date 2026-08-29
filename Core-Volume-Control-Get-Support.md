@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -45,14 +45,14 @@ protocol DeviceVolumeControlAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device volume control API.
 @protocol AIBudsDeviceVolumeControlAPI <AIBudsDeviceAPI>
-    /// The device's volume-set capability.
-    @property (nonatomic, readonly) enum AIBudsVolumeSetCapability volumeSetCapability;
+/// The device's volume-set capability.
+@property(nonatomic, readonly) enum AIBudsVolumeSetCapability volumeSetCapability;
 
-    /// Current volumes information of the device, or `nil` if unavailable.
-    @property (nonatomic, readonly, strong) AIBudsVolumesInfoModel * _Nullable volumesInfo;
+/// Current volumes information of the device, or `nil` if unavailable.
+@property(nonatomic, readonly, strong) AIBudsVolumesInfoModel *_Nullable volumesInfo;
 @end
 ```
 
@@ -104,12 +104,11 @@ if let volumes = device.volumesInfo {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceVolumeControlAPI> device =
-    (id<AIBudsDeviceVolumeControlAPI>)self.device;
+id<AIBudsDeviceVolumeControlAPI> device = (id<AIBudsDeviceVolumeControlAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceVolumeControlAPI)]) {
     AIBudsVolumesInfoModel *volumes = device.volumesInfo;
     NSLog(@"System prompt: %@", volumes.systemPromptVolume);

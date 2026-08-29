@@ -22,6 +22,7 @@ To get started with the AIBuds SDK, follow these steps:
 - **Power Management**: Control device power state with `power-off`
 - **Pairing Management**: Manage device pairing relationships with `unpair-device`
 - **Factory Reset**: Reset device to factory settings with `factory-reset`
+- **Media Storage**: Use [`formatStorage`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/29a15deda3edc233) to delete all device media after explicit user confirmation; the API delegates to the existing delete-all-media operation rather than issuing a separate filesystem-format command
 
 ### Error Handling
 

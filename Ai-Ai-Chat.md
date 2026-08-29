@@ -43,7 +43,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
@@ -64,41 +64,23 @@ import AIBudsAIFoundation
 ///   - onEvent: Called for session-level events.
 ///   - onError: Called for runtime session errors.
 ///   - onFinish: Called with the final session report.
-static func startAIChat(
-    _ config: AIChatSessionConfig = .default,
-    onStartSuccess: ((
-        AIChatSessionConvertible
-    ) -> Void)? = nil,
-    onStartFailure: ((
-        Error
-    ) -> Void)? = nil,
-    onChatData: ((
-        AIChatDataModel
-    ) -> Void)? = nil,
-    onIntent: ((
-        AIChatIntentModel
-    ) -> Void)? = nil,
-    onVoiceData: ((
-        AIChatVoiceDataModel
-    ) -> Void)? = nil,
-    onEvent: ((
-        AIChatEventModel
-    ) -> Void)? = nil,
-    onError: ((
-        NSError
-    ) -> Void)? = nil,
-    onFinish: ((
-        AIChatSessionReportModel
-    ) -> Void)? = nil
-)
+public static func startAIChat(_ config: AIChatSessionConfig = .default,
+                         onStartSuccess: ((_ session: AIChatSessionConvertible) -> Void)? = nil,
+                         onStartFailure: ((_ error: Error) -> Void)? = nil,
+                             onChatData: ((_ chatData: AIChatDataModel) -> Void)? = nil,
+                               onIntent: ((_ intent: AIChatIntentModel) -> Void)? = nil,
+                            onVoiceData: ((_ voiceData: AIChatVoiceDataModel) -> Void)? = nil,
+                                onEvent: ((_ event: AIChatEventModel) -> Void)? = nil,
+                                onError: ((_ error: NSError) -> Void)? = nil,
+                               onFinish: ((_ report: AIChatSessionReportModel) -> Void)? = nil) -> Void
 
 /// Stops the active AI chat session. This is safe when no session is active.
-static func stopAIChat()
+public static func stopAIChat()
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Starts an AI chat session.
 /// - Parameters:
 ///   - config: The chat session configuration.
@@ -110,15 +92,15 @@ static func stopAIChat()
 ///   - onEvent: Called for session-level events.
 ///   - onError: Called for runtime session errors.
 ///   - onFinish: Called with the final session report.
-+ (void)startAIChatWithConfig:(AIBudsAIChatSessionConfig *)config
-        onStartSuccess:(void (^ _Nullable)(id<AIBudsAIChatSessionConvertible> session))onStartSuccess
-        onStartFailure:(void (^ _Nullable)(NSError *error))onStartFailure
-        onChatData:(void (^ _Nullable)(AIBudsAIChatDataModel *chatData))onChatData
-        onIntent:(void (^ _Nullable)(AIBudsAIChatIntentModel *intent))onIntent
-        onVoiceData:(void (^ _Nullable)(AIBudsAIChatVoiceDataModel *voiceData))onVoiceData
-        onEvent:(void (^ _Nullable)(AIBudsAIChatEventModel *event))onEvent
-        onError:(void (^ _Nullable)(NSError *error))onError
-        onFinish:(void (^ _Nullable)(AIBudsAIChatSessionReportModel *report))onFinish;
++ (void)startAIChatWithConfig:(AIBudsAIChatSessionConfig * _Nonnull)config
+               onStartSuccess:(void (^ _Nullable)(id <AIBudsAIChatSessionConvertible> _Nonnull))onStartSuccess
+               onStartFailure:(void (^ _Nullable)(NSError * _Nonnull))onStartFailure
+                   onChatData:(void (^ _Nullable)(AIBudsAIChatDataModel * _Nonnull))onChatData
+                     onIntent:(void (^ _Nullable)(AIBudsAIChatIntentModel * _Nonnull))onIntent
+                  onVoiceData:(void (^ _Nullable)(AIBudsAIChatVoiceDataModel * _Nonnull))onVoiceData
+                      onEvent:(void (^ _Nullable)(AIBudsAIChatEventModel * _Nonnull))onEvent
+                      onError:(void (^ _Nullable)(NSError * _Nonnull))onError
+                     onFinish:(void (^ _Nullable)(AIBudsAIChatSessionReportModel * _Nonnull))onFinish;
 
 /// Stops the active AI chat session. This is safe when no session is active.
 + (void)stopAIChat;
@@ -180,7 +162,7 @@ config.autoSelectAgentIfNotSpecified = providerAgentID == nil
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsAIServiceVendor vendor = AIBudsAIServiceVendorStarBurst;
 [AIBudsAISDK setAIServiceVendor:vendor];
 
@@ -190,24 +172,22 @@ NSString *language = supportedLanguages.firstObject.languageCode;
 
 NSMutableDictionary<NSString *, id> *options = [NSMutableDictionary dictionary];
 if (self.providerAgentID.length > 0) {
-    options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] =
-        self.providerAgentID;
+    options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] = self.providerAgentID;
 }
 if (self.providerSpeakerID.length > 0) {
     options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstSpeakerId] =
         self.providerSpeakerID;
 }
 
-AIBudsAIChatSessionConfig *config =
-    [[AIBudsAIChatSessionConfig alloc]
+AIBudsAIChatSessionConfig *config = [[AIBudsAIChatSessionConfig alloc]
         initWithLanguageForSpeechInput:language
-        audioChannel:AIBudsAIChatAudioChannelOpusInA2dpOut
+                          audioChannel:AIBudsAIChatAudioChannelOpusInA2dpOut
         allowUserToInterruptAIResponse:YES
-        maxPauseDurationBeforeAIResponds:0.8
-        autoEndSessionAfterNoInputDuration:15.0
-        enableVoicePlayback:YES
-        shouldSaveVoiceForDebugging:NO
-        additionalOptions:options];
+      maxPauseDurationBeforeAIResponds:0.8
+    autoEndSessionAfterNoInputDuration:15.0
+                   enableVoicePlayback:YES
+           shouldSaveVoiceForDebugging:NO
+                     additionalOptions:options];
 config.autoSelectAgentIfNotSpecified = self.providerAgentID.length == 0;
 ```
 
@@ -253,7 +233,6 @@ AIBudsAISDK.startAIChat(
     }
 )
 ```
-
 When the device supplies decoded 16-bit PCM for an Opus chat session, forward it to the retained session:
 
 ```swift
@@ -262,7 +241,7 @@ currentSession?.appendInt16PCM?(decodedPCMData)
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsAIChatSessionConfig *config = [AIBudsAIChatSessionConfig defaultConfig];
 config.audioChannel = AIBudsAIChatAudioChannelOpusInA2dpOut;
 config.languageForSpeechInput = @"en-US";
@@ -294,10 +273,9 @@ config.languageForSpeechInput = @"en-US";
         [self saveReport:report];
     }];
 ```
-
 Forward decoded PCM when required:
 
-```objc
+```objectivec
 [self.currentSession appendInt16PCM:decodedPCMData];
 ```
 
@@ -314,7 +292,7 @@ currentSession = nil
 
 ### Objective-C
 
-```objc
+```objectivec
 [AIBudsAISDK stopAIChat];
 self.currentSession = nil;
 ```

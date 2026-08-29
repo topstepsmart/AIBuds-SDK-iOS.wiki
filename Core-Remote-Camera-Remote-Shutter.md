@@ -32,17 +32,19 @@ protocol DeviceRemoteShutterAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device remote shutter API.
 @protocol AIBudsDeviceRemoteShutterAPI <AIBudsDeviceAPI>
-    /// Syncs the app’s real-time remote-shutter response state to the device after the device triggers remote shutter.
-    /// - Parameters:
-    ///   - state: The real-time remote-shutter response state to sync to the device.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)syncRemoteShutterStateToDevice:(enum AIBudsRemoteShutterState)state
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Syncs the app’s real-time remote-shutter response state to the device after the device triggers
+/// remote shutter.
+/// - Parameters:
+///   - state: The real-time remote-shutter response state to sync to the device.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)syncRemoteShutterStateToDevice:(enum AIBudsRemoteShutterState)state
+                            completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -65,13 +67,13 @@ optional func device(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Callback when remote shutter event received
 /// - Parameters:
 ///   - device: the device
 ///   - event: the remote shutter event
 - (void)device:(id<AIBudsDeviceConvertible> _Nonnull)device
-        didReceiveRemoteShutterEvent:(enum AIBudsRemoteShutterEvent)event;
+    didReceiveRemoteShutterEvent:(enum AIBudsRemoteShutterEvent)event;
 ```
 
 ## Usage Examples
@@ -90,7 +92,8 @@ func device(
     switch event {
     case .enter:
         prepareAppCamera { ready in
-            let state: RemoteShutterState = ready
+            let state: RemoteShutterState =
+                ready
                 ? .enteredPhotoMode
                 : .exitedOrUnableToEnter
             remoteShutter.syncRemoteShutterStateToDevice(state, completion: nil)
@@ -116,36 +119,35 @@ func device(
 
 ### Objective-C
 
-```objc
+```objectivec
 - (void)device:(id<AIBudsDeviceConvertible>)device
     didReceiveRemoteShutterEvent:(AIBudsRemoteShutterEvent)event {
-    id<AIBudsDeviceRemoteShutterAPI> remoteShutter =
-        (id<AIBudsDeviceRemoteShutterAPI>)device;
-    if (![remoteShutter conformsToProtocol:@protocol(AIBudsDeviceRemoteShutterAPI)]) return;
+    id<AIBudsDeviceRemoteShutterAPI> remoteShutter = (id<AIBudsDeviceRemoteShutterAPI>)device;
+    if (![remoteShutter conformsToProtocol:@protocol(AIBudsDeviceRemoteShutterAPI)])
+        return;
 
     switch (event) {
-        case AIBudsRemoteShutterEventEnter:
-            [self prepareAppCameraWithCompletion:^(BOOL ready) {
-                AIBudsRemoteShutterState state = ready
-                    ? AIBudsRemoteShutterStateEnteredPhotoMode
-                    : AIBudsRemoteShutterStateExitedOrUnableToEnter;
-                [remoteShutter syncRemoteShutterStateToDevice:state completion:nil];
-            }];
-            break;
-        case AIBudsRemoteShutterEventCapture:
-            [self captureAppPhotoWithCompletion:^(BOOL success) {
-                AIBudsRemoteShutterState state = success
-                    ? AIBudsRemoteShutterStatePhotoSuccess
-                    : AIBudsRemoteShutterStatePhotoFailed;
-                [remoteShutter syncRemoteShutterStateToDevice:state completion:nil];
-            }];
-            break;
-        case AIBudsRemoteShutterEventExit:
-            [self stopAppCamera];
-            [remoteShutter syncRemoteShutterStateToDevice:AIBudsRemoteShutterStateExitedOrUnableToEnter completion:nil];
-            break;
-        default:
-            break;
+    case AIBudsRemoteShutterEventEnter:
+        [self prepareAppCameraWithCompletion:^(BOOL ready) {
+            AIBudsRemoteShutterState state = ready ? AIBudsRemoteShutterStateEnteredPhotoMode
+                                                   : AIBudsRemoteShutterStateExitedOrUnableToEnter;
+            [remoteShutter syncRemoteShutterStateToDevice:state completion:nil];
+        }];
+        break;
+    case AIBudsRemoteShutterEventCapture:
+        [self captureAppPhotoWithCompletion:^(BOOL success) {
+            AIBudsRemoteShutterState state = success ? AIBudsRemoteShutterStatePhotoSuccess
+                                                     : AIBudsRemoteShutterStatePhotoFailed;
+            [remoteShutter syncRemoteShutterStateToDevice:state completion:nil];
+        }];
+        break;
+    case AIBudsRemoteShutterEventExit:
+        [self stopAppCamera];
+        [remoteShutter syncRemoteShutterStateToDevice:AIBudsRemoteShutterStateExitedOrUnableToEnter
+                                           completion:nil];
+        break;
+    default:
+        break;
     }
 }
 ```

@@ -27,9 +27,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -53,16 +53,17 @@ protocol DeviceInfoAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device information related API.
 @protocol AIBudsDeviceInfoAPI <AIBudsDeviceAPI>
-    /// Synchronizes the device time with the current time.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)syncDeviceTimeWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Synchronizes the device time with the current time.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)syncDeviceTimeWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -84,13 +85,14 @@ func syncDeviceTime(_ completion: AIBudsStatusCodeCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Synchronizes the device time with the current time.
 /// - Parameters:
 ///   - completion: A closure that is called when the operation completes.
 ///     - success: `true` if the operation was successful; otherwise `false`.
 ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
 - (void)syncDeviceTimeWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 ```
 
@@ -134,15 +136,14 @@ final class DeviceManager {
         device.syncDeviceTime { success, statusCode, error in
             if !success {
                 print(
-                    "Time synchronization failed: " +
-                    (error?.localizedDescription ?? "Unknown error")
+                    "Time synchronization failed: "
+                        + (error?.localizedDescription ?? "Unknown error")
                 )
                 return
             }
 
             print(
-                "Time synchronized successfully. Status code: " +
-                (statusCode?.stringValue ?? "N/A")
+                "Time synchronized successfully. Status code: " + (statusCode?.stringValue ?? "N/A")
             )
         }
     }
@@ -151,14 +152,14 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
 
 /// The connected device
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 
 @end
 
@@ -173,18 +174,14 @@ final class DeviceManager {
     }
 
     [device syncDeviceTimeWithCompletion:^(
-        BOOL success,
-        NSNumber * _Nullable statusCode,
-        NSError * _Nullable error
-    ) {
+                BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
         if (!success) {
             NSLog(@"Time synchronization failed: %@",
                   error.localizedDescription ?: @"Unknown error");
             return;
         }
 
-        NSLog(@"Time synchronized successfully. Status code: %@",
-              statusCode ?: @"N/A");
+        NSLog(@"Time synchronized successfully. Status code: %@", statusCode ?: @"N/A");
     }];
 }
 

@@ -39,26 +39,29 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports camera.
 @protocol AIBudsDeviceCameraAPI <AIBudsDeviceAPI>
-    /// Requests to take a photo with the specified capture mode.
-    /// - Parameters:
-    ///   - mode: The capture mode for photo taking.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestPhotoTakingWithCaptureMode:(enum AIBudsCaptureMode)mode
-        completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests to take a photo with the specified capture mode.
+/// - Parameters:
+///   - mode: The capture mode for photo taking.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestPhotoTakingWithCaptureMode:(enum AIBudsCaptureMode)mode
+                               completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
-    /// Requests to stop the current photo taking session.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestStopPhotoTakingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests to stop the current photo taking session.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestStopPhotoTakingWithCompletion:
+    (AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -91,15 +94,22 @@ device.requestStopPhotoTaking { success, _, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
-    [device requestPhotoTakingWithCaptureMode:AIBudsCaptureModeCamera completion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (!success) NSLog(@"Photo request failed: %@", error.localizedDescription);
-    }];
+    [device requestPhotoTakingWithCaptureMode:AIBudsCaptureModeCamera
+                                   completion:^(BOOL success,
+                                                NSNumber *_Nullable statusCode,
+                                                NSError *_Nullable error) {
+                                       if (!success)
+                                           NSLog(@"Photo request failed: %@",
+                                                 error.localizedDescription);
+                                   }];
 
-    [device requestStopPhotoTakingWithCompletion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (!success) NSLog(@"Stop failed: %@", error.localizedDescription);
+    [device requestStopPhotoTakingWithCompletion:^(
+                BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+        if (!success)
+            NSLog(@"Stop failed: %@", error.localizedDescription);
     }];
 }
 ```

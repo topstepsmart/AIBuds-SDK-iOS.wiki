@@ -35,24 +35,27 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports camera.
 @protocol AIBudsDeviceCameraAPI <AIBudsDeviceAPI>
-    /// Requests to start video recording.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestVideoRecordingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests to start video recording.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestVideoRecordingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
-    /// Requests to stop the current video recording session.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestStopVideoRecordingWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Requests to stop the current video recording session.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)requestStopVideoRecordingWithCompletion:
+    (AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -83,15 +86,19 @@ device.requestStopVideoRecording { success, _, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
-    [device requestVideoRecordingWithCompletion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (!success) NSLog(@"Start failed: %@", error.localizedDescription);
+    [device requestVideoRecordingWithCompletion:^(
+                BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+        if (!success)
+            NSLog(@"Start failed: %@", error.localizedDescription);
     }];
 
-    [device requestStopVideoRecordingWithCompletion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (!success) NSLog(@"Stop failed: %@", error.localizedDescription);
+    [device requestStopVideoRecordingWithCompletion:^(
+                BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+        if (!success)
+            NSLog(@"Stop failed: %@", error.localizedDescription);
     }];
 }
 ```

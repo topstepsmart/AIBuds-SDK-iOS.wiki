@@ -42,9 +42,9 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -123,7 +123,7 @@ func startCameraOta(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Start camera OTA upgrade from a local firmware path.
 ///
 /// - Parameters:
@@ -147,26 +147,51 @@ func startCameraOta(
 ///   - flashingCompletedHandler: Called when firmware flashing completes.
 ///   - phaseProgressHandler: Returns `Transferring` or `Flashing` and progress from `0` to `100`.
 ///   - completionHandler: Returns final upgrade success and error.
-- (void)startCameraOtaWithFilePath:(NSString * _Nonnull)filePath
-        configureHotspotStartingHandler:(AIBudsCameraOtaConfigureHotspotStartingHandler _Nullable)configureHotspotStartingHandler
-        hotspotConfigureCompletionHandler:(AIBudsCameraOtaHotspotConfigureCompletionHandler _Nullable)hotspotConfigureCompletionHandler
-        enterCameraOtaModeStartingHandler:(AIBudsEnterCameraOtaModeStartingHandler _Nullable)enterCameraOtaModeStartingHandler
-        enterCameraOtaModeCompletedHandler:(AIBudsEnterCameraOtaModeCompletionHandler _Nullable)enterCameraOtaModeCompletedHandler
-        waitingForHotspotOpenHandler:(AIBudsCameraOtaStartingToWaitForHotspotOpenHandler _Nullable)waitingForHotspotOpenHandler
-        connectDeviceHotspotStartingHandler:(AIBudsCameraOtaConnectDeviceHotspotStartingHandler _Nullable)connectDeviceHotspotStartingHandler
-        deviceHotspotConnectCompletionHandler:(AIBudsCameraOtaDeviceHotspotConnectCompletionHandler _Nullable)deviceHotspotConnectCompletionHandler
-        httpServerStartingHandler:(AIBudsCameraOtaHttpServerStartingHandler _Nullable)httpServerStartingHandler
-        httpServerStartCompletionHandler:(AIBudsCameraOtaHttpServerStartCompletionHandler _Nullable)httpServerStartCompletionHandler
-        sendingFirmwareUrlHandler:(AIBudsCameraOtaSendingFirmwareUrlHandler _Nullable)sendingFirmwareUrlHandler
-        firmwareUrlSendCompletionHandler:(AIBudsCameraOtaFirmwareUrlSendCompletionHandler _Nullable)firmwareUrlSendCompletionHandler
-        startCompletionHandler:(AIBudsCameraOtaStartCompletionHandler _Nullable)startCompletionHandler
-        fileTransferStartedHandler:(AIBudsCameraOtaFileTransferStartedHandler _Nullable)fileTransferStartedHandler
-        fileTransferCompletedHandler:(AIBudsCameraOtaFileTransferCompletedHandler _Nullable)fileTransferCompletedHandler
-        waitingForFlashingHandler:(AIBudsCameraOtaWaitingForFlashingHandler _Nullable)waitingForFlashingHandler
-        flashingStartedHandler:(AIBudsCameraOtaFlashingStartedHandler _Nullable)flashingStartedHandler
-        flashingCompletedHandler:(AIBudsCameraOtaFlashingCompletedHandler _Nullable)flashingCompletedHandler
-        phaseProgressHandler:(AIBudsCameraOtaPhaseProgressHandler _Nullable)phaseProgressHandler
-        completionHandler:(AIBudsCameraOtaCompletionHandler _Nullable)completionHandler;
+- (void)startCameraOtaWithFilePath:(NSString *_Nonnull)filePath
+          configureHotspotStartingHandler:(AIBudsCameraOtaConfigureHotspotStartingHandler _Nullable)
+                                              configureHotspotStartingHandler
+        hotspotConfigureCompletionHandler:
+            (AIBudsCameraOtaHotspotConfigureCompletionHandler _Nullable)
+                hotspotConfigureCompletionHandler
+        enterCameraOtaModeStartingHandler:
+            (AIBudsEnterCameraOtaModeStartingHandler _Nullable)enterCameraOtaModeStartingHandler
+       enterCameraOtaModeCompletedHandler:
+           (AIBudsEnterCameraOtaModeCompletionHandler _Nullable)enterCameraOtaModeCompletedHandler
+             waitingForHotspotOpenHandler:
+                 (AIBudsCameraOtaStartingToWaitForHotspotOpenHandler _Nullable)
+                     waitingForHotspotOpenHandler
+      connectDeviceHotspotStartingHandler:
+          (AIBudsCameraOtaConnectDeviceHotspotStartingHandler _Nullable)
+              connectDeviceHotspotStartingHandler
+    deviceHotspotConnectCompletionHandler:
+        (AIBudsCameraOtaDeviceHotspotConnectCompletionHandler _Nullable)
+            deviceHotspotConnectCompletionHandler
+                httpServerStartingHandler:
+                    (AIBudsCameraOtaHttpServerStartingHandler _Nullable)httpServerStartingHandler
+         httpServerStartCompletionHandler:
+             (AIBudsCameraOtaHttpServerStartCompletionHandler _Nullable)
+                 httpServerStartCompletionHandler
+                sendingFirmwareUrlHandler:
+                    (AIBudsCameraOtaSendingFirmwareUrlHandler _Nullable)sendingFirmwareUrlHandler
+         firmwareUrlSendCompletionHandler:
+             (AIBudsCameraOtaFirmwareUrlSendCompletionHandler _Nullable)
+                 firmwareUrlSendCompletionHandler
+                   startCompletionHandler:
+                       (AIBudsCameraOtaStartCompletionHandler _Nullable)startCompletionHandler
+               fileTransferStartedHandler:
+                   (AIBudsCameraOtaFileTransferStartedHandler _Nullable)fileTransferStartedHandler
+             fileTransferCompletedHandler:
+                 (AIBudsCameraOtaFileTransferCompletedHandler _Nullable)fileTransferCompletedHandler
+                waitingForFlashingHandler:
+                    (AIBudsCameraOtaWaitingForFlashingHandler _Nullable)waitingForFlashingHandler
+                   flashingStartedHandler:
+                       (AIBudsCameraOtaFlashingStartedHandler _Nullable)flashingStartedHandler
+                 flashingCompletedHandler:
+                     (AIBudsCameraOtaFlashingCompletedHandler _Nullable)flashingCompletedHandler
+                     phaseProgressHandler:
+                         (AIBudsCameraOtaPhaseProgressHandler _Nullable)phaseProgressHandler
+                        completionHandler:
+                            (AIBudsCameraOtaCompletionHandler _Nullable)completionHandler;
 ```
 
 See [`startCameraOta`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/13b410b87e8b20d4) in the API Reference.
@@ -218,13 +243,20 @@ cameraOtaDevice.startCameraOta(
         print("Configuring device hotspot")
     },
     hotspotConfigureCompletionHandler: { success, error in
-        print(success ? "Hotspot configured" : "Hotspot configuration failed: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "Hotspot configured"
+                : "Hotspot configuration failed: \(error?.localizedDescription ?? "Unknown error")")
     },
     enterCameraOtaModeStartingHandler: {
         print("Entering Camera OTA mode")
     },
     enterCameraOtaModeCompletedHandler: { success, error in
-        print(success ? "Camera OTA mode ready" : "Could not enter Camera OTA mode: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "Camera OTA mode ready"
+                : "Could not enter Camera OTA mode: \(error?.localizedDescription ?? "Unknown error")"
+        )
     },
     waitingForHotspotOpenHandler: {
         print("Waiting for device hotspot")
@@ -233,22 +265,34 @@ cameraOtaDevice.startCameraOta(
         print("Connecting to \(ssid)")
     },
     deviceHotspotConnectCompletionHandler: { success, error in
-        print(success ? "Device hotspot connected" : "Hotspot connection failed: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "Device hotspot connected"
+                : "Hotspot connection failed: \(error?.localizedDescription ?? "Unknown error")")
     },
     httpServerStartingHandler: {
         print("Starting local HTTP server")
     },
     httpServerStartCompletionHandler: { success, error in
-        print(success ? "HTTP server ready" : "HTTP server failed: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "HTTP server ready"
+                : "HTTP server failed: \(error?.localizedDescription ?? "Unknown error")")
     },
     sendingFirmwareUrlHandler: { firmwareURL in
         print("Sending firmware URL: \(firmwareURL)")
     },
     firmwareUrlSendCompletionHandler: { success, error in
-        print(success ? "Firmware URL sent" : "URL delivery failed: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "Firmware URL sent"
+                : "URL delivery failed: \(error?.localizedDescription ?? "Unknown error")")
     },
     startCompletionHandler: { success, error in
-        print(success ? "Camera OTA started" : "Camera OTA could not start: \(error?.localizedDescription ?? "Unknown error")")
+        print(
+            success
+                ? "Camera OTA started"
+                : "Camera OTA could not start: \(error?.localizedDescription ?? "Unknown error")")
     },
     fileTransferStartedHandler: {
         print("Firmware transfer started")
@@ -285,9 +329,8 @@ cameraOtaDevice.startCameraOta(
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceCameraOtaAPI> cameraOtaDevice =
-    (id<AIBudsDeviceCameraOtaAPI>)self.device;
+```objectivec
+id<AIBudsDeviceCameraOtaAPI> cameraOtaDevice = (id<AIBudsDeviceCameraOtaAPI>)self.device;
 
 if (![cameraOtaDevice conformsToProtocol:@protocol(AIBudsDeviceCameraOtaAPI)]) {
     NSLog(@"Camera OTA is not supported");
@@ -298,37 +341,37 @@ if (![cameraOtaDevice conformsToProtocol:@protocol(AIBudsDeviceCameraOtaAPI)]) {
     configureHotspotStartingHandler:^{
         NSLog(@"Configuring device hotspot");
     }
-    hotspotConfigureCompletionHandler:^(BOOL success, NSError * _Nullable error) {
+    hotspotConfigureCompletionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Hotspot configured" : error.localizedDescription);
     }
     enterCameraOtaModeStartingHandler:^{
         NSLog(@"Entering Camera OTA mode");
     }
-    enterCameraOtaModeCompletedHandler:^(BOOL success, NSError * _Nullable error) {
+    enterCameraOtaModeCompletedHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Camera OTA mode ready" : error.localizedDescription);
     }
     waitingForHotspotOpenHandler:^{
         NSLog(@"Waiting for device hotspot");
     }
-    connectDeviceHotspotStartingHandler:^(NSString * _Nonnull ssid) {
+    connectDeviceHotspotStartingHandler:^(NSString *_Nonnull ssid) {
         NSLog(@"Connecting to %@", ssid);
     }
-    deviceHotspotConnectCompletionHandler:^(BOOL success, NSError * _Nullable error) {
+    deviceHotspotConnectCompletionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Device hotspot connected" : error.localizedDescription);
     }
     httpServerStartingHandler:^{
         NSLog(@"Starting local HTTP server");
     }
-    httpServerStartCompletionHandler:^(BOOL success, NSError * _Nullable error) {
+    httpServerStartCompletionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"HTTP server ready" : error.localizedDescription);
     }
-    sendingFirmwareUrlHandler:^(NSString * _Nonnull firmwareUrl) {
+    sendingFirmwareUrlHandler:^(NSString *_Nonnull firmwareUrl) {
         NSLog(@"Sending firmware URL: %@", firmwareUrl);
     }
-    firmwareUrlSendCompletionHandler:^(BOOL success, NSError * _Nullable error) {
+    firmwareUrlSendCompletionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Firmware URL sent" : error.localizedDescription);
     }
-    startCompletionHandler:^(BOOL success, NSError * _Nullable error) {
+    startCompletionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Camera OTA started" : error.localizedDescription);
     }
     fileTransferStartedHandler:^{
@@ -353,7 +396,7 @@ if (![cameraOtaDevice conformsToProtocol:@protocol(AIBudsDeviceCameraOtaAPI)]) {
             NSLog(@"Flashing: %ld%%", (long)progress);
         }
     }
-    completionHandler:^(BOOL success, NSError * _Nullable error) {
+    completionHandler:^(BOOL success, NSError *_Nullable error) {
         NSLog(@"%@", success ? @"Camera OTA completed successfully" : error.localizedDescription);
     }];
 ```

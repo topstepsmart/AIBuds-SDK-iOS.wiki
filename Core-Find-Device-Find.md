@@ -25,9 +25,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -67,23 +67,23 @@ public protocol DeviceFindAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Controls the locate-device indication on a connected device.
 ///
 /// This API operates on the device represented by the conforming object. It
 /// does not perform Bluetooth discovery or scan for nearby devices. A
 /// successful completion means command acceptance, not physical location.
 @protocol AIBudsDeviceFindAPI <AIBudsDeviceAPI>
-    /// Requests that the connected device start its locate-device indication.
-    ///
-    /// The completion reports command processing. A supported device reports
-    /// the terminal found event separately through the device or SDK delegate.
-    /// - Parameters:
-    ///   - completion: Called when command processing completes.
-    ///     - success: `true` when the device accepted the command; otherwise,
-    ///       `false`.
-    ///     - error: The command or communication error, or `nil` on success.
-    - (void)findDeviceWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Requests that the connected device start its locate-device indication.
+///
+/// The completion reports command processing. A supported device reports
+/// the terminal found event separately through the device or SDK delegate.
+/// - Parameters:
+///   - completion: Called when command processing completes.
+///     - success: `true` when the device accepted the command; otherwise,
+///       `false`.
+///     - error: The command or communication error, or `nil` on success.
+- (void)findDeviceWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -110,7 +110,7 @@ func findDevice(_ completion: AIBudsCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Requests that the connected device start its locate-device indication.
 ///
 /// The completion reports command processing. A supported device reports the
@@ -170,9 +170,9 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 id<AIBudsDeviceFindAPI> device = (id<AIBudsDeviceFindAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceFindAPI)]) {
@@ -180,10 +180,9 @@ if (![device conformsToProtocol:@protocol(AIBudsDeviceFindAPI)]) {
     return;
 }
 
-[device findDeviceWithCompletion:^(BOOL success, NSError * _Nullable error) {
+[device findDeviceWithCompletion:^(BOOL success, NSError *_Nullable error) {
     if (!success) {
-        NSLog(@"Failed to start finding: %@",
-              error.localizedDescription ?: @"Unknown error");
+        NSLog(@"Failed to start finding: %@", error.localizedDescription ?: @"Unknown error");
         return;
     }
 
@@ -211,7 +210,7 @@ func deviceDidReportFound(_ device: DeviceConvertible) {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Called when the device reports that it has been found.
 ///
 /// This is distinct from the find command completion, which only reports

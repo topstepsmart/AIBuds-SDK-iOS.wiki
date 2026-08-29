@@ -39,9 +39,9 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -98,11 +98,11 @@ protocol DeviceOtaAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device OTA upgrade API.
 @protocol AIBudsDeviceOtaAPI <AIBudsDeviceAPI>
 /// OTA battery limit, 0...100, unit: percent.
-@property (nonatomic, readonly) NSInteger otaBatteryLimit;
+@property(nonatomic, readonly) NSInteger otaBatteryLimit;
 
 /// Start OTA upgrade from a local firmware path.
 ///
@@ -117,10 +117,10 @@ protocol DeviceOtaAPI: DeviceAPI {
 ///     - success: `YES` if the upgrade succeeded; otherwise `NO`.
 ///     - avgSpeed: Average transfer speed in kB/s.
 ///     - error: Failure information, or `nil` if the upgrade succeeded.
-- (void)startOtaWithFilePath:(NSString * _Nonnull)filePath
-        startHandler:(AIBudsOtaStartCompletionHandler _Nullable)startHandler
-        progressHandler:(AIBudsOtaProgressHandler _Nullable)progressHandler
-        completionHandler:(AIBudsOtaCompletionHandler _Nullable)completionHandler;
+- (void)startOtaWithFilePath:(NSString *_Nonnull)filePath
+                startHandler:(AIBudsOtaStartCompletionHandler _Nullable)startHandler
+             progressHandler:(AIBudsOtaProgressHandler _Nullable)progressHandler
+           completionHandler:(AIBudsOtaCompletionHandler _Nullable)completionHandler;
 
 /// Start OTA upgrade with an explicit transfer protocol configuration.
 ///
@@ -136,11 +136,11 @@ protocol DeviceOtaAPI: DeviceAPI {
 ///     - success: `YES` if the upgrade succeeded; otherwise `NO`.
 ///     - avgSpeed: Average transfer speed in kB/s.
 ///     - error: Failure information, or `nil` if the upgrade succeeded.
-- (void)startOtaWithFilePath:(NSString * _Nonnull)filePath
-        configuration:(AIBudsOtaConfiguration * _Nonnull)configuration
-        startHandler:(AIBudsOtaStartCompletionHandler _Nullable)startHandler
-        progressHandler:(AIBudsOtaProgressHandler _Nullable)progressHandler
-        completionHandler:(AIBudsOtaCompletionHandler _Nullable)completionHandler;
+- (void)startOtaWithFilePath:(NSString *_Nonnull)filePath
+               configuration:(AIBudsOtaConfiguration *_Nonnull)configuration
+                startHandler:(AIBudsOtaStartCompletionHandler _Nullable)startHandler
+             progressHandler:(AIBudsOtaProgressHandler _Nullable)progressHandler
+           completionHandler:(AIBudsOtaCompletionHandler _Nullable)completionHandler;
 @end
 ```
 
@@ -172,32 +172,44 @@ guard deviceBatteryPercent >= device.otaBatteryLimit else {
     return
 }
 
-device.startOta(withFilePath: firmwareURL.path, startHandler: { success, error in
-    if !success { print(error?.localizedDescription ?? "OTA failed to start") }
-}, progressHandler: { progress in
-    print("OTA: \(Int(progress * 100))%")
-}, completionHandler: { success, averageSpeed, error in
-    print(success ? "OTA completed at \(averageSpeed) kB/s" : (error?.localizedDescription ?? "OTA failed"))
-})
+device.startOta(
+    withFilePath: firmwareURL.path,
+    startHandler: { success, error in
+        if !success { print(error?.localizedDescription ?? "OTA failed to start") }
+    },
+    progressHandler: { progress in
+        print("OTA: \(Int(progress * 100))%")
+    },
+    completionHandler: { success, averageSpeed, error in
+        print(
+            success
+                ? "OTA completed at \(averageSpeed) kB/s"
+                : (error?.localizedDescription ?? "OTA failed"))
+    })
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceOtaAPI> device = (id<AIBudsDeviceOtaAPI>)self.device;
-if (![device conformsToProtocol:@protocol(AIBudsDeviceOtaAPI)]) return;
+if (![device conformsToProtocol:@protocol(AIBudsDeviceOtaAPI)])
+    return;
 
-[device startOtaWithFilePath:firmwareURL.path startHandler:^(BOOL success, NSError * _Nullable error) {
-    if (!success) NSLog(@"OTA failed to start: %@", error.localizedDescription);
-} progressHandler:^(CGFloat progress) {
-    NSLog(@"OTA: %.0f%%", progress * 100);
-} completionHandler:^(BOOL success, CGFloat averageSpeed, NSError * _Nullable error) {
-    if (success) {
-        NSLog(@"OTA completed at %.2f kB/s", averageSpeed);
-    } else {
-        NSLog(@"OTA failed: %@", error.localizedDescription);
+[device startOtaWithFilePath:firmwareURL.path
+    startHandler:^(BOOL success, NSError *_Nullable error) {
+        if (!success)
+            NSLog(@"OTA failed to start: %@", error.localizedDescription);
     }
-}];
+    progressHandler:^(CGFloat progress) {
+        NSLog(@"OTA: %.0f%%", progress * 100);
+    }
+    completionHandler:^(BOOL success, CGFloat averageSpeed, NSError *_Nullable error) {
+        if (success) {
+            NSLog(@"OTA completed at %.2f kB/s", averageSpeed);
+        } else {
+            NSLog(@"OTA failed: %@", error.localizedDescription);
+        }
+    }];
 ```
 
 ### Use an Explicit OTA Protocol
@@ -222,30 +234,36 @@ device.startOta(
         print("OTA: \(Int(progress * 100))%")
     },
     completionHandler: { success, averageSpeed, error in
-        print(success ? "OTA completed at \(averageSpeed) kB/s" : (error?.localizedDescription ?? "OTA failed"))
+        print(
+            success
+                ? "OTA completed at \(averageSpeed) kB/s"
+                : (error?.localizedDescription ?? "OTA failed"))
     }
 )
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsOtaConfiguration *configuration = [[AIBudsOtaConfiguration alloc] init];
 configuration.otaProtocol = AIBudsOtaProtocolKindFitcloudPro;
 
 [device startOtaWithFilePath:firmwareURL.path
-               configuration:configuration
-                startHandler:^(BOOL success, NSError * _Nullable error) {
-    if (!success) NSLog(@"OTA failed to start: %@", error.localizedDescription);
-} progressHandler:^(CGFloat progress) {
-    NSLog(@"OTA: %.0f%%", progress * 100);
-} completionHandler:^(BOOL success, CGFloat averageSpeed, NSError * _Nullable error) {
-    if (success) {
-        NSLog(@"OTA completed at %.2f kB/s", averageSpeed);
-    } else {
-        NSLog(@"OTA failed: %@", error.localizedDescription);
+    configuration:configuration
+    startHandler:^(BOOL success, NSError *_Nullable error) {
+        if (!success)
+            NSLog(@"OTA failed to start: %@", error.localizedDescription);
     }
-}];
+    progressHandler:^(CGFloat progress) {
+        NSLog(@"OTA: %.0f%%", progress * 100);
+    }
+    completionHandler:^(BOOL success, CGFloat averageSpeed, NSError *_Nullable error) {
+        if (success) {
+            NSLog(@"OTA completed at %.2f kB/s", averageSpeed);
+        } else {
+            NSLog(@"OTA failed: %@", error.localizedDescription);
+        }
+    }];
 ```
 
 ## Error Handling

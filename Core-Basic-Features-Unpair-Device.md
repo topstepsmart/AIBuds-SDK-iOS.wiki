@@ -53,15 +53,16 @@ protocol DeviceCommonAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Defines common device operations including unpairing
 @protocol AIBudsDeviceCommonAPI <AIBudsDeviceAPI>
-    /// Unpairs the device
-    /// - Parameters:
-    ///   - completion: A completion callback that returns the operation result
-    ///     - success: `true` if the operation succeeds, `false` otherwise
-    ///     - error: An `NSError` object describing the error that occurred, or `nil` if the operation succeeds
-    - (void)unpairWithCompletion:(AIBudsCompletionHandler)completion;
+/// Unpairs the device
+/// - Parameters:
+///   - completion: A completion callback that returns the operation result
+///     - success: `true` if the operation succeeds, `false` otherwise
+///     - error: An `NSError` object describing the error that occurred, or `nil` if the operation
+///     succeeds
+- (void)unpairWithCompletion:(AIBudsCompletionHandler)completion;
 @end
 ```
 
@@ -84,12 +85,13 @@ func unpair(_ completion: AIBudsCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Unpairs the device
 /// - Parameters:
 ///   - completion: A completion callback that returns the operation result
 ///     - success: `true` if the operation succeeds, `false` otherwise
-///     - error: An `NSError` object describing the error that occurred, or `nil` if the operation succeeds
+///     - error: An `NSError` object describing the error that occurred, or `nil` if the operation
+///     succeeds
 - (void)unpairWithCompletion:(AIBudsCompletionHandler)completion;
 ```
 
@@ -152,13 +154,13 @@ class DeviceManager {
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
 
 /// Connected device
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 
 @end
 
@@ -171,7 +173,7 @@ class DeviceManager {
     // Check if the device supports the unpair protocol
     if ([device conformsToProtocol:@protocol(AIBudsDeviceCommonAPI)]) {
         // Execute unpair with completion handler
-        [device unpairWithCompletion:^(BOOL success, NSError * _Nullable error) {
+        [device unpairWithCompletion:^(BOOL success, NSError *_Nullable error) {
             // Handle failure case
             if (!success) {
                 NSLog(@"Unpair failed: %@", error);
@@ -250,15 +252,17 @@ func promptUserToUnpairFromSettings() {
     // Show alert with instructions
     let alert = UIAlertController(
         title: "Unpair Device",
-        message: "To completely unpair the device, go to Settings > Bluetooth, find your device, tap the 'i' icon next to it, then select 'Forget This Device'.",
+        message:
+            "To completely unpair the device, go to Settings > Bluetooth, find your device, tap the 'i' icon next to it, then select 'Forget This Device'.",
         preferredStyle: .alert
     )
-    alert.addAction(UIAlertAction(title: "Open Settings", style: .default) { _ in
-        // Deep link to Bluetooth settings
-        if let url = URL(string: "App-prefs:Bluetooth") {
-            UIApplication.shared.open(url)
-        }
-    })
+    alert.addAction(
+        UIAlertAction(title: "Open Settings", style: .default) { _ in
+            // Deep link to Bluetooth settings
+            if let url = URL(string: "App-prefs:Bluetooth") {
+                UIApplication.shared.open(url)
+            }
+        })
     alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
 
     // Present alert
@@ -270,24 +274,35 @@ func promptUserToUnpairFromSettings() {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Prompt user to unpair from iOS Settings
 - (void)promptUserToUnpairFromSettings {
     UIAlertController *alert = [UIAlertController
         alertControllerWithTitle:@"Unpair Device"
-        message:@"To completely unpair the device, go to Settings > Bluetooth, find your device, tap the 'i' icon next to it, then select 'Forget This Device'."
-        preferredStyle:UIAlertControllerStyleAlert];
+                         message:@"To completely unpair the device, go to Settings > Bluetooth, "
+                                 @"find your device, tap the 'i' icon next to it, then select "
+                                 @"'Forget This Device'."
+                  preferredStyle:UIAlertControllerStyleAlert];
 
-    [alert addAction:[UIAlertAction actionWithTitle:@"Open Settings" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-        NSURL *url = [NSURL URLWithString:@"App-prefs:Bluetooth"];
-        if (url && [[UIApplication sharedApplication] canOpenURL:url]) {
-            [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
-        }
-    }]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Open Settings"
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(UIAlertAction *_Nonnull action) {
+                                                NSURL *url =
+                                                    [NSURL URLWithString:@"App-prefs:Bluetooth"];
+                                                if (url && [[UIApplication sharedApplication]
+                                                               canOpenURL:url]) {
+                                                    [[UIApplication sharedApplication] openURL:url
+                                                                                       options:@{}
+                                                                             completionHandler:nil];
+                                                }
+                                            }]];
 
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel"
+                                              style:UIAlertActionStyleCancel
+                                            handler:nil]];
 
-    UIViewController *viewController = [UIApplication sharedApplication].windows.firstObject.rootViewController;
+    UIViewController *viewController =
+        [UIApplication sharedApplication].windows.firstObject.rootViewController;
     [viewController presentViewController:alert animated:YES completion:nil];
 }
 ```

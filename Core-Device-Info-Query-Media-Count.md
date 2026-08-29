@@ -27,9 +27,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -57,18 +57,19 @@ protocol DeviceInfoAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 @protocol AIBudsDeviceInfoAPI <AIBudsDeviceAPI>
-    /// Media file count information, including counts for photos, videos,
-    /// audio, etc.
-    @property (nonatomic, readonly, strong) AIBudsMediaCountInfoModel * _Nullable mediaCountInfo;
+/// Media file count information, including counts for photos, videos,
+/// audio, etc.
+@property(nonatomic, readonly, strong) AIBudsMediaCountInfoModel *_Nullable mediaCountInfo;
 
-    /// Request to query the device media count information.
-    /// - Parameters:
-    ///   - completion: A closure that is called when the operation completes.
-    ///   - success: `true` if the operation was successful; otherwise `false`.
-    ///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)requestQueryMediaCountInfoWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Request to query the device media count information.
+/// - Parameters:
+///   - completion: A closure that is called when the operation completes.
+///   - success: `true` if the operation was successful; otherwise `false`.
+///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation
+///   was successful.
+- (void)requestQueryMediaCountInfoWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -91,12 +92,13 @@ func requestQueryMediaCountInfo(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Request to query the device media count information.
 /// - Parameters:
 ///   - completion: A closure that is called when the operation completes.
 ///   - success: `true` if the operation was successful; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation
+///   was successful.
 - (void)requestQueryMediaCountInfoWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
@@ -162,12 +164,12 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 @end
 
 @implementation DeviceManager
@@ -179,13 +181,9 @@ final class DeviceManager {
         return;
     }
 
-    [device requestQueryMediaCountInfoWithCompletion:^(
-        BOOL success,
-        NSError * _Nullable error
-    ) {
+    [device requestQueryMediaCountInfoWithCompletion:^(BOOL success, NSError *_Nullable error) {
         if (!success) {
-            NSLog(@"Media-count query failed: %@",
-                  error.localizedDescription ?: @"Unknown error");
+            NSLog(@"Media-count query failed: %@", error.localizedDescription ?: @"Unknown error");
             return;
         }
 

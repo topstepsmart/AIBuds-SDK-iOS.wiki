@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -44,11 +44,11 @@ protocol DeviceWearDetectionAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device wear detection API.
 @protocol AIBudsDeviceWearDetectionAPI <AIBudsDeviceAPI>
-    /// The wear-detection capabilities supported by the device
-    @property (nonatomic, readonly) enum AIBudsWearDetectionCapability wearDetectionCapability;
+/// The wear-detection capabilities supported by the device
+@property(nonatomic, readonly) enum AIBudsWearDetectionCapability wearDetectionCapability;
 @end
 ```
 
@@ -92,27 +92,26 @@ case .supportedAndConfigurable:
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceWearDetectionAPI> device =
-    (id<AIBudsDeviceWearDetectionAPI>)self.device;
+id<AIBudsDeviceWearDetectionAPI> device = (id<AIBudsDeviceWearDetectionAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceWearDetectionAPI)]) {
     NSLog(@"Wear detection is not exposed by this device");
     return;
 }
 
 switch (device.wearDetectionCapability) {
-    case AIBudsWearDetectionCapabilityNone:
-        NSLog(@"Wear detection is not supported");
-        break;
-    case AIBudsWearDetectionCapabilitySupportedNotConfigurable:
-        NSLog(@"Wear detection is supported but not configurable");
-        break;
-    case AIBudsWearDetectionCapabilitySupportedAndConfigurable:
-        NSLog(@"Wear detection is supported and configurable");
-        break;
+case AIBudsWearDetectionCapabilityNone:
+    NSLog(@"Wear detection is not supported");
+    break;
+case AIBudsWearDetectionCapabilitySupportedNotConfigurable:
+    NSLog(@"Wear detection is supported but not configurable");
+    break;
+case AIBudsWearDetectionCapabilitySupportedAndConfigurable:
+    NSLog(@"Wear detection is supported and configurable");
+    break;
 }
 ```
 

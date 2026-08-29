@@ -30,10 +30,10 @@ import AIBudsMagicHelper
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
-#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
 #import <AIBudsMagicHelper/AIBudsMagicHelper-Swift.h>
+#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
 ```
 
 ### Declaration
@@ -48,7 +48,7 @@ The provider lifecycle is managed by [`AIBudsAISDK`](https://docs-aibuds.github.
 ///   recognition priority; a later provider using an already-registered
 ///   Bluetooth data protocol type is ignored.
 /// - Returns: `true` when initialization succeeds; otherwise `false`.
-static func initialize(_ aiSDKs: [AIConnectSDK]) -> Bool
+public static func initialize( _ aiSDKs: [AIConnectSDK] ) -> Bool
 
 /// The current AI service vendor.
 static var aiServiceVendor: AIServiceVendor { get }
@@ -56,68 +56,58 @@ static var aiServiceVendor: AIServiceVendor { get }
 /// Sets the AI service vendor for the SDK.
 /// - Parameter aiServiceVendor: The vendor used by subsequent AI services.
 /// - Important: Call this method before using AI service-dependent functionality.
-static func setAIServiceVendor(_ aiServiceVendor: AIServiceVendor)
+public static func setAIServiceVendor(_ aiServiceVendor: AIServiceVendor) -> Void
 
 /// Returns all languages supported by the specified vendor.
 /// - Parameter vendor: The vendor whose languages are requested.
 /// - Returns: Supported languages, or an empty array when the vendor is `.none`
 ///   or its provider SDK is not registered.
-static func allSupportedLanguages(
-    for vendor: AIServiceVendor
-) -> [AIServiceLanguage]
+public static func allSupportedLanguages(for vendor: AIServiceVendor) -> [AIServiceLanguage]
 
 /// Returns the authentication initiation mode for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication mode is requested.
 /// - Returns: The provider authentication mode.
-static func authenticationMode(
-    for vendor: AIServiceVendor
-) -> AIAuthenticationMode
+public static func authenticationMode(for vendor: AIServiceVendor) -> AIAuthenticationMode
 
 /// Indicates whether the device is authenticated for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication state is requested.
 /// - Returns: `true` when the provider reports an authenticated device.
-static func isAuthenticated(for vendor: AIServiceVendor) -> Bool
+public static func isAuthenticated(for vendor: AIServiceVendor) -> Bool
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Initializes the SDK with the specified provider implementations.
 /// - Parameter aiSDKs: The providers to register. Their order determines
 ///   recognition priority; a later provider using an already-registered
 ///   Bluetooth data protocol type is ignored.
 /// - Returns: `YES` when initialization succeeds; otherwise `NO`.
-+ (BOOL)initWithAISDKs:
-    (NSArray<id<AIBudsAIConnectSDK>> *)aiSDKs;
++ (BOOL)initWithAISDKs:(NSArray<id <AIBudsAIConnectSDK>> * _Nonnull)aiSDKs;
 
 /// The current AI service vendor.
-@property (nonatomic, class, readonly)
-    AIBudsAIServiceVendor aiServiceVendor;
+@property(nonatomic, class, readonly) AIBudsAIServiceVendor aiServiceVendor;
 
 /// Sets the AI service vendor for the SDK.
 /// - Parameter aiServiceVendor: The vendor used by subsequent AI services.
 /// - Important: Call this method before using AI service-dependent functionality.
-+ (void)setAIServiceVendor:
-    (AIBudsAIServiceVendor)aiServiceVendor;
++ (void)setAIServiceVendor:(enum AIBudsAIServiceVendor)aiServiceVendor;
 
 /// Returns all languages supported by the specified vendor.
 /// - Parameter vendor: The vendor whose languages are requested.
 /// - Returns: Supported languages, or an empty array when the vendor is
 ///   `AIBudsAIServiceVendorNone` or its provider SDK is not registered.
-+ (NSArray<AIBudsAIServiceLanguage *> *)allSupportedLanguagesForVendor:
-    (AIBudsAIServiceVendor)vendor;
++ (NSArray<AIBudsAIServiceLanguage *> * _Nonnull)allSupportedLanguagesForVendor:(enum AIBudsAIServiceVendor)vendor;
 
 /// Returns the authentication initiation mode for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication mode is requested.
 /// - Returns: The provider authentication mode.
-+ (AIBudsAIAuthenticationMode)authenticationModeForVendor:
-    (AIBudsAIServiceVendor)vendor;
++ (enum AIBudsAIAuthenticationMode)authenticationModeForVendor:(enum AIBudsAIServiceVendor)vendor;
 
 /// Indicates whether the device is authenticated for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication state is requested.
 /// - Returns: `YES` when the provider reports an authenticated device.
-+ (BOOL)isAuthenticatedForVendor:
-    (AIBudsAIServiceVendor)vendor;
++ (BOOL)isAuthenticatedForVendor:(enum AIBudsAIServiceVendor)vendor;
 ```
 
 ### Service Providers
@@ -156,10 +146,10 @@ guard initialized else {
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
-#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
 #import <AIBudsMagicHelper/AIBudsMagicHelper-Swift.h>
+#import <AIBudsStarBurst/AIBudsStarBurst-Swift.h>
 
 BOOL initialized = [AIBudsAISDK initWithAISDKs:@[
     [AIBudsStarBurstSDK shared],
@@ -188,13 +178,12 @@ print("Supported languages: \(AIBudsAISDK.allSupportedLanguages(for: vendor))")
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsAIServiceVendor vendor = AIBudsAIServiceVendorStarBurst;
 [AIBudsAISDK setAIServiceVendor:vendor];
 
 NSLog(@"Selected provider: %ld", (long)AIBudsAISDK.aiServiceVendor);
-NSLog(@"Supported languages: %@",
-      [AIBudsAISDK allSupportedLanguagesForVendor:vendor]);
+NSLog(@"Supported languages: %@", [AIBudsAISDK allSupportedLanguagesForVendor:vendor]);
 ```
 
 ### Check Authentication Requirements
@@ -207,7 +196,8 @@ After configuring the connected device's AI information, authenticate providers 
 let vendor = AIBudsAISDK.aiServiceVendor
 
 if AIBudsAISDK.authenticationMode(for: vendor) == .appInitiated,
-   !AIBudsAISDK.isAuthenticated(for: vendor) {
+    !AIBudsAISDK.isAuthenticated(for: vendor)
+{
     AIBudsAISDK.authenticateDevice(deviceInfo) { success, error in
         guard success else {
             print(error?.localizedDescription ?? "Authentication failed")
@@ -220,20 +210,20 @@ if AIBudsAISDK.authenticationMode(for: vendor) == .appInitiated,
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsAIServiceVendor vendor = AIBudsAISDK.aiServiceVendor;
 
-if ([AIBudsAISDK authenticationModeForVendor:vendor] ==
-        AIBudsAIAuthenticationModeAppInitiated &&
+if ([AIBudsAISDK authenticationModeForVendor:vendor] == AIBudsAIAuthenticationModeAppInitiated &&
     ![AIBudsAISDK isAuthenticatedForVendor:vendor]) {
-    [AIBudsAISDK authenticateDevice:deviceInfo
-                         completion:^(BOOL success, NSError *error) {
-        if (!success) {
-            NSLog(@"%@", error.localizedDescription ?: @"Authentication failed");
-            return;
-        }
-        NSLog(@"AI provider authenticated");
-    }];
+    [AIBudsAISDK
+        authenticateDevice:deviceInfo
+                completion:^(BOOL success, NSError *error) {
+                    if (!success) {
+                        NSLog(@"%@", error.localizedDescription ?: @"Authentication failed");
+                        return;
+                    }
+                    NSLog(@"AI provider authenticated");
+                }];
 }
 ```
 

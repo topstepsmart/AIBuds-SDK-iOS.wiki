@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol Property
@@ -42,11 +42,11 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports camera.
 @protocol AIBudsDeviceCameraAPI <AIBudsDeviceAPI>
-    /// Camera firmware version string, may be nil if unavailable.
-    @property (nonatomic, readonly, copy) NSString * _Nullable cameraFirmwareVersion;
+/// Camera firmware version string, may be nil if unavailable.
+@property(nonatomic, readonly, copy) NSString *_Nullable cameraFirmwareVersion;
 @end
 ```
 
@@ -67,7 +67,7 @@ print(device.cameraFirmwareVersion ?? "Camera firmware version unavailable")
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
     NSLog(@"%@", device.cameraFirmwareVersion ?: @"Camera firmware version unavailable");

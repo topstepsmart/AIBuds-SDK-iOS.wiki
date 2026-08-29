@@ -43,7 +43,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
@@ -62,35 +62,21 @@ import AIBudsAIFoundation
 ///   - onEvent: Called for session-level events.
 ///   - onError: Called when the running session encounters an error.
 ///   - onFinish: Called with the completed session report.
-static func startAIAudioRecording(
-    _ config: AIAudioRecordingSessionConfig = .default,
-    onStartSuccess: ((
-        AIAudioRecordingSessionConvertible
-    ) -> Void)? = nil,
-    onStartFailure: ((
-        Error
-    ) -> Void)? = nil,
-    onTranscript: ((
-        StreamSpeechASRModel
-    ) -> Void)? = nil,
-    onEvent: ((
-        AIAudioRecordingEventModel
-    ) -> Void)? = nil,
-    onError: ((
-        NSError
-    ) -> Void)? = nil,
-    onFinish: ((
-        AIAudioRecordingReportModel
-    ) -> Void)? = nil
-)
+public static func startAIAudioRecording(_ config: AIAudioRecordingSessionConfig = .default,
+                                   onStartSuccess: ((_ session: AIAudioRecordingSessionConvertible) -> Void)? = nil,
+                                   onStartFailure: ((_ error: Error) -> Void)? = nil,
+                                     onTranscript: ((_ transcriptData: StreamSpeechASRModel) -> Void)? = nil,
+                                          onEvent: ((_ event: AIAudioRecordingEventModel) -> Void)? = nil,
+                                          onError: ((_ error: NSError) -> Void)? = nil,
+                                         onFinish: ((_ report: AIAudioRecordingReportModel) -> Void)? = nil) -> Void
 
 /// Stops the current AI audio recording service session.
-static func stopAIAudioRecording()
+public static func stopAIAudioRecording()
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Starts an AI audio recording session.
 /// - Parameters:
 ///   - config: The session configuration.
@@ -100,18 +86,13 @@ static func stopAIAudioRecording()
 ///   - onEvent: Called for session-level events.
 ///   - onError: Called when the running session encounters an error.
 ///   - onFinish: Called with the completed session report.
-+ (void)startAIAudioRecordingWithConfig:
-    (AIBudsAIAudioRecordingSessionConfig *)config
-    onStartSuccess:
-    (void (^ _Nullable)(id<AIBudsAIAudioRecordingSessionConvertible>))onStartSuccess
-        onStartFailure:(void (^ _Nullable)(NSError *))onStartFailure
-    onTranscript:
-    (void (^ _Nullable)(AIBudsStreamSpeechASRModel *))onTranscript
-    onEvent:
-    (void (^ _Nullable)(AIBudsAIAudioRecordingEventModel *))onEvent
-        onError:(void (^ _Nullable)(NSError *))onError
-    onFinish:
-    (void (^ _Nullable)(AIBudsAIAudioRecordingReportModel *))onFinish;
++ (void)startAIAudioRecordingWithConfig:(AIBudsAIAudioRecordingSessionConfig * _Nonnull)config
+                         onStartSuccess:(void (^ _Nullable)(id <AIBudsAIAudioRecordingSessionConvertible> _Nonnull))onStartSuccess
+                         onStartFailure:(void (^ _Nullable)(NSError * _Nonnull))onStartFailure
+                           onTranscript:(void (^ _Nullable)(AIBudsStreamSpeechASRModel * _Nonnull))onTranscript
+                                onEvent:(void (^ _Nullable)(AIBudsAIAudioRecordingEventModel * _Nonnull))onEvent
+                                onError:(void (^ _Nullable)(NSError * _Nonnull))onError
+                               onFinish:(void (^ _Nullable)(AIBudsAIAudioRecordingReportModel * _Nonnull))onFinish;
 
 /// Stops the current AI audio recording service session.
 + (void)stopAIAudioRecording;
@@ -182,13 +163,12 @@ AIBudsAISDK.startAIAudioRecording(
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsAIAudioRecordingSessionConfig *config =
-    [[AIBudsAIAudioRecordingSessionConfig alloc]
-        initWithRecordingScene:AIBudsRecordingSceneOnSite
-        allowRecordingWhileOffline:YES
-        enableSpeakerDiarization:YES
-        languageForSpeechInput:@"en-US"];
+    [[AIBudsAIAudioRecordingSessionConfig alloc] initWithRecordingScene:AIBudsRecordingSceneOnSite
+                                             allowRecordingWhileOffline:YES
+                                               enableSpeakerDiarization:YES
+                                                 languageForSpeechInput:@"en-US"];
 
 [AIBudsAISDK startAIAudioRecordingWithConfig:config
     onStartSuccess:^(id<AIBudsAIAudioRecordingSessionConvertible> session) {
@@ -196,19 +176,20 @@ AIBudsAIAudioRecordingSessionConfig *config =
         id<AIBudsDeviceAudioRecordingAPI> recordingDevice =
             (id<AIBudsDeviceAudioRecordingAPI>)self.device;
 
-        if (![recordingDevice conformsToProtocol:
-                @protocol(AIBudsDeviceAudioRecordingAPI)]) {
+        if (![recordingDevice conformsToProtocol:@protocol(AIBudsDeviceAudioRecordingAPI)]) {
             [AIBudsAISDK stopAIAudioRecording];
             return;
         }
 
         [recordingDevice startAIAudioRecordingWithScene:AIBudsRecordingSceneOnSite
-            completion:^(BOOL success, NSError *error) {
-                if (!success) {
-                    NSLog(@"%@", error.localizedDescription ?: @"Device recording failed");
-                    [AIBudsAISDK stopAIAudioRecording];
-                }
-            }];
+                                             completion:^(BOOL success, NSError *error) {
+                                                 if (!success) {
+                                                     NSLog(@"%@",
+                                                           error.localizedDescription
+                                                               ?: @"Device recording failed");
+                                                     [AIBudsAISDK stopAIAudioRecording];
+                                                 }
+                                             }];
     }
     onStartFailure:^(NSError *error) {
         NSLog(@"Session start failed: %@", error);

@@ -24,9 +24,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -53,17 +53,18 @@ protocol DeviceWearDetectionAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device wear detection API.
 @protocol AIBudsDeviceWearDetectionAPI <AIBudsDeviceAPI>
-    /// Enable or disable wear-detection functionality
-    /// - Parameters:
-    ///   - enabled: Whether to enable wear detection
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setWearDetectionEnabled:(BOOL)enabled
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Enable or disable wear-detection functionality
+/// - Parameters:
+///   - enabled: Whether to enable wear detection
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setWearDetectionEnabled:(BOOL)enabled
+                     completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -90,15 +91,16 @@ func setWearDetection(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Enable or disable wear-detection functionality
 /// - Parameters:
 ///   - enabled: Whether to enable wear detection
 ///   - completion: A closure that is called when the operation completes.
 ///     - success: `true` if the operation was successful; otherwise `false`.
-///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
 - (void)setWearDetectionEnabled:(BOOL)enabled
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+                     completion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 ### Parameters
@@ -147,31 +149,29 @@ device.setWearDetection(enabled: true) { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceWearDetectionAPI> device =
-    (id<AIBudsDeviceWearDetectionAPI>)self.device;
+id<AIBudsDeviceWearDetectionAPI> device = (id<AIBudsDeviceWearDetectionAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceWearDetectionAPI)]) {
     return;
 }
 
-if (device.wearDetectionCapability !=
-    AIBudsWearDetectionCapabilitySupportedAndConfigurable) {
+if (device.wearDetectionCapability != AIBudsWearDetectionCapabilitySupportedAndConfigurable) {
     NSLog(@"Wear detection is not configurable");
     return;
 }
 
-[device setWearDetectionEnabled:YES
-    completion:^(BOOL success, NSError * _Nullable error) {
-        if (!success) {
-            NSLog(@"Failed to enable wear detection: %@",
-                  error.localizedDescription);
-            return;
-        }
-        NSLog(@"Wear detection enabled");
-    }];
+[device
+    setWearDetectionEnabled:YES
+                 completion:^(BOOL success, NSError *_Nullable error) {
+                     if (!success) {
+                         NSLog(@"Failed to enable wear detection: %@", error.localizedDescription);
+                         return;
+                     }
+                     NSLog(@"Wear detection enabled");
+                 }];
 ```
 
 ## Error Handling

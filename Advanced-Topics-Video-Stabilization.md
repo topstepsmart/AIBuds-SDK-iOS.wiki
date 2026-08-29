@@ -18,6 +18,8 @@ The downloaded original remains the durable fallback while eligible six-axis vid
 
 `AIBuds` coordinates import and invokes a registered [`VideoStabilizationPlugin`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c32ec9bada7a2f48). `AIBudsVideoStabilization` supplies the built-in implementation. `AIBudsAllInOne` registers it during suite initialization; modular integrations must explicitly own registration.
 
+The module also exposes [`VideoStabilizer`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c0f7640da71c6a1d) for processing an already-local compound recording without a device transfer. Retain the returned [`VideoStabilizationTask`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/b68c3ebd4fd88b2d) until completion so the job can be cancelled.
+
 ## Decide Where Processing Belongs
 
 Use SDK-managed processing when import and stabilization should be one coordinated operation. Disable it when the product owns another local or server-side processor. Never decide eligibility from file extension alone; the plugin inspects the local file and `MediaFileInfoModel`.
@@ -31,14 +33,12 @@ The plugin contract must not replace or remove its input. On success prefer the 
 ```swift
 let playableURL = importedFile.stabilizedFileURL ?? importedFile.localFileURL
 ```
-
   
   ### Objective-C
 
 ```objectivec
 NSURL *playableURL = importedFile.stabilizedFileURL ?: importedFile.localFileURL;
 ```
-
   
 
 Do not treat stabilization failure as download failure. Show transfer and stabilization as separate phases and retain per-file state.
@@ -59,7 +59,7 @@ See [`StabilizationStatus`](https://docs-aibuds.github.io/api-reference/aibuds-s
 
 ## Quality and Resource Trade-offs
 
-The built-in default configuration uses `trimRatio = 0.1`, derives bitrate when `averageBitRate = 0`, and searches its bundle for the algorithm license. More crop provides motion margin but removes image area; more bitrate costs storage and throughput. Validate custom settings across representative resolution, duration, motion, storage, and thermal conditions.
+The built-in default configuration uses `trimRatio = 0.1`, derives bitrate when `averageBitRate = 0`, and selects `automatic`. Automatic mode prefers the lower-memory gyro/Metal engine and can fall back to AWEIS when gyro metadata or Metal is unavailable. The configuration also exposes calibrated focal length, axis mapping, sensor time offset, gyro smoothing, AWEIS radius, and console-output controls. More crop provides motion margin but removes image area; more bitrate costs storage and throughput. Validate custom settings across representative resolution, duration, motion, storage, and thermal conditions.
 
 Process eligible files serially unless testing proves parallel work safe. Keep per-file progress (`0.0...1.0`) separate from batch index/count, throttle UI updates, and make cancellation idempotent. During processing the app may hold original, partial, and final files at once.
 

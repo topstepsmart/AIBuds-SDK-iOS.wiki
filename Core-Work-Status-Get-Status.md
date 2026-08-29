@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -42,11 +42,11 @@ protocol DeviceWorkStateAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device work state API.
 @protocol AIBudsDeviceWorkStateAPI <AIBudsDeviceAPI>
-    /// The current working state of the device.
-    @property (nonatomic, readonly) enum AIBudsWorkState workState;
+/// The current working state of the device.
+@property(nonatomic, readonly) enum AIBudsWorkState workState;
 @end
 ```
 
@@ -78,9 +78,9 @@ print("Current work state: \(state.description)")
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 id<AIBudsDeviceWorkStateAPI> device = (id<AIBudsDeviceWorkStateAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceWorkStateAPI)]) {

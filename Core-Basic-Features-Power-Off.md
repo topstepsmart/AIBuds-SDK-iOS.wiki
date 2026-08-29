@@ -53,15 +53,16 @@ protocol DeviceCommonAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Defines common device operations including power off
 @protocol AIBudsDeviceCommonAPI <AIBudsDeviceAPI>
-    /// Power off the device
-    /// - Parameters:
-    ///   - completion: Completion callback that returns the operation result
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)powerOffWithCompletion:(AIBudsCompletionHandler)completion;
+/// Power off the device
+/// - Parameters:
+///   - completion: Completion callback that returns the operation result
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)powerOffWithCompletion:(AIBudsCompletionHandler)completion;
 @end
 ```
 
@@ -84,12 +85,13 @@ func powerOff(_ completion: AIBudsCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Power off the device
 /// - Parameters:
 ///   - completion: Completion callback that returns the operation result
 ///     - success: `true` if the operation was successful; otherwise `false`.
-///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
 - (void)powerOffWithCompletion:(AIBudsCompletionHandler)completion;
 ```
 
@@ -152,13 +154,13 @@ class DeviceManager {
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
 
 /// The connected device
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 
 @end
 
@@ -171,7 +173,7 @@ class DeviceManager {
     // Ensure the device supports power off protocol
     if ([device conformsToProtocol:@protocol(AIBudsDeviceCommonAPI)]) {
         // Execute power off with completion handler
-        [device powerOffWithCompletion:^(BOOL success, NSError * _Nullable error) {
+        [device powerOffWithCompletion:^(BOOL success, NSError *_Nullable error) {
             // Handle failure case
             if (!success) {
                 NSLog(@"Power off failed: %@", error);

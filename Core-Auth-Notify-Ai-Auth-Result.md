@@ -33,10 +33,10 @@ func reportSelfAiServiceAuthResult(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Reports the authentication result for the self-AI service.
 - (void)reportSelfAiServiceAuthResult:(BOOL)isAuthenticated
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+                           completion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 See [`reportSelfAiServiceAuthResult`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/e684fbd117527a32).
@@ -66,25 +66,26 @@ func selfAIAuthenticationDidFinish(isAuthenticated: Bool) {
 
 ### Objective-C
 
-```objc
+```objectivec
 - (void)selfAIAuthenticationDidFinish:(BOOL)isAuthenticated {
-    id<AIBudsDeviceServiceAuthAPI> device =
-        (id<AIBudsDeviceServiceAuthAPI>)self.device;
-    if (![device conformsToProtocol:@protocol(AIBudsDeviceServiceAuthAPI)]) return;
+    id<AIBudsDeviceServiceAuthAPI> device = (id<AIBudsDeviceServiceAuthAPI>)self.device;
+    if (![device conformsToProtocol:@protocol(AIBudsDeviceServiceAuthAPI)])
+        return;
 
     // Report the result only after the host app's own AI authorization finishes.
     [device reportSelfAiServiceAuthResult:isAuthenticated
-        completion:^(BOOL reportSucceeded, NSError *error) {
-            if (!reportSucceeded) {
-                NSLog(@"%@", error.localizedDescription);
-                return;
-            }
+                               completion:^(BOOL reportSucceeded, NSError *error) {
+                                   if (!reportSucceeded) {
+                                       NSLog(@"%@", error.localizedDescription);
+                                       return;
+                                   }
 
-            if (isAuthenticated) {
-                // The device can now continue eligible AI flows, including an Opus input stream.
-                NSLog(@"Self-AI authorization delivered to the device");
-            }
-        }];
+                                   if (isAuthenticated) {
+                                       // The device can now continue eligible AI flows, including
+                                       // an Opus input stream.
+                                       NSLog(@"Self-AI authorization delivered to the device");
+                                   }
+                               }];
 }
 ```
 

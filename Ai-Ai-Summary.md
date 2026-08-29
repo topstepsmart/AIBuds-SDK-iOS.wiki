@@ -25,7 +25,7 @@ import AIBudsAI
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
 
@@ -41,22 +41,16 @@ import AIBudsAI
 ///     - isFinal: `true` when the summary is complete; otherwise `false`.
 ///     - transcript: The current incremental summary text.
 ///     - error: The operation error, or `nil` when no error occurred.
-static func summary(
-    withText text: String,
-    streamResultHandler: ((
-        _ isFinal: Bool,
-        _ transcript: String?,
-        _ error: Error?
-    ) -> Void)? = nil
-)
+public static func summary(withText text: String,
+                     streamResultHandler: ((_ isFinal: Bool, _ transcript: String?, _ error: Error?) -> Void)? = nil)
 
 /// Cancels the current summary operation before it completes.
-static func cancelSummary()
+public static func cancelSummary()
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Generates a concise summary for the provided text.
 /// - Parameters:
 ///   - text: The text to summarize.
@@ -64,8 +58,8 @@ static func cancelSummary()
 ///     - isFinal: `YES` when the summary is complete; otherwise `NO`.
 ///     - transcript: The current incremental summary text.
 ///     - error: The operation error, or `nil` when no error occurred.
-+ (void)summaryWithText:(NSString *)text
-        streamResultHandler:(void (^ _Nullable)(BOOL isFinal, NSString * _Nullable transcript, NSError * _Nullable error))streamResultHandler;
++ (void)summaryWithText:(NSString * _Nonnull)text
+    streamResultHandler:(void (^ _Nullable)(BOOL, NSString * _Nullable, NSError * _Nullable))streamResultHandler;
 
 /// Cancels the current summary operation before it completes.
 + (void)cancelSummary;
@@ -79,9 +73,9 @@ See [`summary`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/a
 
 ```swift
 let sourceText = """
-The AIBuds SDK connects supported devices to an iOS application and exposes
-device control, media, AI, voice assistant, and diagnostic capabilities.
-"""
+    The AIBuds SDK connects supported devices to an iOS application and exposes
+    device control, media, AI, voice assistant, and diagnostic capabilities.
+    """
 
 AIBudsAISDK.summary(withText: sourceText) { isFinal, transcript, error in
     DispatchQueue.main.async {
@@ -103,32 +97,29 @@ AIBudsAISDK.summary(withText: sourceText) { isFinal, transcript, error in
 
 ### Objective-C
 
-```objc
-NSString *sourceText =
-    @"The AIBuds SDK connects supported devices to an iOS application and "
-     "exposes device control, media, AI, voice assistant, and diagnostic "
-     "capabilities.";
+```objectivec
+NSString *sourceText = @"The AIBuds SDK connects supported devices to an iOS application and "
+                        "exposes device control, media, AI, voice assistant, and diagnostic "
+                        "capabilities.";
 
 [AIBudsAISDK summaryWithText:sourceText
-    streamResultHandler:^(BOOL isFinal,
-                          NSString *transcript,
-                          NSError *error) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            if (error != nil) {
-                self.summaryLabel.text = [NSString stringWithFormat:
-                    @"Summary failed: %@", error.localizedDescription];
-                return;
-            }
+         streamResultHandler:^(BOOL isFinal, NSString *transcript, NSError *error) {
+             dispatch_async(dispatch_get_main_queue(), ^{
+                 if (error != nil) {
+                     self.summaryLabel.text = [NSString
+                         stringWithFormat:@"Summary failed: %@", error.localizedDescription];
+                     return;
+                 }
 
-            if (transcript != nil) {
-                self.summaryLabel.text = transcript;
-            }
+                 if (transcript != nil) {
+                     self.summaryLabel.text = transcript;
+                 }
 
-            if (isFinal) {
-                [self.summaryActivityIndicator stopAnimating];
-            }
-        });
-    }];
+                 if (isFinal) {
+                     [self.summaryActivityIndicator stopAnimating];
+                 }
+             });
+         }];
 ```
 
 Cancel an in-progress request when its result is no longer needed:
@@ -141,7 +132,7 @@ AIBudsAISDK.cancelSummary()
 
 ### Objective-C
 
-```objc
+```objectivec
 [AIBudsAISDK cancelSummary];
 ```
 

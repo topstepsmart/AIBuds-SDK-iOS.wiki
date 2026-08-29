@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -49,16 +49,17 @@ protocol DevicePhysicalOperationsAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device physical operations API.
 @protocol AIBudsDevicePhysicalOperationsAPI <AIBudsDeviceAPI>
-    /// Physical operations with functions mapping
-    /// - Returns: A dictionary mapping physical operation identifiers to function identifiers.
-    ///
-    /// The dictionary is structured as follows:
-    /// - Keys: Physical operation identifiers. Defined in ``DeviceOperation``.
-    /// - Values: Function identifiers. Defined in ``DeviceFunction``.
-    @property (nonatomic, readonly, copy) NSDictionary<NSNumber *, NSNumber *> * _Nullable physicalOperationsMapping;
+/// Physical operations with functions mapping
+/// - Returns: A dictionary mapping physical operation identifiers to function identifiers.
+///
+/// The dictionary is structured as follows:
+/// - Keys: Physical operation identifiers. Defined in ``DeviceOperation``.
+/// - Values: Function identifiers. Defined in ``DeviceFunction``.
+@property(nonatomic, readonly, copy)
+    NSDictionary<NSNumber *, NSNumber *> *_Nullable physicalOperationsMapping;
 @end
 ```
 
@@ -98,25 +99,21 @@ for (operationValue, functionValue) in mapping {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDevicePhysicalOperationsAPI> device =
-    (id<AIBudsDevicePhysicalOperationsAPI>)self.device;
+id<AIBudsDevicePhysicalOperationsAPI> device = (id<AIBudsDevicePhysicalOperationsAPI>)self.device;
 
 if (![device conformsToProtocol:@protocol(AIBudsDevicePhysicalOperationsAPI)]) {
     NSLog(@"Device does not support physical-operation mapping");
     return;
 }
 
-[device.physicalOperationsMapping enumerateKeysAndObjectsUsingBlock:^(
-    NSNumber *operation,
-    NSNumber *function,
-    BOOL *stop
-) {
-    NSLog(@"Operation %@ → function %@", operation, function);
-}];
+[device.physicalOperationsMapping
+    enumerateKeysAndObjectsUsingBlock:^(NSNumber *operation, NSNumber *function, BOOL *stop) {
+        NSLog(@"Operation %@ → function %@", operation, function);
+    }];
 ```
 
 ## Error Handling

@@ -28,9 +28,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -58,18 +58,19 @@ protocol DeviceInfoAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device information related API.
 @protocol AIBudsDeviceInfoAPI <AIBudsDeviceAPI>
-    /// Sets the device's system time.
-    /// - Parameters:
-    ///   - date: The target time to set on the device.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setDeviceTime:(NSDate * _Nonnull)date
-               completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Sets the device's system time.
+/// - Parameters:
+///   - date: The target time to set on the device.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setDeviceTime:(NSDate *_Nonnull)date
+           completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -95,16 +96,17 @@ func setDeviceTime(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Sets the device's system time.
 /// - Parameters:
 ///   - date: The target time to set on the device.
 ///   - completion: A closure that is called when the operation completes.
 ///     - success: `true` if the operation was successful; otherwise `false`.
 ///     - statusCode: The status code returned by the device. `nil` if the operation failed.
-///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-- (void)setDeviceTime:(NSDate * _Nonnull)date
-        completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setDeviceTime:(NSDate *_Nonnull)date
+           completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 ```
 
 ### Parameters
@@ -148,15 +150,13 @@ final class DeviceManager {
         device.setDeviceTime(to: date) { success, statusCode, error in
             if !success {
                 print(
-                    "Failed to set device time: " +
-                    (error?.localizedDescription ?? "Unknown error")
+                    "Failed to set device time: " + (error?.localizedDescription ?? "Unknown error")
                 )
                 return
             }
 
             print(
-                "Device time set successfully. Status code: " +
-                (statusCode?.stringValue ?? "N/A")
+                "Device time set successfully. Status code: " + (statusCode?.stringValue ?? "N/A")
             )
         }
     }
@@ -165,14 +165,14 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
 
 /// The connected device
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 
 @end
 
@@ -186,20 +186,17 @@ final class DeviceManager {
         return;
     }
 
-    [device setDeviceTime:date completion:^(
-        BOOL success,
-        NSNumber * _Nullable statusCode,
-        NSError * _Nullable error
-    ) {
-        if (!success) {
-            NSLog(@"Failed to set device time: %@",
-                  error.localizedDescription ?: @"Unknown error");
-            return;
-        }
+    [device
+        setDeviceTime:date
+           completion:^(BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+               if (!success) {
+                   NSLog(@"Failed to set device time: %@",
+                         error.localizedDescription ?: @"Unknown error");
+                   return;
+               }
 
-        NSLog(@"Device time set successfully. Status code: %@",
-              statusCode ?: @"N/A");
-    }];
+               NSLog(@"Device time set successfully. Status code: %@", statusCode ?: @"N/A");
+           }];
 }
 
 @end

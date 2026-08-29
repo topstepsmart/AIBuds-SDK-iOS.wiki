@@ -36,7 +36,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
 
@@ -61,31 +61,22 @@ import AIBudsAIFoundation
 ///   - onFinishAnswering: Called when answering finishes successfully.
 ///   - onError: Called when validation fails or the provider reports an error.
 /// - Returns: The question identifier when the request is created; otherwise `nil`.
-static func send(
-    question: String,
-    config: AIAskingConfig = .default,
-    onStartAnswering: ((
-        _ questionId: String?
-    ) -> Void)? = nil,
-    onAnswer: ((
-        _ questionId: String,
-        _ deltaText: String?,
-        _ fullText: String?,
-        _ isFinal: Bool
-    ) -> Void)? = nil,
-    onFinishAnswering: ((
-        _ questionId: String
-    ) -> Void)? = nil,
-    onError: ((
-        _ questionId: String,
-        _ error: Error
-    ) -> Void)? = nil
-) -> String?
+public static func send(question: String,
+                          config: AIAskingConfig = .default,
+                onStartAnswering: ((_ questionId: String?) -> Void)? = nil,
+                        onAnswer: ((
+                            _ questionId: String,
+                            _ deltaText: String?,
+                            _ fullText: String?,
+                            _ isFinal: Bool
+                        ) -> Void)? = nil,
+               onFinishAnswering: ((_ questionId: String) -> Void)? = nil,
+                         onError: ((_ questionId: String, _ error: Error) -> Void)? = nil) -> String?
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Sends a text question and streams answer updates.
 ///
 /// - Parameters:
@@ -98,11 +89,11 @@ static func send(
 ///   - onError: Called for synchronous validation or provider errors.
 /// - Returns: The question identifier when created; otherwise `nil`.
 + (NSString * _Nullable)sendQuestion:(NSString * _Nonnull)question
-                        config:(AIBudsAIAskingConfig * _Nonnull)config
-                        onStartAnswering:(void (^ _Nullable)(NSString * _Nullable))onStartAnswering
-                        onAnswer:(void (^ _Nullable)(NSString * _Nonnull, NSString * _Nullable, NSString * _Nullable, BOOL))onAnswer
-                        onFinishAnswering:(void (^ _Nullable)(NSString * _Nonnull))onFinishAnswering
-                        onError:(void (^ _Nullable)(NSString * _Nonnull, NSError * _Nonnull))onError;
+                              config:(AIBudsAIAskingConfig * _Nonnull)config
+                    onStartAnswering:(void (^ _Nullable)(NSString * _Nullable))onStartAnswering
+                            onAnswer:(void (^ _Nullable)(NSString * _Nonnull, NSString * _Nullable, NSString * _Nullable, BOOL))onAnswer
+                   onFinishAnswering:(void (^ _Nullable)(NSString * _Nonnull))onFinishAnswering
+                             onError:(void (^ _Nullable)(NSString * _Nonnull, NSError * _Nonnull))onError;
 ```
 
 See [`send`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/cbdce5ea083791a8) and [`AIAskingConfig`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/25fc20d2c842f7c5).
@@ -166,10 +157,11 @@ activeQuestionID = returnedID ?? activeQuestionID
 
 ### Objective-C
 
-```objc
-NSString *question = [self.input stringByTrimmingCharactersInSet:
-    NSCharacterSet.whitespaceAndNewlineCharacterSet];
-if (question.length == 0) return;
+```objectivec
+NSString *question =
+    [self.input stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+if (question.length == 0)
+    return;
 
 AIBudsAIAskingConfig *config = [[AIBudsAIAskingConfig alloc] init];
 config.specifiedAgent = self.selectedAgentID;
@@ -184,8 +176,7 @@ NSString *returnedID = [AIBudsAISDK sendQuestion:question
             activeQuestionID = questionID ?: activeQuestionID;
         });
     }
-    onAnswer:^(NSString *questionID, NSString *deltaText,
-               NSString *fullText, BOOL isFinal) {
+    onAnswer:^(NSString *questionID, NSString *deltaText, NSString *fullText, BOOL isFinal) {
         dispatch_async(dispatch_get_main_queue(), ^{
             activeQuestionID = questionID;
             answer = fullText ?: [answer stringByAppendingString:deltaText ?: @""];
@@ -200,7 +191,8 @@ NSString *returnedID = [AIBudsAISDK sendQuestion:question
     }
     onError:^(NSString *questionID, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (questionID.length > 0) activeQuestionID = questionID;
+            if (questionID.length > 0)
+                activeQuestionID = questionID;
             [self setAsking:NO];
             [self showError:error];
         });

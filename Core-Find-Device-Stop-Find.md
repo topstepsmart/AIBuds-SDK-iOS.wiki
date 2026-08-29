@@ -25,9 +25,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -54,16 +54,16 @@ public protocol DeviceFindAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Controls the locate-device indication on a connected device.
 @protocol AIBudsDeviceFindAPI <AIBudsDeviceAPI>
-    /// Requests that the connected device stop its locate-device indication.
-    /// - Parameters:
-    ///   - completion: Called when command processing completes.
-    ///     - success: `true` when the device accepted the stop command;
-    ///       otherwise, `false`.
-    ///     - error: The command or communication error, or `nil` on success.
-    - (void)stopFindDeviceWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Requests that the connected device stop its locate-device indication.
+/// - Parameters:
+///   - completion: Called when command processing completes.
+///     - success: `true` when the device accepted the stop command;
+///       otherwise, `false`.
+///     - error: The command or communication error, or `nil` on success.
+- (void)stopFindDeviceWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -85,7 +85,7 @@ func stopFindDevice(_ completion: AIBudsCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Requests that the connected device stop its locate-device indication.
 /// - Parameters:
 ///   - completion: Called when command processing completes.
@@ -142,9 +142,9 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 id<AIBudsDeviceFindAPI> device = (id<AIBudsDeviceFindAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceFindAPI)]) {
@@ -152,10 +152,9 @@ if (![device conformsToProtocol:@protocol(AIBudsDeviceFindAPI)]) {
     return;
 }
 
-[device stopFindDeviceWithCompletion:^(BOOL success, NSError * _Nullable error) {
+[device stopFindDeviceWithCompletion:^(BOOL success, NSError *_Nullable error) {
     if (!success) {
-        NSLog(@"Failed to stop finding: %@",
-              error.localizedDescription ?: @"Unknown error");
+        NSLog(@"Failed to stop finding: %@", error.localizedDescription ?: @"Unknown error");
         return;
     }
 

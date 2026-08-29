@@ -25,9 +25,9 @@ import AIBudsLiveStream
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 #import <AIBudsLiveStream/AIBudsLiveStream-Swift.h>
 ```
 
@@ -42,7 +42,7 @@ func stopLiveStreaming()
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Stop live streaming
 - (void)stopLiveStreaming;
 ```
@@ -81,7 +81,7 @@ func stopCurrentLiveStream() {
 
 ### Objective-C
 
-```objc
+```objectivec
 - (void)stopCurrentLiveStream {
     // Stop optional host-side relay and playback resources.
     [self.liveStreamer stopStreaming];
@@ -89,8 +89,7 @@ func stopCurrentLiveStream() {
     [self.mediaPlayer stop];
 
     // Stop the RTSP or JPEG session on the connected device.
-    id<AIBudsLiveStreamingAPI> streamingDevice =
-        (id<AIBudsLiveStreamingAPI>)self.device;
+    id<AIBudsLiveStreamingAPI> streamingDevice = (id<AIBudsLiveStreamingAPI>)self.device;
     if ([streamingDevice conformsToProtocol:@protocol(AIBudsLiveStreamingAPI)]) {
         [streamingDevice stopLiveStreaming];
     }

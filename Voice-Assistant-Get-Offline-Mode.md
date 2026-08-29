@@ -30,31 +30,27 @@ protocol OnDeviceVoiceAssistantAPI: DeviceAPI {
     ///   - completion: Called when the operation completes.
     ///     - success: `true` when the operation succeeds.
     ///     - error: Error details on failure; otherwise `nil`.
-    func setOnDeviceVoiceAssistantMode(
-        _ mode: OnDeviceVoiceAssistantMode,
-        completion: AIBudsCompletionHandler?
-    )
+    func setOnDeviceVoiceAssistantMode(_ mode: OnDeviceVoiceAssistantMode,
+                                   completion: AIBudsCompletionHandler?)
 }
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for the on-device voice assistant API.
 @protocol AIBudsOnDeviceVoiceAssistantAPI <AIBudsDeviceAPI>
-    /// The current mode of the on-device voice assistant.
-    @property (nonatomic, readonly)
-        AIBudsOnDeviceVoiceAssistantMode onDeviceVoiceAssistantMode;
+/// The current mode of the on-device voice assistant.
+@property(nonatomic, readonly) AIBudsOnDeviceVoiceAssistantMode onDeviceVoiceAssistantMode;
 
-    /// Sets the mode of the on-device voice assistant.
-    /// - Parameters:
-    ///   - mode: The desired mode to set.
-    ///   - completion: Called when the operation completes.
-    ///     - success: `YES` when the operation succeeds.
-    ///     - error: Error details on failure; otherwise `nil`.
-    - (void)setOnDeviceVoiceAssistantMode:
-        (AIBudsOnDeviceVoiceAssistantMode)mode
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the mode of the on-device voice assistant.
+/// - Parameters:
+///   - mode: The desired mode to set.
+///   - completion: Called when the operation completes.
+///     - success: `YES` when the operation succeeds.
+///     - error: Error details on failure; otherwise `nil`.
+- (void)setOnDeviceVoiceAssistantMode:(enum AIBudsOnDeviceVoiceAssistantMode)mode
+                           completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -96,34 +92,32 @@ voiceAssistant.setOnDeviceVoiceAssistantMode(.advanced) { success, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsOnDeviceVoiceAssistantAPI> voiceAssistant =
     (id<AIBudsOnDeviceVoiceAssistantAPI>)self.device;
 
-if (![voiceAssistant conformsToProtocol:
-        @protocol(AIBudsOnDeviceVoiceAssistantAPI)]) {
+if (![voiceAssistant conformsToProtocol:@protocol(AIBudsOnDeviceVoiceAssistantAPI)]) {
     NSLog(@"On-device voice assistant is not supported");
     return;
 }
 
-NSLog(@"Current mode: %ld",
-      (long)voiceAssistant.onDeviceVoiceAssistantMode);
+NSLog(@"Current mode: %ld", (long)voiceAssistant.onDeviceVoiceAssistantMode);
 
 if (voiceAssistant.onDeviceVoiceAssistantCapability !=
-        AIBudsOnDeviceVoiceAssistantCapabilityCommon) {
+    AIBudsOnDeviceVoiceAssistantCapabilityCommon) {
     NSLog(@"Advanced mode is not supported");
     return;
 }
 
-[voiceAssistant setOnDeviceVoiceAssistantMode:
-        AIBudsOnDeviceVoiceAssistantModeAdvanced
-    completion:^(BOOL success, NSError *error) {
-        if (!success) {
-            NSLog(@"%@", error.localizedDescription ?: @"Unable to change mode");
-            return;
-        }
-        NSLog(@"Mode changed to advanced");
-    }];
+[voiceAssistant
+    setOnDeviceVoiceAssistantMode:AIBudsOnDeviceVoiceAssistantModeAdvanced
+                       completion:^(BOOL success, NSError *error) {
+                           if (!success) {
+                               NSLog(@"%@", error.localizedDescription ?: @"Unable to change mode");
+                               return;
+                           }
+                           NSLog(@"Mode changed to advanced");
+                       }];
 ```
 
 ## Notes

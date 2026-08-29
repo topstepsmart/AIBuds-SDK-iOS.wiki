@@ -42,35 +42,39 @@ protocol DeviceAppsAPI: DeviceAPI {
     /// Get the current foreground application.
     /// - Parameter completion: Reports success, the foreground app raw value, and an optional error.
     func getCurrentForegroundApp(
-        _ completion: ((
-            _ success: Bool,
-            _ app: NSNumber?,
-            _ error: NSError?
-        ) -> Void)?
+        _ completion: (
+            (
+                _ success: Bool,
+                _ app: NSNumber?,
+                _ error: NSError?
+            ) -> Void
+        )?
     )
 }
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device apps API. (Device Side Applications)
 @protocol AIBudsDeviceAppsAPI <AIBudsDeviceAPI>
-@property (nonatomic, readonly, copy) NSArray<NSNumber *> * _Nullable deviceApps;
+@property(nonatomic, readonly, copy) NSArray<NSNumber *> *_Nullable deviceApps;
 
 /// Start the device side application.
 - (void)startApp:(enum AIBudsDeviceApp)app
-        completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+      completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
 /// Stop the device side application.
 - (void)stopApp:(enum AIBudsDeviceApp)app
-        completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+     completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
 /// Stop all running applications and return to the home screen.
-- (void)stopAllAppsAndReturnToHomeScreenWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+- (void)stopAllAppsAndReturnToHomeScreenWithCompletion:
+    (AIBudsCompletionHandler _Nullable)completion;
 
 /// Get the current foreground application.
-- (void)getCurrentForegroundAppWithCompletion:(void (^ _Nullable)(BOOL, NSNumber * _Nullable, NSError * _Nullable))completion;
+- (void)getCurrentForegroundAppWithCompletion:
+    (void (^_Nullable)(BOOL, NSNumber *_Nullable, NSError *_Nullable))completion;
 @end
 ```
 
@@ -121,26 +125,34 @@ device.startApp(app) { success, statusCode, error in
 
 device.getCurrentForegroundApp { success, rawApp, error in
     let foreground = rawApp.flatMap { DeviceApp(rawValue: $0.intValue) }
-    print(success ? "Foreground: \(String(describing: foreground))" : (error?.localizedDescription ?? "Query failed"))
+    print(
+        success
+            ? "Foreground: \(String(describing: foreground))"
+            : (error?.localizedDescription ?? "Query failed"))
 }
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceAppsAPI> device = (id<AIBudsDeviceAppsAPI>)self.device;
-if (![device conformsToProtocol:@protocol(AIBudsDeviceAppsAPI)]) return;
+if (![device conformsToProtocol:@protocol(AIBudsDeviceAppsAPI)])
+    return;
 
 NSNumber *rawApp = device.deviceApps.firstObject;
 if (rawApp != nil) {
     AIBudsDeviceApp app = (AIBudsDeviceApp)rawApp.integerValue;
-    [device startApp:app completion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-        if (!success) NSLog(@"Application failed to start: %@", error.localizedDescription);
-    }];
+    [device startApp:app
+          completion:^(BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+              if (!success)
+                  NSLog(@"Application failed to start: %@", error.localizedDescription);
+          }];
 }
 
-[device getCurrentForegroundAppWithCompletion:^(BOOL success, NSNumber * _Nullable app, NSError * _Nullable error) {
-    NSLog(success ? @"Foreground app: %@" : @"Query failed: %@", success ? app : error.localizedDescription);
+[device getCurrentForegroundAppWithCompletion:^(
+            BOOL success, NSNumber *_Nullable app, NSError *_Nullable error) {
+    NSLog(success ? @"Foreground app: %@" : @"Query failed: %@",
+          success ? app : error.localizedDescription);
 }];
 ```
 

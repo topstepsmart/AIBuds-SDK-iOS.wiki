@@ -23,9 +23,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -42,11 +42,11 @@ protocol DeviceTWSAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device True Wireless Stereo (TWS) related API.
 @protocol AIBudsDeviceTWSAPI <AIBudsDeviceAPI>
-    /// Indicates whether the device is a True Wireless Stereo (TWS) device.
-    @property (nonatomic, readonly) BOOL isTws;
+/// Indicates whether the device is a True Wireless Stereo (TWS) device.
+@property(nonatomic, readonly) BOOL isTws;
 @end
 ```
 
@@ -73,7 +73,7 @@ print(device.isTws ? "TWS device" : "Not a TWS device")
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceTWSAPI> device = (id<AIBudsDeviceTWSAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceTWSAPI)]) {
     NSLog(@"%@", device.isTws ? @"TWS device" : @"Not a TWS device");

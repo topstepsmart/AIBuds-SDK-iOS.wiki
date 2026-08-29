@@ -33,20 +33,21 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device API that supports camera.
 @protocol AIBudsDeviceCameraAPI <AIBudsDeviceAPI>
-    /// Maximum video recording duration (in minutes) allowed by the device.
-    @property (nonatomic, readonly, strong) NSNumber * _Nullable maxVideoRecordDuration;
+/// Maximum video recording duration (in minutes) allowed by the device.
+@property(nonatomic, readonly, strong) NSNumber *_Nullable maxVideoRecordDuration;
 
-    /// Sets the maximum video recording duration.
-    /// - Parameters:
-    ///   - duration: The maximum recording duration in minutes.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setMaxVideoRecordDuration:(NSInteger)duration
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the maximum video recording duration.
+/// - Parameters:
+///   - duration: The maximum recording duration in minutes.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setMaxVideoRecordDuration:(NSInteger)duration
+                       completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -61,7 +62,9 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 ```swift
 guard let device = device as? DeviceCameraAPI else { return }
-print("Current maximum: \(device.maxVideoRecordDuration?.intValue.description ?? "Unavailable") minutes")
+print(
+    "Current maximum: \(device.maxVideoRecordDuration?.intValue.description ?? "Unavailable") minutes"
+)
 
 device.setMaxVideoRecordDuration(30) { success, error in
     if !success { print(error?.localizedDescription ?? "Update failed") }
@@ -70,13 +73,15 @@ device.setMaxVideoRecordDuration(30) { success, error in
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
     NSLog(@"Current maximum: %@ minutes", device.maxVideoRecordDuration);
-    [device setMaxVideoRecordDuration:30 completion:^(BOOL success, NSError * _Nullable error) {
-        if (!success) NSLog(@"Update failed: %@", error.localizedDescription);
-    }];
+    [device setMaxVideoRecordDuration:30
+                           completion:^(BOOL success, NSError *_Nullable error) {
+                               if (!success)
+                                   NSLog(@"Update failed: %@", error.localizedDescription);
+                           }];
 }
 ```
 

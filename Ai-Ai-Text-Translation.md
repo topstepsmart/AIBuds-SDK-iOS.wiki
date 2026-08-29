@@ -25,7 +25,7 @@ import AIBudsAI
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
 
@@ -43,24 +43,18 @@ import AIBudsAI
 ///     - isFinal: `true` when translation is complete.
 ///     - transcript: The current incremental translated text.
 ///     - error: The translation error, or `nil` on success.
-static func translateText(
-    _ text: String,
-    from sourceLanguage: String,
-    to targetLanguage: String,
-    streamResultHandler: ((
-        _ isFinal: Bool,
-        _ transcript: String?,
-        _ error: Error?
-    ) -> Void)? = nil
-)
+public static func translateText(_ text: String,
+                    from sourceLanguage: String,
+                      to targetLanguage: String,
+                    streamResultHandler: ((_ isFinal: Bool, _ transcript: String?, _ error: Error?) -> Void)? = nil)
 
 /// Cancels the current text translation operation.
-static func cancelTextTranslation()
+public static func cancelTextTranslation()
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Translates text from one language to another.
 /// - Parameters:
 ///   - text: The text to translate.
@@ -70,10 +64,10 @@ static func cancelTextTranslation()
 ///     - isFinal: `YES` when translation is complete.
 ///     - transcript: The current incremental translated text.
 ///     - error: The translation error, or `nil` on success.
-+ (void)translateText:(NSString *)text
-        from:(NSString *)sourceLanguage
-        to:(NSString *)targetLanguage
-        streamResultHandler:(void (^ _Nullable)(BOOL isFinal, NSString * _Nullable transcript, NSError * _Nullable error))streamResultHandler;
++ (void)translateText:(NSString * _Nonnull)text
+                 from:(NSString * _Nonnull)sourceLanguage
+                   to:(NSString * _Nonnull)targetLanguage
+  streamResultHandler:(void (^ _Nullable)(BOOL, NSString * _Nullable, NSError * _Nullable))streamResultHandler;
 
 /// Cancels the current text translation operation.
 + (void)cancelTextTranslation;
@@ -108,26 +102,24 @@ AIBudsAISDK.translateText(
 
 ### Objective-C
 
-```objc
+```objectivec
 [AIBudsAISDK translateText:@"你好，欢迎使用 AIBuds SDK。"
-    from:@"zh-CN"
-    to:@"en-US"
-    streamResultHandler:^(BOOL isFinal,
-                          NSString *transcript,
-                          NSError *error) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            if (error != nil) {
-                self.translationLabel.text = error.localizedDescription;
-                return;
-            }
+                      from:@"zh-CN"
+                        to:@"en-US"
+       streamResultHandler:^(BOOL isFinal, NSString *transcript, NSError *error) {
+           dispatch_async(dispatch_get_main_queue(), ^{
+               if (error != nil) {
+                   self.translationLabel.text = error.localizedDescription;
+                   return;
+               }
 
-            if (transcript != nil) {
-                self.translationLabel.text = transcript;
-            }
+               if (transcript != nil) {
+                   self.translationLabel.text = transcript;
+               }
 
-            self.translateButton.enabled = isFinal;
-        });
-    }];
+               self.translateButton.enabled = isFinal;
+           });
+       }];
 ```
 
 ## Notes

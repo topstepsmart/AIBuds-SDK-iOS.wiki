@@ -24,7 +24,7 @@ import AIBudsFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
 ```
 
@@ -42,12 +42,12 @@ protocol OnDeviceVoiceAssistantAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for the on-device voice assistant API.
 @protocol AIBudsOnDeviceVoiceAssistantAPI <AIBudsDeviceAPI>
-    /// The capability of the on-device voice assistant.
-    @property (nonatomic, readonly)
-        AIBudsOnDeviceVoiceAssistantCapability onDeviceVoiceAssistantCapability;
+/// The capability of the on-device voice assistant.
+@property(nonatomic, readonly)
+    AIBudsOnDeviceVoiceAssistantCapability onDeviceVoiceAssistantCapability;
 @end
 ```
 
@@ -75,26 +75,25 @@ case .common:
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsOnDeviceVoiceAssistantAPI> voiceAssistant =
     (id<AIBudsOnDeviceVoiceAssistantAPI>)self.device;
 
-if (![voiceAssistant conformsToProtocol:
-        @protocol(AIBudsOnDeviceVoiceAssistantAPI)]) {
+if (![voiceAssistant conformsToProtocol:@protocol(AIBudsOnDeviceVoiceAssistantAPI)]) {
     self.supportLabel.text = @"Not supported";
     return;
 }
 
 switch (voiceAssistant.onDeviceVoiceAssistantCapability) {
-    case AIBudsOnDeviceVoiceAssistantCapabilityNone:
-        self.supportLabel.text = @"No voice-command capability";
-        break;
-    case AIBudsOnDeviceVoiceAssistantCapabilityKeywordWakeup:
-        self.supportLabel.text = @"Keyword wake-up";
-        break;
-    case AIBudsOnDeviceVoiceAssistantCapabilityCommon:
-        self.supportLabel.text = @"Common voice commands";
-        break;
+case AIBudsOnDeviceVoiceAssistantCapabilityNone:
+    self.supportLabel.text = @"No voice-command capability";
+    break;
+case AIBudsOnDeviceVoiceAssistantCapabilityKeywordWakeup:
+    self.supportLabel.text = @"Keyword wake-up";
+    break;
+case AIBudsOnDeviceVoiceAssistantCapabilityCommon:
+    self.supportLabel.text = @"Common voice commands";
+    break;
 }
 ```
 

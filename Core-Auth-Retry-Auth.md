@@ -21,10 +21,10 @@ func retryServiceAuth(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Retries authentication for the specified service.
 - (void)retryServiceAuth:(enum AIBudsServiceAuthType)service
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+              completion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 See [`retryServiceAuth`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/b40c8b9ab13fa361).
@@ -45,14 +45,15 @@ device.retryServiceAuth(.starBurst) { success, error in
 
 ### Objective-C
 
-```objc
-id<AIBudsDeviceServiceAuthAPI> device =
-    (id<AIBudsDeviceServiceAuthAPI>)self.device;
+```objectivec
+id<AIBudsDeviceServiceAuthAPI> device = (id<AIBudsDeviceServiceAuthAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceServiceAuthAPI)]) {
     [device retryServiceAuth:AIBudsServiceAuthTypeStarBurst
-        completion:^(BOOL success, NSError *error) {
-            if (!success) { NSLog(@"%@", error.localizedDescription); }
-        }];
+                  completion:^(BOOL success, NSError *error) {
+                      if (!success) {
+                          NSLog(@"%@", error.localizedDescription);
+                      }
+                  }];
 }
 ```
 

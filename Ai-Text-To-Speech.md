@@ -26,7 +26,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
 
@@ -43,21 +43,19 @@ import AIBudsAIFoundation
 ///     result, and optional error when synthesis completes.
 /// - Important: Call this method from a background thread to avoid blocking
 ///   the main thread.
-static func synthesizeText(
-    _ text: String,
-    config: TTSConfig = .default,
-    completion: ((
-        _ taskId: String?,
-        _ success: Bool,
-        _ response: TTSResultModel?,
-        _ error: NSError?
-    ) -> Void)? = nil
-)
+public static func synthesizeText(_ text: String,
+                                  config: TTSConfig = .default,
+                              completion: ((
+                                  _ taskId: String?,
+                                  _ success: Bool,
+                                  _ response: TTSResultModel?,
+                                  _ error: NSError?
+                              ) -> Void)? = nil) -> Void
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Synthesizes text into speech.
 /// - Parameters:
 ///   - text: The text to synthesize.
@@ -66,9 +64,9 @@ static func synthesizeText(
 ///     result, and optional error when synthesis completes.
 /// - Important: Call this method from a background thread to avoid blocking
 ///   the main thread.
-+ (void)synthesizeText:(NSString *)text
-        config:(AIBudsTTSConfig *)config
-        completion:(void (^ _Nullable)(NSString * _Nullable taskId, BOOL success, AIBudsTTSResultModel * _Nullable response, NSError * _Nullable error))completion;
++ (void)synthesizeText:(NSString * _Nonnull)text
+                config:(AIBudsTTSConfig * _Nonnull)config
+            completion:(void (^ _Nullable)(NSString * _Nullable, BOOL, AIBudsTTSResultModel * _Nullable, NSError * _Nullable))completion;
 ```
 
 See [`synthesizeText`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/e5c0255ef3400105).
@@ -115,29 +113,28 @@ DispatchQueue.global(qos: .userInitiated).async {
 
 ### Objective-C
 
-```objc
+```objectivec
 AIBudsTTSConfig *config = [AIBudsTTSConfig defaultConfig];
 config.speakerId = nil;
 
 dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-    [AIBudsAISDK synthesizeText:@"Hello, how can I help you?"
-        config:config
-        completion:^(NSString *taskId,
-                     BOOL success,
-                     AIBudsTTSResultModel *response,
-                     NSError *error) {
-            if (!success || response == nil) {
-                NSLog(@"%@", error.localizedDescription ?: @"Synthesis failed");
-                return;
-            }
+    [AIBudsAISDK
+        synthesizeText:@"Hello, how can I help you?"
+                config:config
+            completion:^(
+                NSString *taskId, BOOL success, AIBudsTTSResultModel *response, NSError *error) {
+                if (!success || response == nil) {
+                    NSLog(@"%@", error.localizedDescription ?: @"Synthesis failed");
+                    return;
+                }
 
-            NSLog(@"Task: %@", taskId ?: @"Unavailable");
-            NSLog(@"Audio: %@", response.audioFilePath);
+                NSLog(@"Task: %@", taskId ?: @"Unavailable");
+                NSLog(@"Audio: %@", response.audioFilePath);
 
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [self playAudioAtPath:response.audioFilePath];
-            });
-        }];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self playAudioAtPath:response.audioFilePath];
+                });
+            }];
 });
 ```
 

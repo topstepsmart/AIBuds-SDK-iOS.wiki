@@ -25,9 +25,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -93,50 +93,54 @@ protocol DeviceVolumeControlAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The protocol for device volume control API.
 @protocol AIBudsDeviceVolumeControlAPI <AIBudsDeviceAPI>
-    /// Sets the volume for the specified type.
-    /// - Parameters:
-    ///   - volumeType: The volume type to adjust.
-    ///   - value: the volume value (0–100)
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setVolumeWithType:(enum AIBudsDeviceVolumeType)volumeType
-        value:(NSInteger)value
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the volume for the specified type.
+/// - Parameters:
+///   - volumeType: The volume type to adjust.
+///   - value: the volume value (0–100)
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setVolumeWithType:(enum AIBudsDeviceVolumeType)volumeType
+                    value:(NSInteger)value
+               completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Sets multiple volume levels at once.
-    /// - Parameters:
-    ///   - systemPrompt: The system prompt volume level. (0–100)
-    ///   - media: The media playback volume level. (0–100)
-    ///   - call: The call volume level. (0–100)
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setVolumesWithSystemPrompt:(NSInteger)systemPrompt
-        media:(NSInteger)media
-        call:(NSInteger)call
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets multiple volume levels at once.
+/// - Parameters:
+///   - systemPrompt: The system prompt volume level. (0–100)
+///   - media: The media playback volume level. (0–100)
+///   - call: The call volume level. (0–100)
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setVolumesWithSystemPrompt:(NSInteger)systemPrompt
+                             media:(NSInteger)media
+                              call:(NSInteger)call
+                        completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Increases the specified volume channel by one step.
-    /// - Parameters:
-    ///   - volumeType: The volume channel to adjust.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)volumeUpWithType:(enum AIBudsDeviceVolumeType)volumeType
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Increases the specified volume channel by one step.
+/// - Parameters:
+///   - volumeType: The volume channel to adjust.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)volumeUpWithType:(enum AIBudsDeviceVolumeType)volumeType
+              completion:(AIBudsCompletionHandler _Nullable)completion;
 
-    /// Decreases the specified volume channel by one step.
-    /// - Parameters:
-    ///   - volumeType: The volume channel to adjust.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)volumeDownWithType:(enum AIBudsDeviceVolumeType)volumeType
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Decreases the specified volume channel by one step.
+/// - Parameters:
+///   - volumeType: The volume channel to adjust.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)volumeDownWithType:(enum AIBudsDeviceVolumeType)volumeType
+                completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -181,7 +185,8 @@ These methods return no value directly.
 import AIBuds
 
 guard let device = device as? DeviceVolumeControlAPI,
-      device.volumeSetCapability != .none else {
+    device.volumeSetCapability != .none
+else {
     print("Volume setting is unavailable")
     return
 }
@@ -197,24 +202,22 @@ device.setVolume(.media, value: 60) { success, error in
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-id<AIBudsDeviceVolumeControlAPI> device =
-    (id<AIBudsDeviceVolumeControlAPI>)self.device;
+id<AIBudsDeviceVolumeControlAPI> device = (id<AIBudsDeviceVolumeControlAPI>)self.device;
 if ([device conformsToProtocol:@protocol(AIBudsDeviceVolumeControlAPI)] &&
     device.volumeSetCapability != AIBudsVolumeSetCapabilityNone) {
     [device setVolumeWithType:AIBudsDeviceVolumeTypeMedia
-        value:60
-        completion:^(BOOL success, NSError * _Nullable error) {
-            if (!success) {
-                NSLog(@"Failed to set media volume: %@",
-                      error.localizedDescription);
-                return;
-            }
-            NSLog(@"Media volume updated");
-        }];
+                        value:60
+                   completion:^(BOOL success, NSError *_Nullable error) {
+                       if (!success) {
+                           NSLog(@"Failed to set media volume: %@", error.localizedDescription);
+                           return;
+                       }
+                       NSLog(@"Media volume updated");
+                   }];
 }
 ```
 
@@ -236,15 +239,15 @@ device.setVolumes(
 
 ### Objective-C
 
-```objc
+```objectivec
 [device setVolumesWithSystemPrompt:50
-    media:60
-    call:70
-    completion:^(BOOL success, NSError * _Nullable error) {
-        if (!success) {
-            NSLog(@"%@", error.localizedDescription);
-        }
-    }];
+                             media:60
+                              call:70
+                        completion:^(BOOL success, NSError *_Nullable error) {
+                            if (!success) {
+                                NSLog(@"%@", error.localizedDescription);
+                            }
+                        }];
 ```
 
 ## Error Handling

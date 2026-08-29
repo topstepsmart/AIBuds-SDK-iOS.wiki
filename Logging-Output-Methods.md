@@ -37,27 +37,26 @@ final class LogConfiguration: NSObject {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// The current log configuration.
-@property (nonatomic, class, readonly, strong)
-    AIBudsLogConfiguration *logConfiguration;
+@property(nonatomic, class, readonly, strong) AIBudsLogConfiguration *logConfiguration;
 
 /// Configures log storage, rotation, and output behavior.
 @interface AIBudsLogConfiguration : NSObject
-    /// The severity threshold. Defaults to `AIBudsLogLevelInfo`.
-    @property (nonatomic) AIBudsLogLevel level;
+/// The severity threshold. Defaults to `AIBudsLogLevelInfo`.
+@property(nonatomic) AIBudsLogLevel level;
 
-    /// The active output destination. Defaults to XLFacility.
-    @property (nonatomic) AIBudsLogDestination destination;
+/// The active output destination. Defaults to XLFacility.
+@property(nonatomic) AIBudsLogDestination destination;
 
-    /// Relative log directory under Documents. Defaults to `.aibuds/logs`.
-    @property (nonatomic, copy) NSString *logsDirectory;
+/// Relative log directory under Documents. Defaults to `.aibuds/logs`.
+@property(nonatomic, copy) NSString *logsDirectory;
 
-    /// Maximum single file size. Defaults to 10 MB.
-    @property (nonatomic) uint64_t maxFileSize;
+/// Maximum single file size. Defaults to 10 MB.
+@property(nonatomic) uint64_t maxFileSize;
 
-    /// Maximum retained age in days. Defaults to 3.
-    @property (nonatomic) NSInteger logFileMaxAge;
+/// Maximum retained age in days. Defaults to 3.
+@property(nonatomic) NSInteger logFileMaxAge;
 @end
 ```
 
@@ -110,7 +109,7 @@ AIBudsLogSDK.logService.info(
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsLog/AIBudsLog-Swift.h>
 #import <AIBudsXLFacility/AIBudsXLFacility-Swift.h>
 
@@ -121,9 +120,7 @@ configuration.logFileMaxAge = 7;
 
 [AIBudsLogSDK setXLFacilityPlugin:AIBudsXLFacilitySDK.shared];
 
-[AIBudsLogSDK.logService info:@"SDK configured"
-                     subsystem:@"com.example.app"
-                      category:@"startup"];
+[AIBudsLogSDK.logService info:@"SDK configured" subsystem:@"com.example.app" category:@"startup"];
 ```
 
 ## Notes

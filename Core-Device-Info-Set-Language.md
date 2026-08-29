@@ -28,9 +28,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -63,23 +63,24 @@ protocol DeviceInfoAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 @protocol AIBudsDeviceInfoAPI <AIBudsDeviceAPI>
-    /// Current language setting of the device.
-    @property (nonatomic, readonly) enum AIBudsDeviceLanguage languageSetting;
+/// Current language setting of the device.
+@property(nonatomic, readonly) enum AIBudsDeviceLanguage languageSetting;
 
-    /// List of languages supported by the device, each element is an
-    /// `NSNumber` wrapping the raw value of `DeviceLanguage`.
-    @property (nonatomic, readonly, copy) NSArray<NSNumber *> * _Nonnull supportedLanguages;
+/// List of languages supported by the device, each element is an
+/// `NSNumber` wrapping the raw value of `DeviceLanguage`.
+@property(nonatomic, readonly, copy) NSArray<NSNumber *> *_Nonnull supportedLanguages;
 
-    /// Sets the device language.
-    /// - Parameters:
-    ///   - language: The target language to set.
-    ///   - completion: A closure that is called when the operation completes.
-    ///     - success: `true` if the operation was successful; otherwise `false`.
-    ///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
-    - (void)setDeviceLanguage:(enum AIBudsDeviceLanguage)language
-                   completion:(AIBudsCompletionHandler _Nullable)completion;
+/// Sets the device language.
+/// - Parameters:
+///   - language: The target language to set.
+///   - completion: A closure that is called when the operation completes.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
+- (void)setDeviceLanguage:(enum AIBudsDeviceLanguage)language
+               completion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -104,15 +105,16 @@ func setDeviceLanguage(
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Sets the device language.
 /// - Parameters:
 ///   - language: The target language to set.
 ///   - completion: A closure that is called when the operation completes.
 ///     - success: `true` if the operation was successful; otherwise `false`.
-///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the
+///     operation was successful.
 - (void)setDeviceLanguage:(enum AIBudsDeviceLanguage)language
-        completion:(AIBudsCompletionHandler _Nullable)completion;
+               completion:(AIBudsCompletionHandler _Nullable)completion;
 ```
 
 ### Parameters
@@ -171,12 +173,12 @@ final class DeviceManager {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
 @interface DeviceManager ()
-@property (weak, nonatomic) id<AIBudsDeviceConvertible> device;
+@property(weak, nonatomic) id<AIBudsDeviceConvertible> device;
 @end
 
 @implementation DeviceManager
@@ -193,18 +195,16 @@ final class DeviceManager {
         return;
     }
 
-    [device setDeviceLanguage:language completion:^(
-        BOOL success,
-        NSError * _Nullable error
-    ) {
-        if (!success) {
-            NSLog(@"Failed to set language: %@",
-                  error.localizedDescription ?: @"Unknown error");
-            return;
-        }
+    [device setDeviceLanguage:language
+                   completion:^(BOOL success, NSError *_Nullable error) {
+                       if (!success) {
+                           NSLog(@"Failed to set language: %@",
+                                 error.localizedDescription ?: @"Unknown error");
+                           return;
+                       }
 
-        NSLog(@"Device language set successfully");
-    }];
+                       NSLog(@"Device language set successfully");
+                   }];
 }
 
 @end

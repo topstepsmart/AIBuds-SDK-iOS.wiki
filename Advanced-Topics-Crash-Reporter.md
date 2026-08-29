@@ -34,21 +34,21 @@ CrashReporterSDK.install(
     }
 )
 ```
-
   
   ### Objective-C
 
 ```objectivec
 [AIBudsCrashReporterSDK
-    installWithLastCrashReportCallback:^(NSString * _Nullable path) {
-        if (path == nil) { return; }
+    installWithLastCrashReportCallback:^(NSString *_Nullable path) {
+        if (path == nil) {
+            return;
+        }
         // Enqueue consent-aware inspection or upload outside this callback.
     }
-    reportListUpdateCallback:^{
-        // Refresh internal diagnostic state.
-    }];
+              reportListUpdateCallback:^{
+                  // Refresh internal diagnostic state.
+              }];
 ```
-
   
 
 All-in-One includes the module but still requires an explicit `installCrashReporter` call.

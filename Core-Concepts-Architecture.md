@@ -104,19 +104,18 @@ if let anc = device as? DeviceANCAPI {
     anc.setAncMode(.ancOn) { _ in }
 }
 ```
-
   
   ### Objective-C
 
 ```objectivec
 if ([device conformsToProtocol:@protocol(AIBudsDeviceInfoAPI)]) {
     id<AIBudsDeviceInfoAPI> info = (id<AIBudsDeviceInfoAPI>)device;
-    [info setDeviceTime:[NSDate date] completion:^(BOOL success, NSNumber *statusCode, NSError *error) {
-        // ...
-    }];
+    [info setDeviceTime:[NSDate date]
+             completion:^(BOOL success, NSNumber *statusCode, NSError *error){
+                 // ...
+             }];
 }
 ```
-
   
 
 ## Delegates
@@ -196,7 +195,6 @@ params.userId = "199"
 
 device.connect(params)
 ```
-
   
   ### Objective-C
 
@@ -217,7 +215,6 @@ params.userId = @"199";
 
 [device connectWithParams:params];
 ```
-
   
 
 ## Module Reference

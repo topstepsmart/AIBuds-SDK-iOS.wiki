@@ -28,24 +28,26 @@ Start the server once from a development-only application owner and stop it when
 
 ```swift
 #if DEBUG
-import AIBudsAIDashboard
+    import AIBudsAIDashboard
 
-if !AIDashboardSDK.isRunning {
-    let accepted = AIDashboardSDK.start(withPort: 3000)
-    if !accepted { print("AI Dashboard start was rejected") }
-}
+    if !AIDashboardSDK.isRunning {
+        let accepted = AIDashboardSDK.start(withPort: 3000)
+        if !accepted { print("AI Dashboard start was rejected") }
+    }
 #endif
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 #if DEBUG
 @import AIBudsAIDashboard;
 
 if (![AIBudsAIDashboardSDK isRunning]) {
     BOOL accepted = [AIBudsAIDashboardSDK startWithPort:3000];
-    if (!accepted) { NSLog(@"AI Dashboard start was rejected"); }
+    if (!accepted) {
+        NSLog(@"AI Dashboard start was rejected");
+    }
 }
 #endif
 ```

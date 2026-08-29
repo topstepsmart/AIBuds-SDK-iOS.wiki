@@ -36,7 +36,7 @@ guard let device = device as? DeviceTWSAPI else {
 
 ### Objective-C
 
-```objc
+```objectivec
 id<AIBudsDeviceTWSAPI> device = (id<AIBudsDeviceTWSAPI>)self.device;
 if (![device conformsToProtocol:@protocol(AIBudsDeviceTWSAPI)]) {
     NSLog(@"Device does not expose TWS information");

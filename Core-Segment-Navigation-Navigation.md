@@ -37,15 +37,15 @@ protocol TurnByTurnNavigationAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Turn by turn navigation API
 @protocol AIBudsTurnByTurnNavigationAPI <AIBudsDeviceAPI>
-    /// Send navigation info
-    /// - Parameters:
-    ///   - info: Navigation info
-    ///   - completion: Reports success, device status code, and an optional error.
-    - (void)sendNavigationInfo:(AIBudsNavigationInfoModel * _Nonnull)info
-        completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
+/// Send navigation info
+/// - Parameters:
+///   - info: Navigation info
+///   - completion: Reports success, device status code, and an optional error.
+- (void)sendNavigationInfo:(AIBudsNavigationInfoModel *_Nonnull)info
+                completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -91,10 +91,10 @@ device.sendNavigationInfo(info) { success, statusCode, error in
 
 ### Objective-C
 
-```objc
-id<AIBudsTurnByTurnNavigationAPI> device =
-    (id<AIBudsTurnByTurnNavigationAPI>)self.device;
-if (![device conformsToProtocol:@protocol(AIBudsTurnByTurnNavigationAPI)]) return;
+```objectivec
+id<AIBudsTurnByTurnNavigationAPI> device = (id<AIBudsTurnByTurnNavigationAPI>)self.device;
+if (![device conformsToProtocol:@protocol(AIBudsTurnByTurnNavigationAPI)])
+    return;
 
 AIBudsNavigationInfoModel *info = [[AIBudsNavigationInfoModel alloc] init];
 info.nextStepDistanceText = @"300m";
@@ -104,9 +104,12 @@ info.roadName = @"Market Street";
 info.remainingTime = @420;
 info.remainingDistance = @1800;
 
-[device sendNavigationInfo:info completion:^(BOOL success, NSNumber * _Nullable statusCode, NSError * _Nullable error) {
-    if (!success) NSLog(@"Navigation update failed: %@", error.localizedDescription);
-}];
+[device
+    sendNavigationInfo:info
+            completion:^(BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
+                if (!success)
+                    NSLog(@"Navigation update failed: %@", error.localizedDescription);
+            }];
 ```
 
 ## Error Handling

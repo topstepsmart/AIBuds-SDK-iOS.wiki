@@ -29,9 +29,9 @@ import AIBuds
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 ```
 
 ### Protocol
@@ -68,22 +68,22 @@ public protocol FindPhoneStateReportingAPI: DeviceAPI {
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Reports to a connected device that its find-phone request has been resolved.
 ///
 /// Find-phone is initiated by the device. Observe the device or SDK delegate
 /// callbacks to start and stop the app's phone-side alert.
 @protocol AIBudsFindPhoneStateReportingAPI <AIBudsDeviceAPI>
-    /// Notifies the connected device that the user has found the phone.
-    ///
-    /// Call this after stopping the phone-side alert. The completion reports
-    /// delivery and command processing; it does not start a new request.
-    /// - Parameters:
-    ///   - completion: Called when command processing completes.
-    ///     - success: `true` when the device accepted the report; otherwise,
-    ///       `false`.
-    ///     - error: The command or communication error, or `nil` on success.
-    - (void)notifyPhoneFoundWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
+/// Notifies the connected device that the user has found the phone.
+///
+/// Call this after stopping the phone-side alert. The completion reports
+/// delivery and command processing; it does not start a new request.
+/// - Parameters:
+///   - completion: Called when command processing completes.
+///     - success: `true` when the device accepted the report; otherwise,
+///       `false`.
+///     - error: The command or communication error, or `nil` on success.
+- (void)notifyPhoneFoundWithCompletion:(AIBudsCompletionHandler _Nullable)completion;
 @end
 ```
 
@@ -109,7 +109,7 @@ func notifyPhoneFound(_ completion: AIBudsCompletionHandler?)
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Notifies the connected device that the user has found the phone.
 ///
 /// Call this after stopping the phone-side alert. The completion reports
@@ -176,7 +176,9 @@ final class FindPhoneCoordinator: NSObject, DeviceDelegate {
 
         reporter.notifyPhoneFound { success, error in
             guard success else {
-                print("Failed to report phone found: \(error?.localizedDescription ?? \"Unknown error\")")
+                print(
+                    "Failed to report phone found: \(error?.localizedDescription ?? "Unknown error")"
+                )
                 return
             }
             print("Phone-found report accepted")
@@ -187,11 +189,11 @@ final class FindPhoneCoordinator: NSObject, DeviceDelegate {
 
 ### Objective-C
 
-```objc
-#import <AIBuds/AIBuds.h>
+```objectivec
 #import <AIBuds/AIBuds-Swift.h>
+#import <AIBuds/AIBuds.h>
 
-@property (nonatomic, weak) id<AIBudsDeviceConvertible> requestingDevice;
+@property(nonatomic, weak) id<AIBudsDeviceConvertible> requestingDevice;
 
 - (void)deviceDidRequestStartFindingPhone:(id<AIBudsDeviceConvertible>)device {
     self.requestingDevice = device;
@@ -216,7 +218,7 @@ final class FindPhoneCoordinator: NSObject, DeviceDelegate {
         return;
     }
 
-    [reporter notifyPhoneFoundWithCompletion:^(BOOL success, NSError * _Nullable error) {
+    [reporter notifyPhoneFoundWithCompletion:^(BOOL success, NSError *_Nullable error) {
         if (!success) {
             NSLog(@"Failed to report phone found: %@",
                   error.localizedDescription ?: @"Unknown error");

@@ -26,7 +26,7 @@ import AIBudsAIFoundation
 
 ### Objective-C
 
-```objc
+```objectivec
 #import <AIBudsAI/AIBudsAI-Swift.h>
 ```
 
@@ -42,17 +42,11 @@ import AIBudsAIFoundation
 ///   - onTranscript: Called for each incremental transcript result.
 ///   - onFailed: Called when recognition fails.
 ///   - onFinish: Called when recognition finishes.
-static func recognizeVoice(
-    _ data: Data,
-    config: StreamingASRConfig = .default,
-    onTranscript: ((
-        StreamSpeechASRModel
-    ) -> Void)? = nil,
-    onFailed: ((
-        NSError
-    ) -> Void)? = nil,
-    onFinish: (() -> Void)? = nil
-)
+public static func recognizeVoice(_ data: Data,
+                                  config: StreamingASRConfig = .default,
+                            onTranscript: ((_ transcriptData: StreamSpeechASRModel) -> Void)? = nil,
+                                onFailed: ((_ error: NSError) -> Void)? = nil,
+                                onFinish: (() -> Void)? = nil) -> Void
 
 /// Recognizes a voice file.
 /// - Parameters:
@@ -61,22 +55,16 @@ static func recognizeVoice(
 ///   - onTranscript: Called for each incremental transcript result.
 ///   - onFailed: Called when recognition fails.
 ///   - onFinish: Called when recognition finishes.
-static func recognizeVoice(
-    withFile filePath: String,
-    config: StreamingASRConfig = .default,
-    onTranscript: ((
-        StreamSpeechASRModel
-    ) -> Void)? = nil,
-    onFailed: ((
-        NSError
-    ) -> Void)? = nil,
-    onFinish: (() -> Void)? = nil
-)
+public static func recognizeVoice(withFile filePath: String,
+                                             config: StreamingASRConfig = .default,
+                                       onTranscript: ((_ transcriptData: StreamSpeechASRModel) -> Void)? = nil,
+                                           onFailed: ((_ error: NSError) -> Void)? = nil,
+                                           onFinish: (() -> Void)? = nil) -> Void
 ```
 
 ### Objective-C
 
-```objc
+```objectivec
 /// Recognizes voice data.
 /// - Parameters:
 ///   - data: The audio data to recognize.
@@ -84,12 +72,11 @@ static func recognizeVoice(
 ///   - onTranscript: Called for each incremental transcript result.
 ///   - onFailed: Called when recognition fails.
 ///   - onFinish: Called when recognition finishes.
-+ (void)recognizeVoiceData:(NSData *)data
-        withConfig:(AIBudsStreamingASRConfig *)config
-    onTranscript:
-    (void (^ _Nullable)(AIBudsStreamSpeechASRModel *))onTranscript
-        onFailed:(void (^ _Nullable)(NSError *))onFailed
-        onFinish:(void (^ _Nullable)(void))onFinish;
++ (void)recognizeVoiceData:(NSData * _Nonnull)data
+                withConfig:(AIBudsStreamingASRConfig * _Nonnull)config
+              onTranscript:(void (^ _Nullable)(AIBudsStreamSpeechASRModel * _Nonnull))onTranscript
+                  onFailed:(void (^ _Nullable)(NSError * _Nonnull))onFailed
+                  onFinish:(void (^ _Nullable)(void))onFinish;
 
 /// Recognizes a voice file.
 /// - Parameters:
@@ -98,12 +85,11 @@ static func recognizeVoice(
 ///   - onTranscript: Called for each incremental transcript result.
 ///   - onFailed: Called when recognition fails.
 ///   - onFinish: Called when recognition finishes.
-+ (void)recognizeVoiceFile:(NSString *)filePath
-        withConfig:(AIBudsStreamingASRConfig *)config
-    onTranscript:
-    (void (^ _Nullable)(AIBudsStreamSpeechASRModel *))onTranscript
-        onFailed:(void (^ _Nullable)(NSError *))onFailed
-        onFinish:(void (^ _Nullable)(void))onFinish;
++ (void)recognizeVoiceFile:(NSString * _Nonnull)filePath
+                withConfig:(AIBudsStreamingASRConfig * _Nonnull)config
+              onTranscript:(void (^ _Nullable)(AIBudsStreamSpeechASRModel * _Nonnull))onTranscript
+                  onFailed:(void (^ _Nullable)(NSError * _Nonnull))onFailed
+                  onFinish:(void (^ _Nullable)(void))onFinish;
 ```
 
 Both overloads are exposed by `AIBudsAISDK` and route to the selected provider's [`StreamingASRServiceAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/64941e2abc1a94b4) implementation.
@@ -163,18 +149,16 @@ AIBudsAISDK.recognizeVoice(
 
 ### Objective-C
 
-```objc
-AIBudsStreamingASRConfig *config = [[AIBudsStreamingASRConfig alloc]
-    initWithLanguageForSpeechInput:@"en-US"
-    audioFormat:AIBudsAIAudioFormatWav
-    enableSpeakerDiarization:YES];
+```objectivec
+AIBudsStreamingASRConfig *config =
+    [[AIBudsStreamingASRConfig alloc] initWithLanguageForSpeechInput:@"en-US"
+                                                         audioFormat:AIBudsAIAudioFormatWav
+                                            enableSpeakerDiarization:YES];
 
 [AIBudsAISDK recognizeVoiceFile:fileURL.path
     withConfig:config
     onTranscript:^(AIBudsStreamSpeechASRModel *result) {
-        NSLog(@"Sequence %ld: %@",
-              (long)result.sequence,
-              result.transcript ?: @"");
+        NSLog(@"Sequence %ld: %@", (long)result.sequence, result.transcript ?: @"");
         if (result.isDefinite) {
             NSLog(@"Definite transcript received");
         }
