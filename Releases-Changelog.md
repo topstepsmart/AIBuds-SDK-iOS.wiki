@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Release — Build 20260830001 (2026-08-30)
+
+## V1.0.1-beta.4
+
+- Apps can now check whether the connected device supports the find-device feature.
+- Added the following device information:
+  - Image-enhancement post-processing algorithm currently in use.
+  - Recommended maximum recording duration options for video and audio.
+  - Minimum battery level required for taking photos, recording video or audio, and transferring files.
+
 ## Release — Build 20260829001 (2026-08-29)
 
 ## V1.0.1-beta.3

@@ -19,7 +19,7 @@ To use the find device feature, follow these steps:
 
 1. **Connect to the Device** — Establish a usable connection with the target AIBuds device.
 2. **Choose the Direction** — Decide whether the app is locating the device or responding to a device-originated find-iPhone request.
-3. **Check Protocol Conformance** — Use `DeviceFindAPI` for locate-device commands or `FindPhoneStateReportingAPI` to report that the phone was found.
+3. **Check Protocol and Capability Support** — Use `DeviceFindAPI` for locate-device commands, then require `supportsFindDevice == true`; use `FindPhoneStateReportingAPI` to report that the phone was found.
 4. **Handle the Correct Terminal Signal** — Do not interpret command acceptance as proof that the physical device or phone has been found.
 
 ## Key Concepts
@@ -30,7 +30,7 @@ To use the find device feature, follow these steps:
 - **Stop Find Device**: Requests the connected device to stop that indication.
 - **Device Found Event**: `deviceDidReportFound(_:)` is a separate device-originated terminal event when supported.
 
-`DeviceFindAPI` operates on the already-connected device. It does not perform Bluetooth discovery or scan for nearby devices.
+`DeviceFindAPI` operates on the already-connected device. Before presenting its controls or sending a command, check `supportsFindDevice`. The property defaults to `false` when the connected device does not report this capability. This API does not perform Bluetooth discovery or scan for nearby devices.
 
 ### Locate the Phone
 
@@ -49,6 +49,10 @@ The locate-device commands are accessed through `DeviceFindAPI`:
         print("Device does not support DeviceFindAPI")
         return
     }
+    guard device.supportsFindDevice else {
+        print("Connected device does not support find-device commands")
+        return
+    }
     ```
   
   ### Objective-C
@@ -57,6 +61,10 @@ The locate-device commands are accessed through `DeviceFindAPI`:
     id<AIBudsDeviceFindAPI> device = (id<AIBudsDeviceFindAPI>)self.device;
     if (![device conformsToProtocol:@protocol(AIBudsDeviceFindAPI)]) {
         NSLog(@"Device does not support AIBudsDeviceFindAPI");
+        return;
+    }
+    if (!device.supportsFindDevice) {
+        NSLog(@"Connected device does not support find-device commands");
         return;
     }
     ```
@@ -88,7 +96,7 @@ The opposite find-iPhone flow uses `FindPhoneStateReportingAPI` after a device-o
 ## Best Practices
 
 1. **Keep the Directions Separate**: Do not use `DeviceFindAPI` to implement an iPhone-side alert.
-2. **Check Protocol Conformance**: Verify the protocol required by the selected flow.
+2. **Check Protocol and Capability Support**: Verify the protocol required by the selected flow and require `supportsFindDevice` before exposing locate-device controls.
 3. **Distinguish Acceptance from Resolution**: A successful completion confirms command processing, not that the target was physically located.
 4. **Provide a Stop Path**: Let users stop the active device or phone indication.
 5. **Update UI on the Main Queue**: Dispatch UIKit changes made from callbacks to the main queue.
@@ -97,5 +105,6 @@ The opposite find-iPhone flow uses `FindPhoneStateReportingAPI` after a device-o
 
 - Locate-device commands require the target device to remain connected and reachable.
 - Device-side sound, vibration, or other indication behavior is firmware-defined.
+- `supportsFindDevice == false` can mean either that the feature is unsupported or that the device did not report the capability.
 - The app owns the iPhone-side sound, vibration, and UI used for a find-iPhone request.
 - Neither protocol exposes an authoritative active-state or duration property.

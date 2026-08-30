@@ -96,6 +96,10 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 | `isSupportAdjustRecordDuration` | `Bool` | Whether maximum recording duration can be configured. |
 | `aiSolutionCapabilities` | `AIBudsAISolutionCapabilities` | AI capabilities reported for the device. |
 | `coprocessorModel` | `CoprocessorModel` | The device's co-processor model. |
+| `imageEnhancementPostProcessingAlgorithm` | `ImageEnhancementPostProcessingAlgorithm` | Image-enhancement algorithm currently reported by the device; defaults to `.general`. |
+| `recommendedMaxVideoRecordingDurationOptions` | `[NSNumber]` | Device-recommended maximum video-recording duration options in minutes; defaults to `[1, 3, 9, 12]`. |
+| `recommendedMaxAudioRecordingDurationOptions` | `[NSNumber]` | Device-recommended maximum audio-recording duration options in minutes; defaults to `[30, 60, 120]`. |
+| `minimumBatteryLevelForMediaOperations` | `Int` | Minimum battery percentage for photo, video, audio, and file-transfer operations; defaults to `30`. OTA uses separate rules. |
 
 #### Common status values
 
@@ -199,6 +203,13 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
         ("Adjustable Recording Duration", info.isSupportAdjustRecordDuration ? "Yes" : "No"),
         ("AI Capabilities", String(describing: info.aiSolutionCapabilities)),
         ("Co-processor Model", String(describing: info.coprocessorModel)),
+        (
+            "Image Enhancement",
+            String(describing: info.imageEnhancementPostProcessingAlgorithm)
+        ),
+        ("Recommended Video Duration Options", info.recommendedMaxVideoRecordingDurationOptions.description),
+        ("Recommended Audio Duration Options", info.recommendedMaxAudioRecordingDurationOptions.description),
+        ("Minimum Media Battery", "\(info.minimumBatteryLevelForMediaOperations)%"),
     ])
 
     return details
@@ -255,6 +266,12 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
                   info.isSupportAdjustRecordDuration ? @"Yes" : @"No");
         addDetail(@"AI Capabilities", @(info.aiSolutionCapabilities));
         addDetail(@"Co-processor Model", @(info.coprocessorModel));
+        addDetail(@"Image Enhancement", @(info.imageEnhancementPostProcessingAlgorithm));
+        addDetail(@"Recommended Video Duration Options", info.recommendedMaxVideoRecordingDurationOptions);
+        addDetail(@"Recommended Audio Duration Options", info.recommendedMaxAudioRecordingDurationOptions);
+        addDetail(@"Minimum Media Battery",
+                  [NSString stringWithFormat:@"%ld%%",
+                                             (long)info.minimumBatteryLevelForMediaOperations]);
     }
 
     return details;
@@ -314,7 +331,7 @@ Property access itself does not return an asynchronous error. Explicit refresh o
 
 1. **Check Protocol Conformance**: Confirm `DeviceInfoAPI` support before reading its extended properties.
 
-2. **Gate Features by Capabilities**: Prefer the normalized flags in `deviceCapabilities` over product-name or manufacturer-ID checks.
+2. **Gate Features by Reported Values**: Prefer the normalized flags in `deviceCapabilities`, the recommended recording-duration arrays, and `minimumBatteryLevelForMediaOperations` over product-name checks or hard-coded limits.
 
 3. **Treat Values as a Snapshot**: Do not assume every property was refreshed at the same time.
 
