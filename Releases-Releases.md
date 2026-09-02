@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20260830001 (2026-08-30)
+## Release — Build 20260902002 (2026-09-02)
 
-## V1.0.1-beta.4
+## V1.0.1-beta.6
 
 ### Features
 
@@ -14,9 +14,14 @@
 - Added a new API to format device media storage by deleting all media files.
 - Apps can now check whether the connected device supports the find-device feature.
 - Added the following device information:
-  - Image-enhancement post-processing algorithm currently in use.
-  - Recommended maximum recording duration options for video and audio.
-  - Minimum battery level required for taking photos, recording video or audio, and transferring files.
+    - Image-enhancement post-processing algorithm currently in use.
+    - Recommended maximum recording duration options for video and audio.
+    - Minimum battery level required for taking photos, recording video or audio, and transferring files.
+- Enhanced AI Asking capabilities.
+- Improved AI service compatibility.
+- Bundled ZipZap with the SDK to address security vulnerabilities in the upstream ZipZap SDK.
+- Added support for the FitCloud Pro and Jieli OTA protocols.
+- Improved Swift 6 compatibility for the Live Stream Flutter plugin.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)

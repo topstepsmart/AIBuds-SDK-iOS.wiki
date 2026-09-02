@@ -18,6 +18,8 @@ Validate the product input first, then let the SDK start, transfer, and complete
 ## Prerequisites
 
 - The device is connected and conforms to [`DeviceOtaAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/d5b4fa43359cbe62).
+- Use `otaProtocolCapability` to determine the supported protocol; do not infer it from the firmware filename.
+- For FitCloud Pro or Jieli, install and register the matching OTA plugin before connecting the device.
 - Device battery is at least `otaBatteryLimit` percent.
 - `filePath` points to the correct, complete firmware package for this device.
 - Keep the app active and connection stable until completion.
@@ -51,6 +53,10 @@ import AIBudsFoundation
 ```swift
 /// The protocol for device OTA upgrade API.
 protocol DeviceOtaAPI: DeviceAPI {
+    /// The OTA protocol capability reported by the device.
+    /// Defaults to `.abmate` when the device does not report this capability.
+    var otaProtocolCapability: OtaProtocolCapability { get }
+
     /// OTA battery limit, 0...100, unit: percent.
     var otaBatteryLimit: Int { get }
 
@@ -101,6 +107,10 @@ protocol DeviceOtaAPI: DeviceAPI {
 ```objectivec
 /// The protocol for device OTA upgrade API.
 @protocol AIBudsDeviceOtaAPI <AIBudsDeviceAPI>
+/// The OTA protocol capability reported by the device.
+/// Defaults to `AIBudsOtaProtocolCapabilityAbmate` when the device does not report it.
+@property(nonatomic, readonly) AIBudsOtaProtocolCapability otaProtocolCapability;
+
 /// OTA battery limit, 0...100, unit: percent.
 @property(nonatomic, readonly) NSInteger otaBatteryLimit;
 
@@ -144,7 +154,19 @@ protocol DeviceOtaAPI: DeviceAPI {
 @end
 ```
 
-See [`otaBatteryLimit`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/d63f9a5a61873954) and the `startOta` overloads in the API Reference.
+See [`otaProtocolCapability`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c9d09087099d277f), [`otaBatteryLimit`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/d63f9a5a61873954), and the `startOta` overloads in the API Reference.
+
+### Device Capability
+
+Read `otaProtocolCapability` after the device is ready and use it to constrain protocol selection.
+
+| Swift | Objective-C | Raw value | Supported protocol |
+| --- | --- | ---: | --- |
+| `.none` | `AIBudsOtaProtocolCapabilityNone` | `-1` | No reported OTA support. |
+| `.abmate` | `AIBudsOtaProtocolCapabilityAbmate` | `0` | ABMate. This is also the fallback when the capability is not reported. |
+| `.fitcloudPro` | `AIBudsOtaProtocolCapabilityFitcloudPro` | `1` | FitCloud Pro. Requires the FitCloud Pro plugin. |
+| `.abmateAndFitcloudPro` | `AIBudsOtaProtocolCapabilityAbmateAndFitcloudPro` | `2` | ABMate and FitCloud Pro; present only the registered choices. |
+| `.jieli` | `AIBudsOtaProtocolCapabilityJieli` | `3` | Jieli single-bank OTA. Requires the Jieli plugin. |
 
 ### OTA Configuration
 
@@ -154,8 +176,29 @@ See [`otaBatteryLimit`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/
 | --- | --- | ---: | --- |
 | `.abmate` | `AIBudsOtaProtocolKindAbmate` | `0` | ABMate OTA protocol. |
 | `.fitcloudPro` | `AIBudsOtaProtocolKindFitcloudPro` | `1` | FitCloud Pro OTA protocol. |
+| `.jieli` | `AIBudsOtaProtocolKindJieli` | `2` | Jieli single-bank OTA protocol. |
 
 Do not select a protocol by guessing from the firmware file. Use the protocol required by the connected device and product integration.
+
+### Optional OTA Plugins
+
+FitCloud Pro and Jieli are separate CocoaPods subspecs. Register their plugins before connecting a device so the SDK can discover and subscribe to the required BLE characteristics. `AIBudsSDK/AllInOne` installs and registers both automatically.
+
+```ruby
+pod 'AIBudsSDK/FitCloudProOTA'
+pod 'AIBudsSDK/JieliOTA'
+```
+
+```swift
+import AIBuds
+import AIBudsFitCloudProOTA
+import AIBudsJieliOTA
+
+AIBudsSDK.registerOtaPlugin(FitCloudProOtaSDK.otaPlugin)
+AIBudsSDK.registerOtaPlugin(JieliOtaSDK.otaPlugin)
+```
+
+For modular integration, register only the implementations your product ships. A later registration for the same `OtaProtocolKind` replaces the previous plugin. Use `AIBudsSDK.otaPlugin(for:)` to test availability or `AIBudsSDK.removeOtaPlugin(for:)` to unregister one.
 
 ### Return Value
 
@@ -299,5 +342,5 @@ Distinguish `startHandler` failure from a failure after transfer begins. Do not 
 
 - Progress is normalized to `0.0...1.0`; clamp UI presentation defensively without changing the SDK result.
 - `avgSpeed` is reported in kB/s only by the final completion handler.
-- `OtaConfiguration.otaProtocol` defaults to `.abmate`; choose `.fitcloudPro` only for devices that require it.
+- `OtaConfiguration.otaProtocol` defaults to `.abmate`; select `.fitcloudPro` or `.jieli` only when `otaProtocolCapability` and an installed plugin support it.
 - The SDK does not expose an OTA cancellation method. The Demo's Cancel button resets its local UI state and must not be documented as cancelling the SDK operation.

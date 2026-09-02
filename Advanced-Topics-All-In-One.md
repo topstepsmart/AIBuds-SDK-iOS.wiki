@@ -1,6 +1,6 @@
 # All-in-One Integration
 
-`AIBudsSDK/AllInOne` is the convenience integration for products that want the complete SDK suite. One dependency brings in Core device support, ABMate connectivity, logging, AI providers and dashboard, on-device voice assistant authentication, crash reporting, live-stream middleware, audio dependencies, and video stabilization.
+`AIBudsSDK/AllInOne` is the convenience integration for products that want the complete SDK suite. One dependency brings in Core device support, ABMate connectivity, FitCloud Pro and Jieli OTA plugins, logging, AI providers and dashboard, on-device voice assistant authentication, crash reporting, live-stream middleware, audio dependencies, and video stabilization.
 
 Use [Installation](Getting-Started-Installation) and [Quick Start](Getting-Started-Quickstart) for the install and initialization code. This page explains the architectural consequences of that choice.
 
@@ -11,10 +11,11 @@ All-in-One selects the bundled implementations, initializes Core and AI in order
 1. **Configure Logging** — Attach the bundled XLFacility logging destination.
 2. **Register Auth Bridges** — Install StarBurst, MLTCloud, and on-device voice assistant bridges.
 3. **Register Stabilization** — Install the built-in optional video post-processing plugin.
-4. **Initialize Core** — Initialize AIBudsSDK with ABMate, configuration, and delegate.
-5. **Initialize AI** — Register the bundled StarBurst and MLTCloud provider SDKs.
-6. **Start Audio Coordination** — Start the shared AudioSessionCenter after both initialization stages succeed.
-7. **Suite Ready** — Allow feature owners to begin capability-specific work.
+4. **Register OTA Plugins** — Install the bundled FitCloud Pro and Jieli protocol implementations before device discovery.
+5. **Initialize Core** — Initialize AIBudsSDK with ABMate, configuration, and delegate.
+6. **Initialize AI** — Register the bundled StarBurst and MLTCloud provider SDKs.
+7. **Start Audio Coordination** — Start the shared AudioSessionCenter after both initialization stages succeed.
+8. **Suite Ready** — Allow feature owners to begin capability-specific work.
 
 ## What Initialization Owns
 
@@ -24,9 +25,10 @@ All-in-One selects the bundled implementations, initializes Core and AI in order
 2. Registers StarBurst and MLTCloud device-auth bridges.
 3. Registers the on-device voice assistant authentication bridge.
 4. Registers the built-in video stabilization plugin.
-5. Initializes `AIBudsSDK` with `ABMateSDK` and the supplied Core configuration/delegate.
-6. Initializes `AIBudsAISDK` with the bundled StarBurst and MLTCloud provider implementations.
-7. Starts the shared audio-session coordinator after successful initialization.
+5. Registers the bundled FitCloud Pro and Jieli OTA protocol plugins.
+6. Initializes `AIBudsSDK` with `ABMateSDK` and the supplied Core configuration/delegate.
+7. Initializes `AIBudsAISDK` with the bundled StarBurst and MLTCloud provider implementations.
+8. Starts the shared audio-session coordinator after successful initialization.
 
 Crash Reporter installation and AI Dashboard startup remain explicit operations; they are included but are not automatically enabled by `initialize`.
 

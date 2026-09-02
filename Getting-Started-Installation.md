@@ -27,6 +27,8 @@ Install the AIBuds SDK through CocoaPods. Start with the complete SDK unless you
   </div>
 </div>
 
+<AIIntegrationPrompt />
+
 ## Step 1: Add the SDK to Your Podfile
 
 Every `AIBudsSDK` pod declaration must specify either the git source:
@@ -71,6 +73,8 @@ target 'YourTargetName' do
   # pod 'AIBudsSDK/VoiceAssistant'      # On-device voice assistant
   # pod 'AIBudsSDK/LiveStream'          # RTSP playback and RTMP streaming
   # pod 'AIBudsSDK/VideoStabilization'  # Imported six-axis video
+  # pod 'AIBudsSDK/FitCloudProOTA'      # FitCloud Pro OTA devices
+  # pod 'AIBudsSDK/JieliOTA'            # Jieli single-bank OTA devices
   # pod 'AIBudsSDK/Log/XLFacility'      # Persistent logs
   # pod 'AIBudsSDK/AI/Dashboard'        # Local AI diagnostics
   # pod 'AIBudsSDK/CrashReporter'       # Persisted crash reports
@@ -107,6 +111,13 @@ pod 'AIBudsSDK/Log/Core'
 # Persistent logging and local log-browser integration.
 # Includes: Log/Core, iOSLogBrowserSDK
 pod 'AIBudsSDK/Log/XLFacility'
+```
+
+```ruby
+# Optional OTA protocol plugins. Install only the implementations required by
+# your devices, then register each plugin before connecting a device.
+pod 'AIBudsSDK/FitCloudProOTA'
+pod 'AIBudsSDK/JieliOTA'
 ```
 
 ```ruby
@@ -154,8 +165,8 @@ pod 'AIBudsSDK/Log'
 # AI/Foundation + AI/Core + both providers + AI/Dashboard
 pod 'AIBudsSDK/AI'
 
-# Log + ABMate + AI + VoiceAssistant + CrashReporter
-# + LiveStream + VideoStabilization
+# Log + ABMate + FitCloudProOTA + JieliOTA + AI + VoiceAssistant
+# + CrashReporter + LiveStream + VideoStabilization
 pod 'AIBudsSDK/AllInOne'
 
 # Do not normally select these implementation layers directly:

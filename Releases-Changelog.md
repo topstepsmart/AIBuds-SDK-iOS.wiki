@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## Release — Build 20260902002 (2026-09-02)
+
+## V1.0.1-beta.6
+
+- Added support for the FitCloud Pro and Jieli OTA protocols.
+- Improved Swift 6 compatibility for the Live Stream Flutter plugin.
+
+## Release — Build 20260902001 (2026-09-02)
+
+## V1.0.1-beta.5
+
+- Enhanced AI Asking capabilities.
+- Improved AI service compatibility.
+- Bundled ZipZap with the SDK to address security vulnerabilities in the upstream ZipZap SDK.
+
 ## Release — Build 20260830001 (2026-08-30)
 
 ## V1.0.1-beta.4
