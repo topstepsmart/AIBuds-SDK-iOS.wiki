@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20260902002 (2026-09-02)
+## Release — Build 20260922001 (2026-09-22)
 
-## V1.0.1-beta.6
+## V1.0.1-beta.10
 
 ### Features
 
@@ -22,6 +22,15 @@
 - Bundled ZipZap with the SDK to address security vulnerabilities in the upstream ZipZap SDK.
 - Added support for the FitCloud Pro and Jieli OTA protocols.
 - Improved Swift 6 compatibility for the Live Stream Flutter plugin.
+- Fixed an issue where voice data callbacks were not invoked during AI chat sessions.
+- Fixed an issue that could cause apps to crash during Jieli OTA updates.
+- Improved media file importing so hotspot disconnections during an import now terminate the operation and invoke the completion callback with an error.
+- Bump MagicHelper SDK to 2.13.2 to fix a crash in the SDK.
+- Raised the minimum supported iOS version to 15.0 for Xcode 27 compatibility; integrating apps must update their deployment target accordingly.
+- Added support for Jieli glasses without onboard storage, including receiving captured photos directly over Bluetooth.
+- Fixed device type recognition for audio glasses.
+- Added audio support for JPEG live streaming on compatible devices; existing calls to the JPEG live streaming start API must supply the new `opusDataReceivedHandler` argument, using `nil` if audio is not needed.
+- Added RTMP publishing from JPEG frames and PCM audio through the Live Stream SDK and the iOS Flutter plugin bridge.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)

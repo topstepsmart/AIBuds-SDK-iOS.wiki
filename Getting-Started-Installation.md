@@ -4,7 +4,7 @@ Install the AIBuds SDK through CocoaPods. Start with the complete SDK unless you
 
 ## Prerequisites
 
-- iOS 13.0 or later
+- iOS 15.0 or later
 - Xcode 26.0 or later
 - CocoaPods 1.16.0 or later
 
@@ -48,7 +48,7 @@ The source is omitted from the examples below so you can use the form appropriat
   ### Full
 
 ```ruby
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 target 'YourTargetName' do
   pod 'AIBudsSDK/AllInOne'
@@ -59,7 +59,7 @@ end
   ### Modular
 
 ```ruby
-platform :ios, '13.0'
+platform :ios, '15.0'
 
 target 'YourTargetName' do
   # Device connectivity.

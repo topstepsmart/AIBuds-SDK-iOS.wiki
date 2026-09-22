@@ -1,12 +1,12 @@
 # JPEG Image Live Streaming
 
-Start the device's JPEG live-stream mode and render each complete JPEG image delivered by the SDK.
+Start the device's JPEG live-stream mode and render each complete JPEG image delivered by the SDK. Compatible level-2 streams can also deliver Opus audio and optional decoded PCM data.
 
 ## Prerequisites
 
 - The device is connected and ready and conforms to [`LiveStreamingAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/b8981319a9c4575c).
 - `supportsJPEGImageLiveStreaming` is `true`.
-- Your UI can decode and replace images without blocking the data callback.
+- Your app can process image and optional audio callbacks without blocking the stream.
 
 ## API Reference
 
@@ -56,11 +56,12 @@ var supportsJPEGImageLiveStreaming: Bool { get }
 /// - Parameters:
 ///   - sessionStartCompletionHandler: Session start completion handler
 ///   - jpegDataReceivedHandler: JPEG data received handler
+///   - opusDataReceivedHandler: Opus audio data received handler (only called for level-2 Ogg/MJPEG+Opus streams)
 ///   - sessionFinishHandler: Session finish handler
 func startJPEGImageLiveStreaming(
-    withSessionStartCompletionHandler sessionStartCompletionHandler:
-        AIBudsLiveStreamingSessionStartCompletionHandler?,
+    withSessionStartCompletionHandler sessionStartCompletionHandler: AIBudsLiveStreamingSessionStartCompletionHandler?,
     jpegDataReceivedHandler: AIBudsLiveStreamingJpegDataReceivedHandler?,
+    opusDataReceivedHandler: AIBudsLiveStreamingOpusAudioDataReceivedHandler?,
     sessionFinishHandler: AIBudsLiveStreamingSessionFinishHandler?
 )
 ```
@@ -72,19 +73,15 @@ func startJPEGImageLiveStreaming(
 /// - Parameters:
 ///   - sessionStartCompletionHandler: Session start completion handler
 ///   - jpegDataReceivedHandler: JPEG data received handler
+///   - opusDataReceivedHandler: Opus audio data received handler (only called for level-2 Ogg/MJPEG+Opus streams)
 ///   - sessionFinishHandler: Session finish handler
-- (void)
-    startJPEGImageLiveStreamingWithSessionStartCompletionHandler:
-        (AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)sessionStartCompletionHandler
-                                         jpegDataReceivedHandler:
-                                             (AIBudsLiveStreamingJpegDataReceivedHandler _Nullable)
-                                                 jpegDataReceivedHandler
-                                            sessionFinishHandler:
-                                                (AIBudsLiveStreamingSessionFinishHandler _Nullable)
-                                                    sessionFinishHandler;
+- (void) startJPEGImageLiveStreamingWithSessionStartCompletionHandler:(AIBudsLiveStreamingSessionStartCompletionHandler _Nullable)sessionStartCompletionHandler
+                                              jpegDataReceivedHandler:(AIBudsLiveStreamingJpegDataReceivedHandler _Nullable)jpegDataReceivedHandler
+                                              opusDataReceivedHandler:(AIBudsLiveStreamingOpusAudioDataReceivedHandler _Nullable)opusDataReceivedHandler
+                                                 sessionFinishHandler:(AIBudsLiveStreamingSessionFinishHandler _Nullable)sessionFinishHandler;
 ```
 
-See [`startJPEGImageLiveStreaming`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/1a5211c9101574cd).
+See [`startJPEGImageLiveStreaming`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/f08154092de1887c).
 
 ### Callback Values
 
@@ -92,6 +89,7 @@ See [`startJPEGImageLiveStreaming`](https://docs-aibuds.github.io/api-reference/
 | --- | --- | --- |
 | `sessionStartCompletionHandler` | `success`, `error` | Reports whether the live-stream session started. |
 | `jpegDataReceivedHandler` | `jpegData` | Delivers one complete JPEG image as `Data` / `NSData`. |
+| `opusDataReceivedHandler` | `opusData`, `decodedPcmAudioData` | Delivers raw Opus and optional decoded PCM audio on compatible level-2 streams. |
 | `sessionFinishHandler` | `isUserInitiatedStop`, `error` | Reports the terminal session outcome and whether the stop was user initiated. |
 
 ### Return Value
@@ -120,6 +118,10 @@ streamingDevice.startJPEGImageLiveStreaming(
         DispatchQueue.main.async {
             self.imageView.image = image
         }
+    },
+    opusDataReceivedHandler: { opusData, decodedPcmAudioData in
+        guard let decodedPcmAudioData, !decodedPcmAudioData.isEmpty else { return }
+        self.consumePCM(decodedPcmAudioData)
     },
     sessionFinishHandler: { userStopped, error in
         DispatchQueue.main.async {
@@ -156,6 +158,10 @@ __weak typeof(self) weakSelf = self;
             weakSelf.imageView.image = image;
         });
     }
+    opusDataReceivedHandler:^(NSData *opusData, NSData *decodedPcmAudioData) {
+        if (decodedPcmAudioData.length > 0)
+            [weakSelf consumePCM:decodedPcmAudioData];
+    }
     sessionFinishHandler:^(BOOL userStopped, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             [weakSelf setStreamingActive:NO];
@@ -167,6 +173,7 @@ __weak typeof(self) weakSelf = self;
 ## Error Handling
 
 - Reject invalid JPEG data without replacing the last valid image.
+- Treat audio as optional. The audio handler is called only for compatible streams, and decoded PCM can be `nil`.
 - Treat `sessionStartCompletionHandler` failure as a failed session start.
 - In `sessionFinishHandler`, distinguish a user stop from an interruption and use `error` when present.
 - Do not infer frame loss, frame rate, or ordering guarantees beyond the callback sequence provided by the SDK.
@@ -177,9 +184,11 @@ __weak typeof(self) weakSelf = self;
 2. Keep image decoding and UI assignment lightweight to avoid callback backlog.
 3. Clear frame counters and presentation state when a new session begins.
 4. Call `stopLiveStreaming()` when leaving the feature instead of only hiding the image view.
+5. Pass `nil` for `opusDataReceivedHandler` when audio is not needed.
 
 ## Notes
 
 - The public SDK does not specify a fixed JPEG resolution or frame rate.
 - JPEG mode does not require `AIBudsLiveStream` playback classes.
 - `jpegDataReceivedHandler` provides compressed JPEG data, not raw pixel buffers.
+- RTMP publishing is a separate `AIBudsLiveStream.LiveStreamer` lifecycle. Configure raw-feed mode with `configure(outputURL:config:)`, then forward JPEG frames with `pushJpegFrame(_:)` and nonempty decoded PCM with `pushPcmAudio(_:)` only after streaming starts.

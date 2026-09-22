@@ -1,6 +1,6 @@
 # Live Streaming for Flutter
 
-`aibuds_live_stream_flutter` bridges native `AIBudsLiveStream` middleware into Flutter. It provides an iOS platform view for playback and a separate controller for relaying RTSP input to an RTMP destination.
+`aibuds_live_stream_flutter` bridges native `AIBudsLiveStream` middleware into Flutter. It provides an iOS platform view for playback and a separate controller for publishing RTSP input or application-supplied JPEG frames and PCM audio to an RTMP destination.
 
 This page covers Flutter/native ownership. Device capability checks, hotspot setup, and RTSP URL acquisition remain in [RTSP Live Streaming](Core-Live-Streaming-Rtsp).
 
@@ -17,7 +17,7 @@ One device RTSP session produces an address that can feed native preview, option
 ## Platform and Packaging Boundary
 
 - iOS is supported; Android is not implemented.
-- Dart 3.3+, Flutter 3.19+, and iOS 13+ are required.
+- Dart 3.3+, Flutter 3.19+, and iOS 15.0+ are required.
 - The plugin wraps `AIBudsLiveStreamFlutterPlugin.xcframework` and depends on `AIBudsSDK/LiveStream`.
 - Validate RTSP and RTMP on a physical iOS device.
 
@@ -69,7 +69,7 @@ Wait until both the platform view and device RTSP URL are ready; either can arri
 
 On stop or navigation away, prevent new actions, stop player/streamer, stop the device session, cancel Dart subscriptions, dispose native controllers, and clear the retained URL. Make cleanup safe if an interruption already stopped one side.
 
-## RTSP-to-RTMP Relay
+## RTMP Publishing
 
 Treat `AIBudsLiveStreamStreamerController` as an independent operational feature:
 
@@ -79,6 +79,8 @@ Treat `AIBudsLiveStreamStreamerController` as an independent operational feature
 - do not infer publication success from preview success;
 - stop and dispose the streamer when the device session ends;
 - never embed publishing credentials in Dart source or diagnostics.
+
+Choose the controller mode that matches the source: RTSP relay uses an input URL, while raw-feed publishing accepts JPEG frames and PCM S16LE audio supplied by the application. For raw feed, match the configured input sample rate and channel count to the decoded PCM source, wait for streamer readiness before pushing media, and do not send audio when publishing audio is disabled.
 
 If preview and relay share an RTSP source, test resource and reconnect behavior on the lowest supported device.
 

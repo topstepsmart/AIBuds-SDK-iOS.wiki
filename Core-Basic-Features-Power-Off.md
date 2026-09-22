@@ -70,7 +70,7 @@ protocol DeviceCommonAPI: DeviceAPI {
 
 **Powers off the device programmatically.**
 
-iOS 13.0+
+iOS 15.0+
 
 ### Swift
 

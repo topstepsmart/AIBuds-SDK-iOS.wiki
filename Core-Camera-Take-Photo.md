@@ -4,7 +4,7 @@ Start a device photo-taking session with a [`CaptureMode`](https://docs-aibuds.g
 
 ## Prerequisites
 
-- The device is connected, has available storage, and conforms to [`DeviceCameraAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c6f5520d9671e97c).
+- The device is connected and conforms to [`DeviceCameraAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c6f5520d9671e97c). Devices without onboard storage can push the captured JPEG directly to the app.
 
 ## API Reference
 
@@ -70,7 +70,38 @@ protocol DeviceCameraAPI: DeviceAPI {
 | [`requestPhotoTaking`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/d47d479a39c883f2) | Start photo taking in `.camera` or `.ai` mode. |
 | [`requestStopPhotoTaking`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/aaa1ceef3b395aef) | Stop the active photo-taking session. |
 
-The callbacks return `success`, an optional device `statusCode`, and an optional `NSError`. They do not return a photo file path.
+The request callbacks return `success`, an optional device `statusCode`, and an optional `NSError`. They do not return a photo file path.
+
+### Instant Photo Callback
+
+Storage-less glasses deliver the captured JPEG through the optional `device(_:didReceiveInstantPhotoData:error:)` callback. Implement it on either `DeviceDelegate` or `SDKDelegate`; handle `error` first and treat a missing or empty `photoData` value as a failed transfer.
+
+### Swift
+
+```swift
+func device(
+    _ device: DeviceConvertible,
+    didReceiveInstantPhotoData photoData: Data?,
+    error: NSError?
+) {
+    guard error == nil, let photoData, !photoData.isEmpty else { return }
+    // Decode or persist the JPEG away from the callback path.
+}
+```
+
+### Objective-C
+
+```objectivec
+- (void)device:(id<AIBudsDeviceConvertible>)device
+    didReceiveInstantPhotoData:(NSData *_Nullable)photoData
+                         error:(NSError *_Nullable)error {
+    if (error || photoData.length == 0)
+        return;
+    // Decode or persist the JPEG away from the callback path.
+}
+```
+
+The SDK invokes this callback for supported storage-less glasses after capture. Do not wait for it on devices that save photos to onboard storage, and dispatch UI or Photos-library work to the appropriate queue.
 
 ## Usage Examples
 

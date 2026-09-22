@@ -70,7 +70,7 @@ protocol DeviceCommonAPI: DeviceAPI {
 
 **Restores the device to its original factory settings, erasing all user data and custom configurations.**
 
-iOS 13.0+
+iOS 15.0+
 
 ### Swift
 

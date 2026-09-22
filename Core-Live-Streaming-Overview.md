@@ -30,7 +30,7 @@ Select a capability-supported transport, keep device and presentation resources 
 
 - `AIBuds.xcframework` provides the device-facing `LiveStreamingAPI`, capability properties, session callbacks, and `RTSPStreamParams` integration.
 - `AIBudsFoundation.xcframework` defines [`RTSPStreamParams`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/bb066f21a1aff97a).
-- `AIBudsLiveStream.xcframework` provides optional RTSP playback and RTSP-to-RTMP relay APIs. Starting the device stream does not automatically create a player or publisher.
+- `AIBudsLiveStream.xcframework` provides optional RTSP playback, RTSP-to-RTMP relay, and JPEG/PCM-to-RTMP publishing APIs. Starting the device stream does not automatically create a player or publisher.
 
 ## Best Practices
 
@@ -44,5 +44,5 @@ Select a capability-supported transport, keep device and presentation resources 
 
 - The public API does not expose an authoritative `isLiveStreaming` property; maintain presentation state locally and reconcile it through callbacks.
 - RTSP uses a Wi-Fi hotspot workflow and can temporarily change the phone's network path.
-- JPEG mode provides compressed images, not a decoded video-frame object.
-- RTMP publishing in the Demo is an optional `AIBudsLiveStream.LiveStreamer` workflow and is not performed by `LiveStreamingAPI` itself.
+- JPEG mode provides compressed images and, on compatible level-2 streams, Opus audio with optional decoded PCM data.
+- RTMP publishing in the Demo is an optional `AIBudsLiveStream.LiveStreamer` workflow. It can relay RTSP or accept JPEG frames and PCM audio, and is not performed by `LiveStreamingAPI` itself.

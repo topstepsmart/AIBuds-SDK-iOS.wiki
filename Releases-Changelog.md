@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## Release — Build 20260922001 (2026-09-22)
+
+## V1.0.1-beta.10
+
+- Raised the minimum supported iOS version to 15.0 for Xcode 27 compatibility; integrating apps must update their deployment target accordingly.
+- Added support for Jieli glasses without onboard storage, including receiving captured photos directly over Bluetooth.
+- Fixed device type recognition for audio glasses.
+- Added support for JPEG live streams with audio on compatible devices, providing both Opus audio and decoded PCM data.
+- Updated the JPEG live streaming start API to include `opusDataReceivedHandler`; existing calls must supply this argument, using `nil` if audio is not needed.
+- Added RTMP publishing from JPEG frames and PCM audio through the Live Stream SDK and the iOS Flutter plugin bridge.
+- Bump MagicHelper SDK to 2.13.2 to fix a crash in the SDK.
+
+## Release — Build 20260909001 (2026-09-09)
+
+## V1.0.1-beta.9
+
+- Bump MagicHelper SDK to 2.13.1.
+
+## Release — Build 20260907001 (2026-09-07)
+
+## V1.0.1-beta.8
+
+- Fixed an issue that could cause apps to crash during Jieli OTA updates.
+- Improved media file importing so hotspot disconnections during an import now terminate the operation and invoke the completion callback with an error.
+
+## Release — Build 20260903001 (2026-09-03)
+
+## V1.0.1-beta.7
+
+- Fixed an issue where voice data callbacks were not invoked during AI chat sessions.
+
 ## Release — Build 20260902002 (2026-09-02)
 
 ## V1.0.1-beta.6

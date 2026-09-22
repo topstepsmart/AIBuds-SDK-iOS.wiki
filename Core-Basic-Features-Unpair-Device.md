@@ -70,7 +70,7 @@ protocol DeviceCommonAPI: DeviceAPI {
 
 **Unpairs the device from the connected device.**
 
-iOS 13.0+
+iOS 15.0+
 
 ### Swift
 
