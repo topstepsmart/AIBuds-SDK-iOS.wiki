@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20260922001 (2026-09-22)
+## Release — Build 20261105001 (2026-11-05)
 
-## V1.0.1-beta.10
+## V1.0.1-beta.14
 
 ### Features
 
@@ -31,6 +31,11 @@
 - Fixed device type recognition for audio glasses.
 - Added audio support for JPEG live streaming on compatible devices; existing calls to the JPEG live streaming start API must supply the new `opusDataReceivedHandler` argument, using `nil` if audio is not needed.
 - Added RTMP publishing from JPEG frames and PCM audio through the Live Stream SDK and the iOS Flutter plugin bridge.
+- Fixed an issue where an AI response containing no playable voice data could leave the playback state active and prevent subsequent user speech from starting a new question.
+- Added support for mapping StarBurst music pause intents to stop-playback intents.
+- Added support for mapping specific StarBurst audio-recording and video-recording intents in Spanish-language contexts to the existing intent command set.
+- ABMate devices now support three additional AI solutions: WatchFun (WoQi), XKSmart (YanJie), and TopStep.
+- Fixed the casing of the StarBurst `music.pause` intent alias so pause commands map correctly to stop playback.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)

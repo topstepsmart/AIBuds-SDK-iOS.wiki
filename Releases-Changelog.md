@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## Release — Build 20261105001 (2026-11-05)
+
+## V1.0.1-beta.14
+
+- ABMate devices now support three additional AI solutions: WatchFun (WoQi), XKSmart (YanJie), and TopStep.
+- Fixed the casing of the StarBurst `music.pause` intent alias so pause commands map correctly to stop playback.
+
+## Release — Build 20261013001 (2026-10-13)
+
+## V1.0.1-beta.13
+
+- Added support for mapping specific StarBurst audio-recording and video-recording intents in Spanish-language contexts to the existing intent command set.
+
+## Release — Build 20261009001 (2026-10-09)
+
+## V1.0.1-beta.12
+
+- Added support for mapping StarBurst music pause intents to stop-playback intents.
+
+## Release — Build 20260928001 (2026-09-28)
+
+## V1.0.1-beta.11
+
+- Fixed an issue where an AI response containing no playable voice data could leave the playback state active and prevent subsequent user speech from starting a new question.
+
 ## Release — Build 20260922001 (2026-09-22)
 
 ## V1.0.1-beta.10

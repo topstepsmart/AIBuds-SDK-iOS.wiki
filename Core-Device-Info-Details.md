@@ -124,6 +124,18 @@ Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial 
 | `hasPhysicalButtonInput` | The device has physical button input. |
 | `requiresOnDeviceVoiceAssistantGuidance` | The host app should provide guidance for using the on-device voice assistant. |
 
+`aiSolutionCapabilities` is an option set that identifies the AI solutions supported by the device. Swift uses [`AISolutionCapabilities`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/00d9602c6be87ccf); Objective-C uses `AIBudsAISolutionCapabilities`.
+
+| Swift | Objective-C | AI solution and provider |
+| --- | --- | --- |
+| `.starBurst` | `AIBudsAISolutionCapabilitiesStarBurst` | StarBurst, provided by ByteDance |
+| `.mltcloud` | `AIBudsAISolutionCapabilitiesMltCloud` | MltCloud |
+| `.watchfun` | `AIBudsAISolutionCapabilitiesWatchFun` | WatchFun, provided by WoQi (沃奇) |
+| `.xksmart` | `AIBudsAISolutionCapabilitiesXKSmart` | XKSmart, provided by YanJie (岩界) |
+| `.topstep` | `AIBudsAISolutionCapabilitiesTopStep` | TopStep (拓步自研) |
+
+In Swift, use `containsAny(_:)` or `containsAll(_:)` to test the option set. In Objective-C, use bitwise option checks. Do not hardcode the raw bit positions, which are not contiguous.
+
 `callStatus` uses [`CallStatus`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/4211347ae3e71a61):
 
 | Value | Meaning |
