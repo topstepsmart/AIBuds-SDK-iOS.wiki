@@ -71,13 +71,35 @@ These properties are available through `DeviceConvertible`.
 
 | Category | Properties | Notes |
 | --- | --- | --- |
-| Identity | `name`, `uuid`, `bluetoothName`, `macAddress`, `product` | The device name and identifiers currently known to the SDK. |
+| Identity | `name`, `uuid`, `bluetoothName`, `macAddress`, `product`, `shape` | The device name, identifiers, product category, and explicitly advertised shape currently known to the SDK. |
 | Hardware | `deviceModel`, `deviceSerialNum`, `formatedProjNumber` | Optional values reported by supported devices. |
 | Firmware | `firmwareVersion`, `formatedFirmwareVersion`, `coProcessorFirmwareVersion` | `formatedFirmwareVersion` is the display-oriented main firmware string used by the Demo. |
 | Connection | `connectionState`, `deviceState`, `isConnectedAndReady`, `isBusy`, `lastConnectTime` | Use `isConnectedAndReady` before relying on live device state. |
 | Binding | `bindUserId`, `userBindTime`, `isAlreadyUnbind`, `shouldAutoReconnectWhenAppLaunch` | Binding and reconnection state maintained by the SDK. |
 | Advertisement | `advertisementDataString`, `advertisementRawData`, `manufacturerData`, `manufacturerHexDataString`, `timestampOfAdvertisementData` | Values derived from the most recently received advertisement data. |
 | Presentation | `thumbnail`, `screenName`, `customContent` | Optional values that can be used by the host application UI. |
+
+#### Product category and shape
+
+`product` uses [`DeviceProduct`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/ea792cd125f0817e) to identify the device category:
+
+| Values | Category |
+| --- | --- |
+| `.watch`, `.ring`, `.glasses` | Watch, ring, or glasses |
+| `.chargingCase`, `.earbuds`, `.speaker`, `.headphones` | Charging case or audio product |
+| `.screenlessBand`, `.screenBand` | Band without or with a screen |
+| `.eyeMask`, `.earrings`, `.electronicBadge` | Eye mask, earrings, or electronic badge |
+| `.unknown` | Product category is unavailable or unrecognized |
+
+`shape` uses [`DeviceShape`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/7fbbd9eca9c8e1a8) and is independent of `product`:
+
+| Value | Meaning |
+| --- | --- |
+| `.round` | The device explicitly advertises a round display or enclosure. |
+| `.square` | The device explicitly advertises a square display or enclosure. |
+| `.unknown` | Shape information is unavailable, including for legacy or unspecified devices. |
+
+Do not infer a shape from the product category. For example, recognizing a device as a ring or glasses does not imply a particular shape. ABMate devices that do not explicitly advertise shape information report `.unknown`.
 
 #### Device information properties
 
@@ -112,6 +134,7 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 | `.chargingCase` | Charging case |
 | `.mainSpeaker` / `.sideSpeaker` | Main or side speaker |
 | `.headphones` | Over-ear headphones |
+| `.mainDevice` | Main battery of a single-battery wearable device |
 | `.unknown` | Component is unavailable or unrecognized |
 
 Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial audio, multipoint, ANC, the on-device voice assistant, bass engine, live streaming, Ximalaya, or the factory-test chirp. Do not infer these features from `product` alone. A `nil` value means that the SDK has not received valid capability information; it does not mean that every feature is unsupported.
@@ -177,6 +200,7 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
         ("Bluetooth Name", device.bluetoothName ?? unavailable),
         ("MAC Address", device.macAddress ?? unavailable),
         ("Product", String(describing: device.product)),
+        ("Shape", String(describing: device.shape)),
         ("Device Model", device.deviceModel ?? unavailable),
         ("Serial Number", device.deviceSerialNum ?? unavailable),
         ("Firmware Version", device.formatedFirmwareVersion ?? unavailable),
@@ -251,6 +275,7 @@ func deviceDetails(for device: DeviceConvertible) -> [DeviceDetail] {
     addDetail(@"Bluetooth Name", device.bluetoothName);
     addDetail(@"MAC Address", device.macAddress);
     addDetail(@"Product", @(device.product));
+    addDetail(@"Shape", @(device.shape));
     addDetail(@"Device Model", device.deviceModel);
     addDetail(@"Serial Number", device.deviceSerialNum);
     addDetail(@"Firmware Version", device.formatedFirmwareVersion);
@@ -355,7 +380,7 @@ Property access itself does not return an asynchronous error. Explicit refresh o
 
 ## Notes
 
-- Device capabilities and available fields vary by product and firmware. `DeviceProduct.headphones` identifies over-ear headphones, while `BatteryComponent.headphones` identifies their battery entry.
+- Device capabilities and available fields vary by product and firmware. `DeviceProduct` identifies the product category, `DeviceShape` reports an explicitly advertised shape, and `BatteryComponent` identifies individual battery entries.
 - `supportedLanguages` contains `NSNumber` values that map to `DeviceLanguage.rawValue`.
 - `StorageInfoModel` reports `usedSpaceInMB` and `freeSpaceInMB`.
 - `MediaCountInfoModel` reports `photoCount`, `videoCount`, and `audioCount`.

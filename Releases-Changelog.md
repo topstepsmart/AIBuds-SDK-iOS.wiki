@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261106001 (2026-11-06)
+
+## V1.0.1-beta.15
+
+- Added support for additional ABMate devices.
+
 ## Release — Build 20261105001 (2026-11-05)
 
 ## V1.0.1-beta.14
