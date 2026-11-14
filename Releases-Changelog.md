@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261114001 (2026-11-14)
+
+## V1.0.1-beta.16
+
+- Added support for setting AI recognition photo resolution, 12/24-hour time display, and video recording orientation on compatible ABMate devices.
+
 ## Release — Build 20261106001 (2026-11-06)
 
 ## V1.0.1-beta.15

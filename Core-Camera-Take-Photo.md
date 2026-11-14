@@ -72,6 +72,43 @@ protocol DeviceCameraAPI: DeviceAPI {
 
 The request callbacks return `success`, an optional device `statusCode`, and an optional `NSError`. They do not return a photo file path.
 
+## Set the AI Recognition Photo Resolution
+
+On compatible ABMate devices, call `setAIImageResolutionMode(_:completion:)` before starting AI photo capture. The mode selects a fixed resolution:
+
+| Mode | Resolution |
+| --- | --- |
+| `.ultraFast` | 160×100 |
+| `.speed` | 200×125 |
+| `.balancedSpeed` | 240×150 |
+| `.balancedQuality` | 320×200 |
+| `.quality` | 400×300 |
+| `.ultraQuality` | 640×400 |
+
+### Swift
+
+```swift
+guard let device = device as? DeviceCameraAPI else { return }
+
+device.setAIImageResolutionMode(.balancedQuality) { success, error in
+    if !success { print(error?.localizedDescription ?? "Failed to set AI photo resolution") }
+}
+```
+
+### Objective-C
+
+```objectivec
+id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
+if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
+    [device setAIImageResolutionMode:AIBudsAIImageResolutionModeBalancedQuality
+                          completion:^(BOOL success, NSError *_Nullable error) {
+                              if (!success)
+                                  NSLog(@"Failed to set AI photo resolution: %@",
+                                        error.localizedDescription);
+                          }];
+}
+```
+
 ### Instant Photo Callback
 
 Storage-less glasses deliver the captured JPEG through the optional `device(_:didReceiveInstantPhotoData:error:)` callback. Implement it on either `DeviceDelegate` or `SDKDelegate`; handle `error` first and treat a missing or empty `photoData` value as a failed transfer.

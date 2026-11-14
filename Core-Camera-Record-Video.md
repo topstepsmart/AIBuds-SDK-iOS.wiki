@@ -64,6 +64,34 @@ protocol DeviceCameraAPI: DeviceAPI {
 | [`requestVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/453d52be3596c464) | Start video recording. |
 | [`requestStopVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/ac92f10812820379) | Stop video recording. |
 
+## Set the Video Recording Direction
+
+On compatible ABMate devices, use `setVideoRecordDirection(_:completion:)` to request `.landscape` or `.portrait`. Devices without portrait support may return landscape even when portrait is requested. A successful callback means the device returned a valid response, and the SDK cache follows the returned direction.
+
+### Swift
+
+```swift
+guard let device = device as? DeviceCameraAPI else { return }
+
+device.setVideoRecordDirection(.portrait) { success, error in
+    if !success { print(error?.localizedDescription ?? "Failed to set recording direction") }
+}
+```
+
+### Objective-C
+
+```objectivec
+id<AIBudsDeviceCameraAPI> device = (id<AIBudsDeviceCameraAPI>)self.device;
+if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
+    [device setVideoRecordDirection:AIBudsVideoRecordDirectionPortrait
+                         completion:^(BOOL success, NSError *_Nullable error) {
+                             if (!success)
+                                 NSLog(@"Failed to set recording direction: %@",
+                                       error.localizedDescription);
+                         }];
+}
+```
+
 ## Usage Examples
 
 ### Swift

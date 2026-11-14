@@ -128,6 +128,38 @@ func setDeviceTime(
 
 This method does not return a value directly. The result is provided through the completion handler.
 
+## Set the Time Display Format
+
+On compatible devices with a time display, use `setTimeFormat(_:completion:)` to select 24-hour or 12-hour time. A successful callback means the device returned a valid response.
+
+| Value | Display format |
+| --- | --- |
+| `.format24Hour` | 24-hour time |
+| `.format12Hour` | 12-hour time |
+
+### Swift
+
+```swift
+guard let device = device as? DeviceInfoAPI else { return }
+
+device.setTimeFormat(.format24Hour) { success, error in
+    if !success { print(error?.localizedDescription ?? "Failed to set time format") }
+}
+```
+
+### Objective-C
+
+```objectivec
+id<AIBudsDeviceInfoAPI> device = (id<AIBudsDeviceInfoAPI>)self.device;
+if ([device conformsToProtocol:@protocol(AIBudsDeviceInfoAPI)]) {
+    [device setTimeFormat:AIBudsTimeFormatFormat24Hour
+               completion:^(BOOL success, NSError *_Nullable error) {
+                   if (!success)
+                       NSLog(@"Failed to set time format: %@", error.localizedDescription);
+               }];
+}
+```
+
 ## Usage Examples
 
 ### Swift
