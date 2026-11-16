@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261114001 (2026-11-14)
+## Release — Build 20261116001 (2026-11-16)
 
-## V1.0.1-beta.16
+## V1.0.1-beta.17
 
 ### Features
 
@@ -38,6 +38,7 @@
 - Fixed the casing of the StarBurst `music.pause` intent alias so pause commands map correctly to stop playback.
 - Added support for additional ABMate devices.
 - Added support for setting AI recognition photo resolution, 12/24-hour time display, and video recording orientation on compatible ABMate devices.
+- Apps can now check whether an ABMate device allows audio recording, video recording, and file transfers while charging.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)

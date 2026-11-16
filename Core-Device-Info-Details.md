@@ -109,7 +109,7 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 | --- | --- | --- |
 | `batteryStatusInfo` | `BatteryStatusModel?` | Real-time information for the device's battery components. |
 | `deviceCapabilities` | `DeviceCapabilities?` | Normalized feature flags reported by the device, or `nil` until valid capability information is received. |
-| `hardwareConfiguration` | `DeviceHardwareConfiguration` | Physical input hardware and on-device guidance requirements reported for the device. |
+| `hardwareConfiguration` | `DeviceHardwareConfiguration` | Physical input hardware, on-device guidance requirements, and charging-operation permissions reported for the device. |
 | `languageSetting` | `DeviceLanguage` | The current device language. |
 | `supportedLanguages` | `[NSNumber]` | Raw `DeviceLanguage` values supported by the device. |
 | `callStatus` | `CallStatus` | The current call status. |
@@ -146,6 +146,7 @@ Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial 
 | `hasTouchInput` | The device has a touch input surface. |
 | `hasPhysicalButtonInput` | The device has physical button input. |
 | `requiresOnDeviceVoiceAssistantGuidance` | The host app should provide guidance for using the on-device voice assistant. |
+| `allowsMediaOperationsWhileCharging` | Audio recording, video recording, and file transfers are allowed while the device is charging. Returns `false` when the device does not report this permission. |
 
 `aiSolutionCapabilities` is an option set that identifies the AI solutions supported by the device. Swift uses [`AISolutionCapabilities`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/00d9602c6be87ccf); Objective-C uses `AIBudsAISolutionCapabilities`.
 
@@ -368,7 +369,7 @@ Property access itself does not return an asynchronous error. Explicit refresh o
 
 1. **Check Protocol Conformance**: Confirm `DeviceInfoAPI` support before reading its extended properties.
 
-2. **Gate Features by Reported Values**: Prefer the normalized flags in `deviceCapabilities`, the recommended recording-duration arrays, and `minimumBatteryLevelForMediaOperations` over product-name checks or hard-coded limits.
+2. **Gate Features by Reported Values**: Prefer the normalized flags in `deviceCapabilities`, `hardwareConfiguration.allowsMediaOperationsWhileCharging`, the recommended recording-duration arrays, and `minimumBatteryLevelForMediaOperations` over product-name checks or hard-coded limits.
 
 3. **Treat Values as a Snapshot**: Do not assume every property was refreshed at the same time.
 

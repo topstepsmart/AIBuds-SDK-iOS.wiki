@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261116001 (2026-11-16)
+
+## V1.0.1-beta.17
+
+- Apps can now check whether an ABMate device allows audio recording, video recording, and file transfers while charging.
+
 ## Release — Build 20261114001 (2026-11-14)
 
 ## V1.0.1-beta.16
