@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261116001 (2026-11-16)
+## Release — Build 20261123001 (2026-11-23)
 
-## V1.0.1-beta.17
+## V1.0.1-beta.20
 
 ### Features
 
@@ -39,6 +39,11 @@
 - Added support for additional ABMate devices.
 - Added support for setting AI recognition photo resolution, 12/24-hour time display, and video recording orientation on compatible ABMate devices.
 - Apps can now check whether an ABMate device allows audio recording, video recording, and file transfers while charging.
+- Increased the per-file download timeout for ABMate media imports from 5 to 30 minutes, allowing more time to transfer large files.
+- Fixed an issue where ABMate devices could return outdated device information and status after disconnecting and reconnecting.
+- Added support for right touch panel slide gestures on compatible ABMate devices.
+- Renamed the touch panel slide operations to `leftTouchSlideBackwardToForward` and `leftTouchSlideForwardToBackward` (previously `touchSlideBackwardToForward` and `touchSlideForwardToBackward`); existing integrations must update references to the new names.
+- Added a whisper mode toggle function that apps can assign to a device button or gesture on compatible devices.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)

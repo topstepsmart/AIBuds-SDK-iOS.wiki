@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## Release — Build 20261123001 (2026-11-23)
+
+## V1.0.1-beta.20
+
+- Added support for right touch panel slide gestures on compatible ABMate devices.
+- Renamed the touch panel slide operations to `leftTouchSlideBackwardToForward` and `leftTouchSlideForwardToBackward` (previously `touchSlideBackwardToForward` and `touchSlideForwardToBackward`); existing integrations must update references to the new names.
+- Added a whisper mode toggle function that apps can assign to a device button or gesture on compatible devices.
+
+## Release — Build 20261118001 (2026-11-18)
+
+## V1.0.1-beta.19
+
+- Fixed an issue where ABMate devices could return outdated device information and status after disconnecting and reconnecting.
+
+## Release — Build 20261117001 (2026-11-17)
+
+## V1.0.1-beta.18
+
+- Increased the per-file download timeout for ABMate media imports from 5 to 30 minutes, allowing more time to transfer large files.
+
 ## Release — Build 20261116001 (2026-11-16)
 
 ## V1.0.1-beta.17
