@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261125001 (2026-11-25)
+
+## V1.0.1-beta.21
+
+- Fixed an issue where initiating a Bluetooth connection before the SDK finished loading stored devices could cause the connection callback to lose its peripheral reference, breaking subsequent service discovery and authentication.
+
 ## Release — Build 20261123001 (2026-11-23)
 
 ## V1.0.1-beta.20
