@@ -51,7 +51,7 @@ import AIBudsFoundation
 | [`isVideoStabilizationAvailable`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/f494675a6cb04ee3) | Whether SDK-managed stabilization is currently available. |
 | [`fetchMediaFilesInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/0290d4e8b751bbf3) | Prepare transfer mode and return device media information. |
 | [`importMediaFiles`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/9ef3bda422002419) | Download selected files and optionally post-process video. |
-| [`cancelMediaFileImport`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/724788607535a7d0) | Cancel transfer or active post-processing. |
+| [`cancelMediaFileImport`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/724788607535a7d0) | Cancel the file transfer from the device. |
 | [`deleteMediaFile`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/eaff98c86528f2be) | Delete one device file by file name. |
 | [`deleteAllMediaFiles`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/a610158da78aff86) | Delete all device media files. |
 
@@ -159,10 +159,16 @@ func importMediaFiles(
     completionHandler: AIBudsMediaFileImportCompletionHandler?
 )
 
-/// Cancel media file import from the device or cancel active post-processing.
+/// Cancel media file transfer from the device.
+///
+/// Already downloaded files are retained and continue local processing, including
+/// video stabilization. Once device transfer is complete, cancellation is rejected
+/// with `SdkErrorCode.mediaFileImportCancellationNotAllowed`.
+/// The cancellation callback does not wait for local processing to finish.
+/// Use the media import completion handler to receive the final processed results.
 ///
 /// - Parameters:
-///   - completion: A closure that is called when the operation completes.
+///   - completion: A closure called when device transfer cleanup completes or cancellation is rejected.
 ///   - success: `true` if the operation was successful; otherwise `false`.
 ///   - statusCode: The status code returned by the device. `nil` if the operation failed.
 ///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
@@ -284,10 +290,16 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
              videoStabilizationPhaseFinishHandler:(AIBudsVideoStabilizationPhaseFinishHandler _Nullable)videoStabilizationPhaseFinishHandler
                                 completionHandler:(AIBudsMediaFileImportCompletionHandler _Nullable)completionHandler;
 
-/// Cancel media file import from the device or cancel active post-processing.
+/// Cancel media file transfer from the device.
+///
+/// Already downloaded files are retained and continue local processing, including
+/// video stabilization. Once device transfer is complete, cancellation is rejected
+/// with `SdkErrorCode.mediaFileImportCancellationNotAllowed`.
+/// The cancellation callback does not wait for local processing to finish.
+/// Use the media import completion handler to receive the final processed results.
 ///
 /// - Parameters:
-///   - completion: A closure that is called when the operation completes.
+///   - completion: A closure called when device transfer cleanup completes or cancellation is rejected.
 ///   - success: `true` if the operation was successful; otherwise `false`.
 ///   - statusCode: The status code returned by the device. `nil` if the operation failed.
 ///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
@@ -513,11 +525,15 @@ if (![device conformsToProtocol:@protocol(AIBudsDeviceMediaFileImportAPI)]) {
 
 ### Cancel or Delete Media
 
+During transfer, cancellation stops downloads. The SDK retains downloaded files and continues any requested video stabilization.
+
+The cancellation callback runs when device transfer cleanup finishes or when the SDK rejects the request. If the transfer has already ended, the SDK returns `SdkErrorCode.mediaFileImportCancellationNotAllowed`. Use the import completion callback to get the final processed files.
+
 ### Swift
 
 ```swift
 device.cancelMediaFileImport { success, statusCode, error in
-    print(success ? "Import cancelled" : (error?.localizedDescription ?? "Cancel failed"))
+    print(success ? "Transfer cancelled" : (error?.localizedDescription ?? "Cancel failed"))
 }
 
 device.deleteMediaFile("example.mp4") { success, statusCode, error in
@@ -534,7 +550,7 @@ device.deleteAllMediaFiles { success, statusCode, error in
 ```objectivec
 [device cancelMediaFileImportWithCompletion:^(
             BOOL success, NSNumber *_Nullable statusCode, NSError *_Nullable error) {
-    NSLog(@"%@", success ? @"Import cancelled" : error.localizedDescription);
+    NSLog(@"%@", success ? @"Transfer cancelled" : error.localizedDescription);
 }];
 
 [device deleteMediaFile:@"example.mp4"

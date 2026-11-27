@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261127001 (2026-11-27)
+
+## V1.0.1-beta.22
+
+- Canceling an ABMate media import now stops further downloads but keeps downloaded files and lets video stabilization finish. Once device transfer is complete, the remaining local processing cannot be canceled.
+
 ## Release — Build 20261125001 (2026-11-25)
 
 ## V1.0.1-beta.21
