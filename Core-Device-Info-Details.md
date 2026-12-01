@@ -147,6 +147,8 @@ Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial 
 | `hasPhysicalButtonInput` | The device has physical button input. |
 | `requiresOnDeviceVoiceAssistantGuidance` | The host app should provide guidance for using the on-device voice assistant. |
 | `allowsMediaOperationsWhileCharging` | Audio recording, video recording, and file transfers are allowed while the device is charging. Returns `false` when the device does not report this permission. |
+| `hasCameraWithoutStorage` | The device has a camera but no onboard storage. Capture photos instantly and stream them as JPEG instead of saving them on the device. Returns `false` when the device does not report this flag. |
+| `usesDualMicrophoneDirectionalPickup` | The device uses dual-microphone directional pickup. Calls and AI conversations work only while the user is wearing the glasses. Returns `false` when the device does not report this flag. |
 
 `aiSolutionCapabilities` is an option set that identifies the AI solutions supported by the device. Swift uses [`AISolutionCapabilities`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/00d9602c6be87ccf); Objective-C uses `AIBudsAISolutionCapabilities`.
 
