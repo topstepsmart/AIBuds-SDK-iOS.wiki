@@ -111,7 +111,7 @@ if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
 
 ### Instant Photo Callback
 
-Storage-less glasses deliver the captured JPEG through the optional `device(_:didReceiveInstantPhotoData:error:)` callback. Implement it on either `DeviceDelegate` or `SDKDelegate`; handle `error` first and treat a missing or empty `photoData` value as a failed transfer.
+Glasses without onboard storage send the captured JPEG to the app over Bluetooth. Implement the optional `device(_:didReceiveInstantPhotoData:error:)` callback on either `DeviceDelegate` or `SDKDelegate` to receive it. Check `error` first and treat missing or empty `photoData` as a failed transfer.
 
 ### Swift
 

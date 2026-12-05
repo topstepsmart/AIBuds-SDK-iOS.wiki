@@ -172,6 +172,8 @@ __weak typeof(self) weakSelf = self;
 
 ## Error Handling
 
+Use AIBudsSDK 1.0.1-beta.24 or later for JPEG live streaming from compatible ABMate devices. This version fixes a crash while receiving JPEG streams, including streams with audio.
+
 - Reject invalid JPEG data without replacing the last valid image.
 - Treat audio as optional. The audio handler is called only for compatible streams, and decoded PCM can be `nil`.
 - Treat `sessionStartCompletionHandler` failure as a failed session start.

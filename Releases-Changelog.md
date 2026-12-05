@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261205001 (2026-12-05)
+
+## V1.0.1-beta.24
+
+- Fixed a crash when receiving JPEG live streams from compatible ABMate devices, including streams with audio.
+
 ## Release — Build 20261201001 (2026-12-01)
 
 ## V1.0.1-beta.23
