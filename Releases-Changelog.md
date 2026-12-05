@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261205002 (2026-12-05)
+
+## V1.0.1-beta.25
+
+- Added callbacks for video recordings streamed from compatible ABMate devices without onboard storage, providing original media, decoded images and audio, timestamps, and recording status.
+
 ## Release — Build 20261205001 (2026-12-05)
 
 ## V1.0.1-beta.24

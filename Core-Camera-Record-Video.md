@@ -4,7 +4,8 @@ Request the connected device to start or stop video recording.
 
 ## Prerequisites
 
-- The device is connected, has available storage, and conforms to [`DeviceCameraAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c6f5520d9671e97c).
+- The device is connected and conforms to [`DeviceCameraAPI`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c6f5520d9671e97c).
+- If the recording will be saved on the device, make sure it has enough free storage.
 
 ## API Reference
 
@@ -131,4 +132,14 @@ if ([device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
 }
 ```
 
-The callbacks report device command status and do not return a video path or resolution. The current public API does not provide per-request resolution selection.
+The start and stop request callbacks report whether the device accepted the command. They do not return a path or resolution. The public API does not let the app select a resolution per request.
+
+## Receive a Streamed Recording
+
+On compatible ABMate devices without onboard storage, the SDK delivers the recording to the app over Bluetooth. Register the optional callbacks on either `DeviceDelegate` or `SDKDelegate` before starting a recording. They also work when recording starts from a device button.
+
+- `device(_:didStartVideoRecordingStream:)` — Signals that the SDK has started receiving media. Use the session identifier to group the packets that follow.
+- `device(_:didReceiveVideoRecordingStreamPacket:)` — Delivers a `VideoRecordingStreamPacket` with the original JPEG or Opus data. Decoded image or PCM audio is available when decoding succeeds. Device timestamps may be unavailable, and packet errors do not discard the original data.
+- `device(_:didFinishVideoRecordingStream:error:)` — Runs once after the last packet. Check the error to distinguish a clean finish from an interruption. An interrupted session can still contain usable media.
+
+Callbacks arrive in order on a background serial queue for each device. Hand off encoding, file writes, and UI updates to the appropriate queues so the callbacks can return promptly. If the app needs a video file, it must assemble and save the received media.
