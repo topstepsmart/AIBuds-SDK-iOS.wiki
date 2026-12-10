@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Release — Build 20261210001 (2026-12-10)
+
+## V1.0.1-beta.28
+
+- Improved ABMate media file importing so a Bluetooth disconnection no longer aborts an in-progress import: downloads over the device hotspot keep running, device-side cleanup resumes after reconnection, and the import ends only if the device stays unreachable for 60 seconds or the hotspot closes.
+- Added `mediaFileImportSuspended` and `mediaFileImportSuspendedTimeout` error codes so apps can distinguish an import that is waiting for the device to reconnect from one that has failed.
+
 ## Release — Build 20261208001 (2026-12-08)
 
 ## V1.0.1-beta.27
