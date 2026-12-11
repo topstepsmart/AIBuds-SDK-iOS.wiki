@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261211001 (2026-12-11)
+
+## V1.0.1-beta.29
+
+- Fixed an ABMate firmware update timeout (error `4019`) that could occur when StarBurst bridge commands shared the Bluetooth connection. The SDK now resumes sending queued firmware packets in order after a bridge write completes.
+
 ## Release — Build 20261210001 (2026-12-10)
 
 ## V1.0.1-beta.28

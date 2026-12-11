@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261210001 (2026-12-10)
+## Release — Build 20261211001 (2026-12-11)
 
-## V1.0.1-beta.28
+## V1.0.1-beta.29
 
 ### Features
 
@@ -54,6 +54,7 @@
 - Fixed an issue where JPEG live streaming on ABMate devices could fail to restart after a Bluetooth disconnection and reconnection because the previous session was still considered active.
 - Improved ABMate media file importing so a Bluetooth disconnection no longer aborts an in-progress import: downloads over the device hotspot keep running, device-side cleanup resumes after reconnection, and the import ends only if the device stays unreachable for 60 seconds or the hotspot closes.
 - Added `mediaFileImportSuspended` and `mediaFileImportSuspendedTimeout` error codes so apps can distinguish an import that is waiting for the device to reconnect from one that has failed.
+- Fixed an ABMate firmware update timeout (error `4019`) that could occur when StarBurst bridge commands shared the Bluetooth connection. The SDK now resumes sending queued firmware packets in order after a bridge write completes.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)
