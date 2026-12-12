@@ -129,13 +129,16 @@ After confirming conformance to `DeviceInfoAPI`, the following additional snapsh
 
 | `BatteryComponent` | Meaning |
 | --- | --- |
-| `.glass` | Glasses body |
+| `.glass` | Single-battery glasses |
+| `.leftGlassesTemple` / `.rightGlassesTemple` | Battery in the left or right temple, from the wearer's perspective |
 | `.leftEarbud` / `.rightEarbud` | Left or right earbud |
 | `.chargingCase` | Charging case |
 | `.mainSpeaker` / `.sideSpeaker` | Main or side speaker |
 | `.headphones` | Over-ear headphones |
 | `.mainDevice` | Main battery of a single-battery wearable device |
 | `.unknown` | Component is unavailable or unrecognized |
+
+For compatible dual-battery ABMate glasses, `batteryStatusInfo` gives the battery level and charging state for each temple separately. Use the component to label each battery in the app.
 
 Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial audio, multipoint, ANC, the on-device voice assistant, bass engine, live streaming, Ximalaya, or the factory-test chirp. Do not infer these features from `product` alone. A `nil` value means that the SDK has not received valid capability information; it does not mean that every feature is unsupported.
 

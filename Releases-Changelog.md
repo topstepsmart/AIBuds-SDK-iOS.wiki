@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261212001 (2026-12-12)
+
+## V1.0.1-beta.30
+
+- Added support for compatible dual-battery ABMate glasses. `batteryStatusInfo` reports two entries, `.leftGlassesTemple` and `.rightGlassesTemple`, each with its own battery level and charging state. Left and right are from the wearer's perspective. Single-battery glasses continue to report `.glass`.
+
 ## Release — Build 20261211001 (2026-12-11)
 
 ## V1.0.1-beta.29

@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261211001 (2026-12-11)
+## Release — Build 20261212001 (2026-12-12)
 
-## V1.0.1-beta.29
+## V1.0.1-beta.30
 
 ### Features
 
@@ -55,6 +55,7 @@
 - Improved ABMate media file importing so a Bluetooth disconnection no longer aborts an in-progress import: downloads over the device hotspot keep running, device-side cleanup resumes after reconnection, and the import ends only if the device stays unreachable for 60 seconds or the hotspot closes.
 - Added `mediaFileImportSuspended` and `mediaFileImportSuspendedTimeout` error codes so apps can distinguish an import that is waiting for the device to reconnect from one that has failed.
 - Fixed an ABMate firmware update timeout (error `4019`) that could occur when StarBurst bridge commands shared the Bluetooth connection. The SDK now resumes sending queued firmware packets in order after a bridge write completes.
+- Added support for compatible dual-battery ABMate glasses. `batteryStatusInfo` reports two entries, `.leftGlassesTemple` and `.rightGlassesTemple`, each with its own battery level and charging state. Left and right are from the wearer's perspective. Single-battery glasses continue to report `.glass`.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)
