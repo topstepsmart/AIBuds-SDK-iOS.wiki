@@ -32,7 +32,7 @@ Provider registration and provider selection are separate operations. Registrati
 
 ## Service Availability
 
-An installed provider may not implement every service or support the same languages as another provider. Use the provider metadata exposed by `AIBudsAISDK`, including [`allSupportedLanguages`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/f6ea94033a51f351), and handle unsupported-service errors returned by individual operations.
+An installed provider may not implement every service or support the same languages as another provider. Use the provider metadata exposed by `AIBudsAISDK`, including [`fetchSupportedLanguages`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/cb717e2f58378940), and handle unsupported-service errors returned by individual operations.
 
 ## Prerequisites
 

@@ -58,11 +58,12 @@ static var aiServiceVendor: AIServiceVendor { get }
 /// - Important: Call this method before using AI service-dependent functionality.
 public static func setAIServiceVendor(_ aiServiceVendor: AIServiceVendor) -> Void
 
-/// Returns all languages supported by the specified vendor.
-/// - Parameter vendor: The vendor whose languages are requested.
-/// - Returns: Supported languages, or an empty array when the vendor is `.none`
-///   or its provider SDK is not registered.
-public static func allSupportedLanguages(for vendor: AIServiceVendor) -> [AIServiceLanguage]
+/// Fetches the languages supported by a vendor for a specific scenario.
+public static func fetchSupportedLanguages(
+    for vendor: AIServiceVendor,
+    scenario: AIServiceLanguageScenario,
+    completion: @escaping (_ languages: [AIServiceLanguage]?, _ error: NSError?) -> Void
+)
 
 /// Returns the authentication initiation mode for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication mode is requested.
@@ -93,11 +94,10 @@ public static func isAuthenticated(for vendor: AIServiceVendor) -> Bool
 /// - Important: Call this method before using AI service-dependent functionality.
 + (void)setAIServiceVendor:(enum AIBudsAIServiceVendor)aiServiceVendor;
 
-/// Returns all languages supported by the specified vendor.
-/// - Parameter vendor: The vendor whose languages are requested.
-/// - Returns: Supported languages, or an empty array when the vendor is
-///   `AIBudsAIServiceVendorNone` or its provider SDK is not registered.
-+ (NSArray<AIBudsAIServiceLanguage *> * _Nonnull)allSupportedLanguagesForVendor:(enum AIBudsAIServiceVendor)vendor;
+/// Fetches the languages supported by a vendor for a specific scenario.
++ (void) fetchSupportedLanguagesForVendor:(enum AIBudsAIServiceVendor)vendor
+                                 scenario:(enum AIBudsAIServiceLanguageScenario)scenario
+                               completion:(void (^ _Nonnull)(NSArray<AIBudsAIServiceLanguage *> * _Nullable, NSError * _Nullable))completion;
 
 /// Returns the authentication initiation mode for the specified vendor.
 /// - Parameter vendor: The vendor whose authentication mode is requested.
@@ -173,7 +173,13 @@ let vendor: AIServiceVendor = .starBurst
 AIBudsAISDK.setAIServiceVendor(vendor)
 
 print("Selected provider: \(AIBudsAISDK.aiServiceVendor)")
-print("Supported languages: \(AIBudsAISDK.allSupportedLanguages(for: vendor))")
+AIBudsAISDK.fetchSupportedLanguages(for: vendor, scenario: .aiChat) { languages, error in
+    if let error {
+        print("Language lookup failed: \(error.localizedDescription)")
+        return
+    }
+    print("Supported languages: \(languages ?? [])")
+}
 ```
 
 ### Objective-C
@@ -183,8 +189,18 @@ AIBudsAIServiceVendor vendor = AIBudsAIServiceVendorStarBurst;
 [AIBudsAISDK setAIServiceVendor:vendor];
 
 NSLog(@"Selected provider: %ld", (long)AIBudsAISDK.aiServiceVendor);
-NSLog(@"Supported languages: %@", [AIBudsAISDK allSupportedLanguagesForVendor:vendor]);
+[AIBudsAISDK fetchSupportedLanguagesForVendor:vendor
+                                    scenario:AIBudsAIServiceLanguageScenarioAIChat
+                                  completion:^(NSArray<AIBudsAIServiceLanguage *> *languages, NSError *error) {
+    if (error) {
+        NSLog(@"Language lookup failed: %@", error.localizedDescription);
+        return;
+    }
+    NSLog(@"Supported languages: %@", languages);
+}];
 ```
+
+Specify the provider and scenario when querying supported languages. The query and its completion handler run asynchronously on a background queue, including when the SDK can return a local result or a validation error. Dispatch any UI updates to the main queue. Success can return an empty list. Failure returns an error.
 
 ### Check Authentication Requirements
 

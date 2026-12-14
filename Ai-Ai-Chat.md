@@ -136,28 +136,35 @@ The Demo keeps provider selection separate from the session configuration. When 
 let vendor: AIServiceVendor = .starBurst
 AIBudsAISDK.setAIServiceVendor(vendor)
 
-let supportedLanguages = AIBudsAISDK.allSupportedLanguages(for: vendor)
-let language = supportedLanguages.first?.languageCode
+AIBudsAISDK.fetchSupportedLanguages(for: vendor, scenario: .aiChat) { languages, error in
+    if let error {
+        print("Language lookup failed: \(error.localizedDescription)")
+        return
+    }
+    let language = languages?.first?.languageCode
 
-var options: [String: Any] = [:]
-if let agentID = providerAgentID {
-    options[AIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] = agentID
-}
-if let speakerID = providerSpeakerID {
-    options[AIChatSessionConfig.AdditionalOptionKeyStarburstSpeakerId] = speakerID
-}
+    var options: [String: Any] = [:]
+    if let agentID = providerAgentID {
+        options[AIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] = agentID
+    }
+    if let speakerID = providerSpeakerID {
+        options[AIChatSessionConfig.AdditionalOptionKeyStarburstSpeakerId] = speakerID
+    }
 
-let config = AIChatSessionConfig(
-    languageForSpeechInput: language,
-    audioChannel: .opusInA2dpOut,
-    allowUserToInterruptAIResponse: true,
-    maxPauseDurationBeforeAIResponds: 0.8,
-    autoEndSessionAfterNoInputDuration: 15,
-    enableVoicePlayback: true,
-    shouldSaveVoiceForDebugging: false,
-    additionalOptions: options
-)
-config.autoSelectAgentIfNotSpecified = providerAgentID == nil
+    let config = AIChatSessionConfig(
+        languageForSpeechInput: language,
+        audioChannel: .opusInA2dpOut,
+        allowUserToInterruptAIResponse: true,
+        maxPauseDurationBeforeAIResponds: 0.8,
+        autoEndSessionAfterNoInputDuration: 15,
+        enableVoicePlayback: true,
+        shouldSaveVoiceForDebugging: false,
+        additionalOptions: options
+    )
+    config.autoSelectAgentIfNotSpecified = providerAgentID == nil
+    // Use config to start the chat session.
+    // Dispatch UI updates to the main queue.
+}
 ```
 
 ### Objective-C
@@ -166,29 +173,37 @@ config.autoSelectAgentIfNotSpecified = providerAgentID == nil
 AIBudsAIServiceVendor vendor = AIBudsAIServiceVendorStarBurst;
 [AIBudsAISDK setAIServiceVendor:vendor];
 
-NSArray<AIBudsAIServiceLanguage *> *supportedLanguages =
-    [AIBudsAISDK allSupportedLanguagesForVendor:vendor];
-NSString *language = supportedLanguages.firstObject.languageCode;
+[AIBudsAISDK fetchSupportedLanguagesForVendor:vendor
+                                    scenario:AIBudsAIServiceLanguageScenarioAIChat
+                                  completion:^(NSArray<AIBudsAIServiceLanguage *> *languages, NSError *error) {
+    if (error) {
+        NSLog(@"Language lookup failed: %@", error.localizedDescription);
+        return;
+    }
+    NSString *language = languages.firstObject.languageCode;
 
-NSMutableDictionary<NSString *, id> *options = [NSMutableDictionary dictionary];
-if (self.providerAgentID.length > 0) {
-    options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] = self.providerAgentID;
-}
-if (self.providerSpeakerID.length > 0) {
-    options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstSpeakerId] =
-        self.providerSpeakerID;
-}
+    NSMutableDictionary<NSString *, id> *options = [NSMutableDictionary dictionary];
+    if (self.providerAgentID.length > 0) {
+        options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstAgentId] = self.providerAgentID;
+    }
+    if (self.providerSpeakerID.length > 0) {
+        options[AIBudsAIChatSessionConfig.AdditionalOptionKeyStarburstSpeakerId] =
+            self.providerSpeakerID;
+    }
 
-AIBudsAIChatSessionConfig *config = [[AIBudsAIChatSessionConfig alloc]
-        initWithLanguageForSpeechInput:language
-                          audioChannel:AIBudsAIChatAudioChannelOpusInA2dpOut
-        allowUserToInterruptAIResponse:YES
-      maxPauseDurationBeforeAIResponds:0.8
-    autoEndSessionAfterNoInputDuration:15.0
-                   enableVoicePlayback:YES
-           shouldSaveVoiceForDebugging:NO
-                     additionalOptions:options];
-config.autoSelectAgentIfNotSpecified = self.providerAgentID.length == 0;
+    AIBudsAIChatSessionConfig *config = [[AIBudsAIChatSessionConfig alloc]
+            initWithLanguageForSpeechInput:language
+                              audioChannel:AIBudsAIChatAudioChannelOpusInA2dpOut
+            allowUserToInterruptAIResponse:YES
+          maxPauseDurationBeforeAIResponds:0.8
+        autoEndSessionAfterNoInputDuration:15.0
+                       enableVoicePlayback:YES
+               shouldSaveVoiceForDebugging:NO
+                         additionalOptions:options];
+    config.autoSelectAgentIfNotSpecified = self.providerAgentID.length == 0;
+    // Use config to start the chat session.
+    // Dispatch UI updates to the main queue.
+}];
 ```
 
 For `.mltcloud`, use the corresponding `AdditionalOptionKeyMltCloud...` constants. Only set a StarBurst usage plan or provider-specific identifier when your provider configuration supplies a valid value.

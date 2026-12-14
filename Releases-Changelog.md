@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261214001 (2026-12-14)
+
+## V1.0.1-beta.31
+
+- **Breaking change:** Replaced `AIBudsAISDK.allSupportedLanguages(for:)` with `AIBudsAISDK.fetchSupportedLanguages(for:scenario:completion:)`. In Objective-C, replace `allSupportedLanguagesForVendor:` with `fetchSupportedLanguagesForVendor:scenario:completion:`. Specify the vendor and scenario.
+
 ## Release — Build 20261212001 (2026-12-12)
 
 ## V1.0.1-beta.30
