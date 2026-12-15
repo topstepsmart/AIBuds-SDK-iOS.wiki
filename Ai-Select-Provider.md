@@ -202,6 +202,8 @@ NSLog(@"Selected provider: %ld", (long)AIBudsAISDK.aiServiceVendor);
 
 Specify the provider and scenario when querying supported languages. The query and its completion handler run asynchronously on a background queue, including when the SDK can return a local result or a validation error. Dispatch any UI updates to the main queue. Success can return an empty list. Failure returns an error.
 
+Speech recognition, simultaneous interpretation, and text translation may support different languages. Query the list for the selected feature before displaying language options.
+
 ### Check Authentication Requirements
 
 After configuring the connected device's AI information, authenticate providers whose mode is app initiated.

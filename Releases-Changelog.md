@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Release — Build 20261215001 (2026-12-15)
+
+## V1.0.1-beta.32
+
+- Added callbacks that let apps handle requests from compatible ABMate devices to start or stop AI audio recording on site or during a call.
+- Streaming AI summaries can now include an HTML mind map in the final result when the service supports it.
+- Fixed an issue where language validation could ignore differences in language support across speech recognition, simultaneous interpretation, and text translation.
+
 ## Release — Build 20261214001 (2026-12-14)
 
 ## V1.0.1-beta.31

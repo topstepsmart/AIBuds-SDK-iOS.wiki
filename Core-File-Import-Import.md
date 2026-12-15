@@ -76,22 +76,22 @@ var isVideoStabilizationAvailable: Bool
 /// - Parameters:
 ///   - configureHotspotStartingHandler: A closure that is called when the hotspot configuration starts.
 ///   - hotspotConfigureCompletionHandler: A closure that is called when the hotspot configuration completes.
-///   - success: `true` if the configuration succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the configuration succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - enterFileTransferModeStartingHandler: A closure that is called when the file transfer mode entry starts.
 ///   - enterFileTransferModeCompletedHandler: A closure that is called when the file transfer mode entry completes.
-///   - success: `true` if entering file transfer mode succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if entering file transfer mode succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - waitingForHotspotOpenHandler: A closure that is called when the device is waiting for the hotspot to open.
 ///   - connectDeviceHotspotStartingHandler: A closure that is called when the device hotspot connection starts.
-///   - ssid: The SSID of the device hotspot.
+///     - ssid: The SSID of the device hotspot.
 ///   - deviceHotspotConnectCompletionHandler: A closure that is called when the device hotspot connection completes.
-///   - success: `true` if the connection succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the connection succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - completionHandler: A closure that is called when the fetch media files info operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - mediaFiles: The media file info models to be imported.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - mediaFiles: The media file info models to be imported.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 func fetchMediaFilesInfo(
     configureHotspotStartingHandler: AIBudsMediaFileImportConfigureHotspotStartingHandler?,
     hotspotConfigureCompletionHandler: AIBudsMediaFileImportHotspotConfigureCompletionHandler?,
@@ -112,38 +112,38 @@ func fetchMediaFilesInfo(
 /// - Parameters:
 ///   - mediaFiles: The media file info models to be imported.
 ///   - dataChunkHandler: A closure that is called whenever a data chunk is received during the file transfer.
-///   - dataChunk: The received data chunk; `nil` if an error occurred.
-///   - taskId: The unique identifier for the current file import task.
-///   - fileUrl: The URL of the file being imported.
-///   - fileSize: The total size of the file in bytes.
-///   - transferredSize: The number of bytes that have been transferred so far.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - dataChunk: The received data chunk; `nil` if an error occurred.
+///     - taskId: The unique identifier for the current file import task.
+///     - fileUrl: The URL of the file being imported.
+///     - fileSize: The total size of the file in bytes.
+///     - transferredSize: The number of bytes that have been transferred so far.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - singleTransferStartingHandler: A closure that is called when a single file transfer starts.
-///   - mediaFile: The media file info model of the file that is starting to be imported.
+///     - mediaFile: The media file info model of the file that is starting to be imported.
 ///   - singleTransferCompletionHandler: A closure that is called when a single file transfer completes.
-///   - success: `true` if the file transfer succeeded; otherwise `false`.
-///   - importedMediaFile: The local result model for this transfer, including metadata, downloaded local URL, optional playable stabilized URL, and possible error.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the file transfer succeeded; otherwise `false`.
+///     - importedMediaFile: The local result model for this transfer, including metadata, downloaded local URL, optional playable stabilized URL, and possible error.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - transferSpeedHandler: A closure that is called when the file transfer speed changes.
-///   - speed: The current transfer speed in bytes per second.
+///     - speed: The current transfer speed in bytes per second.
 ///   - transferBatchProgressHandler: A closure that is called when the file transfer batch progress changes.
-///   - fileIndex: The index of the current file in the batch.
-///   - totalFileCount: The total number of files in the batch.
+///     - fileIndex: The index of the current file in the batch.
+///     - totalFileCount: The total number of files in the batch.
 ///   - videoStabilizationPhaseBeginHandler: A closure that is called when the video stabilization post-processing phase begins.
 ///   - videoStabilizationSingleFileProgressHandler: A closure that is called to report progress during the stabilization of an individual video file.
-///   - mediaFile: The imported media file model representing the video being stabilized.
-///   - progress: The current stabilization progress, in the range `0.0` to `1.0`.
+///     - mediaFile: The imported media file model representing the video being stabilized.
+///     - progress: The current stabilization progress, in the range `0.0` to `1.0`.
 ///   - videoStabilizationSingleFileCompletionHandler: A closure that is called when a single video file finishes stabilization (success or failure).
-///   - mediaFile: The imported media file model with updated stabilization status.
-///   - success: Whether the stabilization succeeded for this file.
+///     - mediaFile: The imported media file model with updated stabilization status.
+///     - success: Whether the stabilization succeeded for this file.
 ///   - videoStabilizationBatchProgressHandler: A closure that is called to report batch progress when stabilizing multiple video files.
-///   - fileIndex: The zero-based index of the current file being processed in the batch.
-///   - totalFileCount: The total number of files in the stabilization batch.
+///     - fileIndex: The zero-based index of the current file being processed in the batch.
+///     - totalFileCount: The total number of files in the stabilization batch.
 ///   - videoStabilizationPhaseFinishHandler: A closure that is called when the entire video stabilization post-processing phase finishes.
 ///   - completionHandler: A closure that is called when the import operation completes.
-///   - success: `true` if all requested files were downloaded successfully; otherwise `false`.
-///   - mediaFiles: The successfully imported files. A post-processing failure falls back to the original file and is reported by the corresponding result model.
-///   - error: An `NSError` object that describes the download or local-file error when `success` is `false`, or `nil` if the operation was successful.
+///     - success: `true` if all requested files were downloaded successfully; otherwise `false`.
+///     - mediaFiles: The successfully imported files. A post-processing failure falls back to the original file and is reported by the corresponding result model.
+///     - error: An `NSError` object that describes the download or local-file error when `success` is `false`, or `nil` if the operation was successful.
 func importMediaFiles(
     _ mediaFiles: [MediaFileInfoModel],
     dataChunkHandler: AIBudsMediaFileImportDataChunkHandler?,
@@ -169,9 +169,9 @@ func importMediaFiles(
 ///
 /// - Parameters:
 ///   - completion: A closure called when device transfer cleanup completes or cancellation is rejected.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 func cancelMediaFileImport(_ completion: AIBudsStatusCodeCompletionHandler?)
 
 /// Requests the device to delete a specific media file.
@@ -179,18 +179,18 @@ func cancelMediaFileImport(_ completion: AIBudsStatusCodeCompletionHandler?)
 /// - Parameters:
 ///   - fileName: The name of the file to delete.
 ///   - completion: A closure that is called when the operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 func deleteMediaFile(_ fileName: String, completion: AIBudsStatusCodeCompletionHandler?)
 
 /// Requests the device to delete all media files.
 ///
 /// - Parameters:
 ///   - completion: A closure that is called when the operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 ```
 
@@ -211,22 +211,22 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 /// - Parameters:
 ///   - configureHotspotStartingHandler: A closure that is called when the hotspot configuration starts.
 ///   - hotspotConfigureCompletionHandler: A closure that is called when the hotspot configuration completes.
-///   - success: `true` if the configuration succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the configuration succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - enterFileTransferModeStartingHandler: A closure that is called when the file transfer mode entry starts.
 ///   - enterFileTransferModeCompletedHandler: A closure that is called when the file transfer mode entry completes.
-///   - success: `true` if entering file transfer mode succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if entering file transfer mode succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - waitingForHotspotOpenHandler: A closure that is called when the device is waiting for the hotspot to open.
 ///   - connectDeviceHotspotStartingHandler: A closure that is called when the device hotspot connection starts.
-///   - ssid: The SSID of the device hotspot.
+///     - ssid: The SSID of the device hotspot.
 ///   - deviceHotspotConnectCompletionHandler: A closure that is called when the device hotspot connection completes.
-///   - success: `true` if the connection succeeded; otherwise `false`.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the connection succeeded; otherwise `false`.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - completionHandler: A closure that is called when the fetch media files info operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - mediaFiles: The media file info models to be imported.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - mediaFiles: The media file info models to be imported.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 - (void) fetchMediaFilesInfoWithConfigureHotspotStartingHandler:(AIBudsMediaFileImportConfigureHotspotStartingHandler _Nullable)configureHotspotStartingHandler
                               hotspotConfigureCompletionHandler:(AIBudsMediaFileImportHotspotConfigureCompletionHandler _Nullable)hotspotConfigureCompletionHandler
                            enterFileTransferModeStartingHandler:(AIBudsEnterMediaFileTransferModeStartingHandler _Nullable)enterFileTransferModeStartingHandler
@@ -245,38 +245,38 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 /// - Parameters:
 ///   - mediaFiles: The media file info models to be imported.
 ///   - dataChunkHandler: A closure that is called whenever a data chunk is received during the file transfer.
-///   - dataChunk: The received data chunk; `nil` if an error occurred.
-///   - taskId: The unique identifier for the current file import task.
-///   - fileUrl: The URL of the file being imported.
-///   - fileSize: The total size of the file in bytes.
-///   - transferredSize: The number of bytes that have been transferred so far.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - dataChunk: The received data chunk; `nil` if an error occurred.
+///     - taskId: The unique identifier for the current file import task.
+///     - fileUrl: The URL of the file being imported.
+///     - fileSize: The total size of the file in bytes.
+///     - transferredSize: The number of bytes that have been transferred so far.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - singleTransferStartingHandler: A closure that is called when a single file transfer starts.
-///   - mediaFile: The media file info model of the file that is starting to be imported.
+///     - mediaFile: The media file info model of the file that is starting to be imported.
 ///   - singleTransferCompletionHandler: A closure that is called when a single file transfer completes.
-///   - success: `true` if the file transfer succeeded; otherwise `false`.
-///   - importedMediaFile: The local result model for this transfer, including metadata, downloaded local URL, optional playable stabilized URL, and possible error.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the file transfer succeeded; otherwise `false`.
+///     - importedMediaFile: The local result model for this transfer, including metadata, downloaded local URL, optional playable stabilized URL, and possible error.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 ///   - transferSpeedHandler: A closure that is called when the file transfer speed changes.
-///   - speed: The current transfer speed in bytes per second.
+///     - speed: The current transfer speed in bytes per second.
 ///   - transferBatchProgressHandler: A closure that is called when the file transfer batch progress changes.
-///   - fileIndex: The index of the current file in the batch.
-///   - totalFileCount: The total number of files in the batch.
+///     - fileIndex: The index of the current file in the batch.
+///     - totalFileCount: The total number of files in the batch.
 ///   - videoStabilizationPhaseBeginHandler: A closure that is called when the video stabilization post-processing phase begins.
 ///   - videoStabilizationSingleFileProgressHandler: A closure that is called to report progress during the stabilization of an individual video file.
-///   - mediaFile: The imported media file model representing the video being stabilized.
-///   - progress: The current stabilization progress, in the range `0.0` to `1.0`.
+///     - mediaFile: The imported media file model representing the video being stabilized.
+///     - progress: The current stabilization progress, in the range `0.0` to `1.0`.
 ///   - videoStabilizationSingleFileCompletionHandler: A closure that is called when a single video file finishes stabilization (success or failure).
-///   - mediaFile: The imported media file model with updated stabilization status.
-///   - success: Whether the stabilization succeeded for this file.
+///     - mediaFile: The imported media file model with updated stabilization status.
+///     - success: Whether the stabilization succeeded for this file.
 ///   - videoStabilizationBatchProgressHandler: A closure that is called to report batch progress when stabilizing multiple video files.
-///   - fileIndex: The zero-based index of the current file being processed in the batch.
-///   - totalFileCount: The total number of files in the stabilization batch.
+///     - fileIndex: The zero-based index of the current file being processed in the batch.
+///     - totalFileCount: The total number of files in the stabilization batch.
 ///   - videoStabilizationPhaseFinishHandler: A closure that is called when the entire video stabilization post-processing phase finishes.
 ///   - completionHandler: A closure that is called when the import operation completes.
-///   - success: `true` if all requested files were downloaded successfully; otherwise `false`.
-///   - mediaFiles: The successfully imported files. A post-processing failure falls back to the original file and is reported by the corresponding result model.
-///   - error: An `NSError` object that describes the download or local-file error when `success` is `false`, or `nil` if the operation was successful.
+///     - success: `true` if all requested files were downloaded successfully; otherwise `false`.
+///     - mediaFiles: The successfully imported files. A post-processing failure falls back to the original file and is reported by the corresponding result model.
+///     - error: An `NSError` object that describes the download or local-file error when `success` is `false`, or `nil` if the operation was successful.
 - (void) importMediaFiles:(NSArray<AIBudsMediaFileInfoModel *> * _Nonnull)mediaFiles
                                  dataChunkHandler:(AIBudsMediaFileImportDataChunkHandler _Nullable)dataChunkHandler
                     singleTransferStartingHandler:(AIBudsMediaFileImportSingleTransferStartingHandler _Nullable)singleTransferStartingHandler
@@ -300,9 +300,9 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 ///
 /// - Parameters:
 ///   - completion: A closure called when device transfer cleanup completes or cancellation is rejected.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 - (void) cancelMediaFileImportWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
 /// Requests the device to delete a specific media file.
@@ -310,9 +310,9 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 /// - Parameters:
 ///   - fileName: The name of the file to delete.
 ///   - completion: A closure that is called when the operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 - (void) deleteMediaFile:(NSString * _Nonnull)fileName
               completion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 
@@ -320,9 +320,9 @@ func deleteAllMediaFiles(_ completion: AIBudsStatusCodeCompletionHandler?)
 ///
 /// - Parameters:
 ///   - completion: A closure that is called when the operation completes.
-///   - success: `true` if the operation was successful; otherwise `false`.
-///   - statusCode: The status code returned by the device. `nil` if the operation failed.
-///   - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
+///     - success: `true` if the operation was successful; otherwise `false`.
+///     - statusCode: The status code returned by the device. `nil` if the operation failed.
+///     - error: An `NSError` object that describes the error that occurred, or `nil` if the operation was successful.
 - (void) deleteAllMediaFilesWithCompletion:(AIBudsStatusCodeCompletionHandler _Nullable)completion;
 ```
 

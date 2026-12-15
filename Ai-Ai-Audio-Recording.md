@@ -111,6 +111,10 @@ See [`startAIAudioRecording`](https://docs-aibuds.github.io/api-reference/aibuds
 | `enableSpeakerDiarization` | Whether speaker diarization is enabled. Defaults to `false`. |
 | `languageForSpeechInput` | Optional speech language identifier. When omitted, the SDK uses the app localization language. |
 
+## Handle Recording Requests from the Device
+
+Implement `DeviceDelegate` or `SDKDelegate` callbacks `device(_:didRequestStartAIAudioRecording:)` and `device(_:didRequestStopAIAudioRecording:)` to handle requests from compatible ABMate devices. Use `RecordingScene` to distinguish on-site recording from call recording, then follow the start or stop flow below. Handle the request through one delegate to avoid processing it twice.
+
 ## Usage Examples
 
 The AI service session should start before the device begins sending AI recording audio. Stop both sides when the user ends the recording or an error occurs.
