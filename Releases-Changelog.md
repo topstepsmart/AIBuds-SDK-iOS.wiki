@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Release — Build 20261216001 (2026-12-16)
+
+## V1.0.1-beta.33
+
+- Apps can now access the current resolution setting for AI recognition photos on compatible ABMate devices.
+- Exposed additional capabilities of ABMate devices.
+
 ## Release — Build 20261215001 (2026-12-15)
 
 ## V1.0.1-beta.32

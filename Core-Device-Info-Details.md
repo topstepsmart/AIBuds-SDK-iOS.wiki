@@ -142,6 +142,18 @@ For compatible dual-battery ABMate glasses, `batteryStatusInfo` gives the batter
 
 Use the fields on `deviceCapabilities` to decide whether to expose TWS, spatial audio, multipoint, ANC, the on-device voice assistant, bass engine, live streaming, Ximalaya, or the factory-test chirp. Do not infer these features from `product` alone. A `nil` value means that the SDK has not received valid capability information; it does not mean that every feature is unsupported.
 
+ABMate devices can report the following properties through `deviceCapabilities`.
+
+| Property | When true |
+| --- | --- |
+| [`supportsAudioRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/e2b451806a28e8c1) | The device supports audio recording. |
+| [`supportsMotionGaming`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/b07e46c31cac8bd6) | The device supports motion-controlled games. |
+| [`supportsDoubaoKeyProvisioning`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/18426ef1d78ddab2) | The device supports provisioning a Doubao key. |
+| [`supportsSerialNumber`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/2d6e5f90700f3acf) | The device supports the serial number feature. |
+| [`recommendsFactoryResetOnUnbind`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/d02798b249c656bc) | The device recommends a factory reset when unbound. |
+| [`streamsAIChatAudioImmediately`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/417b288ece692162) | When the device starts an AI chat, it sends audio without waiting for the app to acknowledge startup. |
+| [`hasStorage`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/c4618a43a3d17c9c) | The device has onboard storage. |
+
 `hardwareConfiguration` describes how the product can be operated:
 
 | Property | Meaning |

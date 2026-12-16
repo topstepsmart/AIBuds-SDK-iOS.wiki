@@ -85,6 +85,8 @@ On compatible ABMate devices, call `setAIImageResolutionMode(_:completion:)` bef
 | `.quality` | 400×300 |
 | `.ultraQuality` | 640×400 |
 
+To check the current setting, read [`aiImageResolutionMode`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/4b271f7d2cd4789a) in Swift or [`aiImageResolutionModeValue`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/6b43f6a80a3d5f91) in Objective-C. The Objective-C property returns the raw value of `AIBudsAIImageResolutionMode` as an `NSNumber`. Both properties return `nil` if the mode is unavailable.
+
 ### Swift
 
 ```swift
