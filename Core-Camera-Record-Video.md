@@ -65,9 +65,46 @@ protocol DeviceCameraAPI: DeviceAPI {
 | [`requestVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/453d52be3596c464) | Start video recording. |
 | [`requestStopVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/ac92f10812820379) | Stop video recording. |
 
+## Check the Video Recording Direction
+
+On compatible ABMate devices, call [`requestQueryVideoRecordDirectionInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/416c092bdc1084ef) and read [`videoRecordDirectionInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/2fc6b37792d946a7) when the query succeeds. The SDK uses cached information when available. A `nil` value means the information is unavailable.
+
+Read `currentDirection` to see the current orientation. Check `isDirectionSwitchSupported` before offering a portrait/landscape switch.
+
+### Swift
+
+```swift
+guard let camera = device as? DeviceCameraAPI else { return }
+
+camera.requestQueryVideoRecordDirectionInfo { success, error in
+    guard success, let info = camera.videoRecordDirectionInfo else {
+        print(error?.localizedDescription ?? "Recording direction unavailable")
+        return
+    }
+    print(info.currentDirection, info.isDirectionSwitchSupported)
+}
+```
+
+### Objective-C
+
+```objectivec
+id<AIBudsDeviceCameraAPI> camera = (id<AIBudsDeviceCameraAPI>)self.device;
+if ([camera conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
+    [camera requestQueryVideoRecordDirectionInfoWithCompletion:^(BOOL success, NSError * _Nullable error) {
+        AIBudsVideoRecordDirectionInfoModel *info = camera.videoRecordDirectionInfo;
+        if (!success || !info) {
+            NSLog(@"%@", error.localizedDescription ?: @"Recording direction unavailable");
+            return;
+        }
+        NSLog(@"Direction: %ld, switching supported: %@",
+              (long)info.currentDirection, info.isDirectionSwitchSupported ? @"YES" : @"NO");
+    }];
+}
+```
+
 ## Set the Video Recording Direction
 
-On compatible ABMate devices, use `setVideoRecordDirection(_:completion:)` to request `.landscape` or `.portrait`. Devices without portrait support may return landscape even when portrait is requested. A successful callback means the device returned a valid response, and the SDK cache follows the returned direction.
+Use `setVideoRecordDirection(_:completion:)` to request `.landscape` or `.portrait`. A successful response can still report landscape if the device does not support portrait. Check the direction reported by the device after the change.
 
 ### Swift
 

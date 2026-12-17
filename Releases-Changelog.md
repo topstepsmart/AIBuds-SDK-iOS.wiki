@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261217001 (2026-12-17)
+
+## V1.0.1-beta.34
+
+- Apps can now query the current video recording orientation on compatible ABMate devices and check whether the device supports switching between portrait and landscape.
+
 ## Release — Build 20261216001 (2026-12-16)
 
 ## V1.0.1-beta.33

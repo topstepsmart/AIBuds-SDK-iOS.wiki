@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261216001 (2026-12-16)
+## Release — Build 20261217001 (2026-12-17)
 
-## V1.0.1-beta.33
+## V1.0.1-beta.34
 
 ### Features
 
@@ -62,6 +62,7 @@
 - Fixed an issue where language validation could ignore differences in language support across speech recognition, simultaneous interpretation, and text translation.
 - Apps can now access the current resolution setting for AI recognition photos on compatible ABMate devices.
 - Exposed additional capabilities of ABMate devices.
+- Apps can now query the current video recording orientation on compatible ABMate devices and check whether the device supports switching between portrait and landscape.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)
