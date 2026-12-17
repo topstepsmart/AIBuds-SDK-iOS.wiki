@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261217003 (2026-12-17)
+
+## V1.0.1-beta.36
+
+- Improved compatibility with battery data formats used by dual-battery ABMate glasses.
+
 ## Release — Build 20261217002 (2026-12-17)
 
 ## V1.0.1-beta.35
