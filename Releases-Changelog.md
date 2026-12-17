@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261217002 (2026-12-17)
+
+## V1.0.1-beta.35
+
+- **Breaking change:** Removed `DeviceCameraAPI.requestQueryVideoRecordDirectionInfo(_:)` (Objective-C: `requestQueryVideoRecordDirectionInfoWithCompletion:`). Read `videoRecordDirectionInfo` when the device is ready and use `device(_:didVideoRecordDirectionInfoChanged:)` for subsequent updates. The property may be `nil` if the information is unavailable.
+
 ## Release — Build 20261217001 (2026-12-17)
 
 ## V1.0.1-beta.34

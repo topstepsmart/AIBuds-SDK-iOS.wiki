@@ -65,22 +65,23 @@ protocol DeviceCameraAPI: DeviceAPI {
 | [`requestVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/453d52be3596c464) | Start video recording. |
 | [`requestStopVideoRecording`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/ac92f10812820379) | Stop video recording. |
 
-## Check the Video Recording Direction
+## Read the Video Recording Direction
 
-On compatible ABMate devices, call [`requestQueryVideoRecordDirectionInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/416c092bdc1084ef) and read [`videoRecordDirectionInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/2fc6b37792d946a7) when the query succeeds. The SDK uses cached information when available. A `nil` value means the information is unavailable.
+On compatible ABMate devices, read [`videoRecordDirectionInfo`](https://docs-aibuds.github.io/api-reference/aibuds-sdk#/symbol/2fc6b37792d946a7) in `deviceDidReady(_:)`. A value of `nil` means the information is unavailable. Implement `device(_:didVideoRecordDirectionInfoChanged:)` to receive subsequent updates.
 
 Read `currentDirection` to see the current orientation. Check `isDirectionSwitchSupported` before offering a portrait/landscape switch.
 
 ### Swift
 
 ```swift
-guard let camera = device as? DeviceCameraAPI else { return }
+func deviceDidReady(_ device: DeviceConvertible) {
+    guard let camera = device as? DeviceCameraAPI,
+          let info = camera.videoRecordDirectionInfo else { return }
+    print(info.currentDirection, info.isDirectionSwitchSupported)
+}
 
-camera.requestQueryVideoRecordDirectionInfo { success, error in
-    guard success, let info = camera.videoRecordDirectionInfo else {
-        print(error?.localizedDescription ?? "Recording direction unavailable")
-        return
-    }
+func device(_ device: DeviceConvertible,
+            didVideoRecordDirectionInfoChanged info: VideoRecordDirectionInfoModel) {
     print(info.currentDirection, info.isDirectionSwitchSupported)
 }
 ```
@@ -88,17 +89,19 @@ camera.requestQueryVideoRecordDirectionInfo { success, error in
 ### Objective-C
 
 ```objectivec
-id<AIBudsDeviceCameraAPI> camera = (id<AIBudsDeviceCameraAPI>)self.device;
-if ([camera conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) {
-    [camera requestQueryVideoRecordDirectionInfoWithCompletion:^(BOOL success, NSError * _Nullable error) {
-        AIBudsVideoRecordDirectionInfoModel *info = camera.videoRecordDirectionInfo;
-        if (!success || !info) {
-            NSLog(@"%@", error.localizedDescription ?: @"Recording direction unavailable");
-            return;
-        }
-        NSLog(@"Direction: %ld, switching supported: %@",
-              (long)info.currentDirection, info.isDirectionSwitchSupported ? @"YES" : @"NO");
-    }];
+- (void)deviceDidReady:(id<AIBudsDeviceConvertible>)device {
+    if (![device conformsToProtocol:@protocol(AIBudsDeviceCameraAPI)]) return;
+    id<AIBudsDeviceCameraAPI> camera = (id<AIBudsDeviceCameraAPI>)device;
+    AIBudsVideoRecordDirectionInfoModel *info = camera.videoRecordDirectionInfo;
+    if (!info) return;
+    NSLog(@"Direction: %ld, switching supported: %@",
+          (long)info.currentDirection, info.isDirectionSwitchSupported ? @"YES" : @"NO");
+}
+
+- (void)device:(id<AIBudsDeviceConvertible>)device
+    didVideoRecordDirectionInfoChanged:(AIBudsVideoRecordDirectionInfoModel *)info {
+    NSLog(@"Direction: %ld, switching supported: %@",
+          (long)info.currentDirection, info.isDirectionSwitchSupported ? @"YES" : @"NO");
 }
 ```
 

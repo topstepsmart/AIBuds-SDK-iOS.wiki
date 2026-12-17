@@ -1,8 +1,8 @@
 # RELEASES
 
-## Release — Build 20261217001 (2026-12-17)
+## Release — Build 20261217002 (2026-12-17)
 
-## V1.0.1-beta.34
+## V1.0.1-beta.35
 
 ### Features
 
@@ -62,7 +62,8 @@
 - Fixed an issue where language validation could ignore differences in language support across speech recognition, simultaneous interpretation, and text translation.
 - Apps can now access the current resolution setting for AI recognition photos on compatible ABMate devices.
 - Exposed additional capabilities of ABMate devices.
-- Apps can now query the current video recording orientation on compatible ABMate devices and check whether the device supports switching between portrait and landscape.
+- Apps can now read the current video recording orientation on compatible ABMate devices and check whether the device supports switching between portrait and landscape.
+- **Breaking change:** Removed the `requestQueryVideoRecordDirectionInfo(_:)` method introduced in beta.34. Apps that used it should read `videoRecordDirectionInfo` when the device is ready and listen for orientation changes.
 - Improved SDK stability.
 
 ## Release — Build 20260824001 (2026-08-24)
