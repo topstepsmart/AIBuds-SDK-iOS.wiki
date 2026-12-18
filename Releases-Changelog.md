@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Release — Build 20261218001 (2026-12-18)
+
+## V1.0.1-beta.37
+
+- Bump MagicHelper SDK to 2.15.0.
+- Improved compatibility with battery data formats used by dual-battery ABMate glasses.
+
 ## Release — Build 20261217003 (2026-12-17)
 
 ## V1.0.1-beta.36
