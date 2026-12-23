@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Release — Build 20261223001 (2026-12-23)
+
+## V1.0.1-beta.38
+
+- Fixed an issue that could cause the app to crash due to excessive memory usage.
+
 ## Release — Build 20261218001 (2026-12-18)
 
 ## V1.0.1-beta.37
